@@ -1,0 +1,10 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+httpx>=0.27
+streamlit>=1.50
+python-dotenv>=1.0
+pytest>=8.0
+# optional acceleration:
+maturin>=1.5      # build the Rust solver kernels in native/
+cupy-cuda12x      # NVIDIA GPU support (CUDA 12)

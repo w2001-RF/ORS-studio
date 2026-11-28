@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Virtual environments
+.ors/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Rust build output
+native/target/
+*.pyd
+*.so
+
+# Solver run history (written by JobManager, OR_RUNS_DIR)
+runs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated diagrams (Archify output + receipts)
+.archify/
