@@ -313,3 +313,37 @@ def test_large_unconstrained_objective_is_still_charted():
 def test_permutation_validation_messages(data, message):
     with pytest.raises(ValueError, match=message):
         get_solver("metaheuristic").validate(data)
+
+
+@needs_mealpy
+def test_agent_formulates_and_solves_a_flow_shop(tmp_path):
+    import json
+
+    from ors.agent import ORAgent
+    from ors.jobs import JobManager
+    from ors.llm import MockAdapter
+    P = [[5, 9, 8], [9, 3, 10], [9, 4, 5], [4, 8, 8], [3, 5, 6]]
+    good = {"mode": "flow_shop", "processing_times": P, "jobs": ["A", "B", "C", "D", "E"], "epoch": 40,
+            "pop_size": 20}
+    calls = {"model": 0}
+
+    def respond(msgs, json_mode):
+        system = msgs[0].content
+        if system.startswith("You are a senior Operations Research (Recherche"):
+            assert "metaheuristic |" in system and "flow" in system and "shops with 3+ machines" in system
+            return json.dumps({"needs_clarification": False, "questions": [], "problem_class": "flow shop",
+                               "algorithm": "metaheuristic", "algorithm_rationale": "3 machines", "alternatives": []})
+        if "modeller" in system:
+            calls["model"] += 1
+            si = {**good, "jobs": ["A", "B"]} if calls["model"] == 1 else good   # first try is wrong -> repair
+            return json.dumps({"title": "Shop", "summary": "", "decision_variables": [], "objective": "Min Cmax",
+                               "constraints": [], "latex": "", "assumptions": [], "method_description": "TLBO",
+                               "solver_input": si})
+        return "done"
+    llm = MockAdapter(respond)
+    agent = ORAgent(llm, llm, JobManager(storage_dir=tmp_path))
+    f, jid = agent.solve("Five jobs go through cutting, welding and painting ...")
+    assert f.algorithm == "metaheuristic" and f.valid and f.repairs == 1
+    job = agent.jobs.wait(jid, timeout=60)
+    best = min(_makespan(P, p) for p in itertools.permutations(range(5)))
+    assert job.status == "completed" and math.isclose(job.result["objective"], best)

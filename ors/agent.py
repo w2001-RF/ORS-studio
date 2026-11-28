@@ -27,6 +27,10 @@ Rules:
 - Prefer exact methods (linear_programming, integer_programming, assignment, transportation, shortest_path,
   max_flow, knapsack, tsp for <=13 cities...) when they fit; metaheuristics only for non-convex / black-box cases.
 - If integer or yes/no decisions exist use integer_programming (or branch_and_bound if the user wants to see the tree).
+- If "metaheuristic" is in the catalog, use it for sequencing/assignment problems no exact solver above covers: flow
+  shops with 3+ machines, single-machine total weighted tardiness, quadratic assignment, very large TSPs. Also use it
+  when the user names a nature-inspired algorithm (whale, grey wolf, particle swarm, TLBO, L-SHADE...) or asks to
+  compare several algorithms. Use genetic_algorithm when the user asks for a genetic algorithm.
 - If the user explicitly names a method (e.g. "simplex"), use it when it is in the catalog.
 - If essential numeric data is missing, set needs_clarification=true and ask precise questions.
 - Write human-readable fields in the same language as the user's problem.

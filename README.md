@@ -20,6 +20,7 @@ model, solves it with an exact or heuristic solver, and explains the result.
 - [Usage](#usage): web app, CLI, Python
 - [Algorithm catalogue](#algorithm-catalogue)
 - [Example problems](#example-problems)
+- [Optional metaheuristics](#optional-metaheuristics-mealpy)
 - [Optional acceleration](#optional-acceleration-rust-kernels-and-gpu)
 - [Architecture](#architecture)
 - [Development](#development)
@@ -32,7 +33,8 @@ model, solves it with an exact or heuristic solver, and explains the result.
 Real problems such as sizing a cloud cluster, planning a release or routing deliveries are usually written in
 words, not equations. Turning them into a correct model is the hard part. OR Studio closes that gap:
 
-1. **Picks the right algorithm** from 22 solvers, explains why, and lists alternatives.
+1. **Picks the right algorithm** from 22 solvers (23 with the optional metaheuristics), explains why, and lists
+   alternatives.
 2. **Writes the model**: decision variables, objective, constraints, a full LaTeX formulation and its assumptions.
 3. **Generates and validates the solver input.** If the solver rejects it, the error goes back to the LLM to fix
    (up to 2 rounds).
@@ -52,8 +54,11 @@ Prefer to skip the AI? Every solver also runs directly from JSON, in the web app
 - **Answers in your language.** Ask in French, English or another language and get the explanation in it.
 - **Live job engine**: thread pool, progress, logs, metrics, cancellation, and a run history saved to disk.
 - **Safe by design.** Math written by the LLM is compiled through an AST whitelist and never `eval`'d.
+- **Optional metaheuristics** from [mealpy](https://github.com/thieu1995/mealpy): TLBO, whale, grey wolf, particle
+  swarm, L-SHADE and more, for black-box models and for sequencing problems such as m-machine flow shops, with a
+  mode that compares several algorithms side by side.
 - **Optional speed-ups**: Rust kernels (PyO3) for TSP and shortest paths, and a GPU for the genetic algorithm.
-- **Fully offline test suite** of 108 tests, each checked against independently computed optima.
+- **Fully offline test suite** of 160 tests, each checked against independently computed optima.
 
 ## Installation
 
@@ -167,7 +172,7 @@ All solvers live in [`ors/solvers/`](ors/solvers/).
 | Scheduling | `cpm_pert` (critical path, P(deadline)) · `flow_shop_johnson` · `single_machine_sequencing` (SPT/WSPT/EDD/Moore-Hodgson) |
 | Stochastic | `queueing` (M/M/1, M/M/c, M/M/1/K, cost-optimal servers) · `inventory_eoq` (EOQ, backorders, discounts, safety stock) · `markov_chain` (steady state, absorbing) |
 | Decision & Games | `decision_analysis` (maximax, maximin, Laplace, Hurwicz, regret, EMV, EVPI) · `zero_sum_game` (saddle point / mixed LP) |
-| Nonlinear & Metaheuristics | `nonlinear_programming` (SLSQP multi-start) · `genetic_algorithm` (integer support, penalties) |
+| Nonlinear & Metaheuristics | `nonlinear_programming` (SLSQP multi-start) · `genetic_algorithm` (integer support, penalties) · `metaheuristic` (optional, see below: 10 mealpy algorithms; continuous, integer and binary models; TSP, m-machine flow shop, weighted tardiness and quadratic assignment; algorithm comparison) |
 
 ## Example problems
 
@@ -181,11 +186,39 @@ Paste any of these into the **Assistant** page:
   wait under 50 ms?"
 - **Production planning:** "A chair earns $40 and needs 2 h of carpentry and 1 h of painting; a table earns $70 and
   needs 3 h and 2 h. We have 120 h and 70 h per week. What should we make, and what is an extra hour worth?"
+- **Scheduling with a metaheuristic:** "Seven jobs go through cutting, welding and painting with these times: … Find
+  the order with the shortest makespan, and compare grey wolf, whale and particle swarm optimisation."
 - **En français :** « Trois usines fournissent 200, 300 et 250 tonnes à quatre marchés… minimiser le coût de
   transport. »
 
 [`tests/test_devops_scenarios.py`](tests/test_devops_scenarios.py) contains 25 complete software-engineering and
 DevOps scenarios with verified answers.
+
+## Optional metaheuristics (mealpy)
+
+The `metaheuristic` solver runs algorithms from [mealpy](https://github.com/thieu1995/mealpy) (MIT). It appears in
+the catalogue only when mealpy is installed. mealpy 3.0.3 pins `numpy<=1.26`, but it works with numpy 2, so install
+it without its dependency pins:
+
+```bash
+pip install -e ".[metaheuristics]"
+pip install --no-deps "mealpy==3.0.3"
+```
+
+`--no-deps` also skips mealpy's declared dependency opfunu (GPLv3), which only its docstring examples use.
+
+| Feature | Details |
+|---|---|
+| Algorithms | `TLBO` (default, no tuning parameters), `WOA`, `GWO`, `PSO`, `LSHADE`, `SMA`, `HHO`, `ABC`, `EO`, `AEO` |
+| Continuous models | Same input as `genetic_algorithm`: an objective string, bounded continuous / integer / binary variables, penalty constraints |
+| Permutation models | `"mode"`: `tsp` (closed or open), `flow_shop` (any number of machines, minimises makespan), `weighted_tardiness`, `qap` |
+| Local search | The best permutation is polished by an iterated local search (swap, 2-opt and insertion moves). Set `"local_search": false` to see the raw mealpy result; both values are reported. |
+| Comparison | `"compare": ["TLBO", "WOA", "PSO"]` runs each algorithm with the same settings and returns a ranked table, with one convergence curve per algorithm in the Monitor |
+| Controls | `epoch`, `pop_size`, `seed` (results are reproducible), `time_limit`; live progress and Cancel |
+
+```bash
+python cli.py example metaheuristic > m.json && python cli.py run metaheuristic m.json
+```
 
 ## Optional acceleration: Rust kernels and GPU
 
@@ -262,13 +295,13 @@ OpenAICompatibleAdapter       AnthropicAdapter      OllamaAdapter     MockAdapte
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                  # 108 tests, fully offline, a few seconds
+pytest -q                  # 160 tests with mealpy installed (111 without), fully offline
 OR_NATIVE=off pytest -q    # same suite on the pure-Python solver paths
 ruff check .               # lint
 ```
 
 CI runs lint and the tests on Linux, Windows and macOS with Python 3.10 and 3.13, with and without the Rust
-kernels.
+kernels, and with mealpy installed.
 
 **Adding a solver** takes one class: subclass `Solver`, decorate it with `@register`, and it appears
 automatically in the AI catalogue, the web app and the CLI. **Adding an LLM provider** takes one adapter and one

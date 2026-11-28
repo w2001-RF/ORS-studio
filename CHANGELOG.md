@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
     `"local_search": false` to see the raw mealpy result.
   - `"compare": [...]` runs several algorithms on the same problem and returns a ranked comparison table, with
     one convergence curve per algorithm in the monitor.
+  - The agent picks `metaheuristic` for flow shops with 3+ machines, weighted tardiness, quadratic assignment and
+    very large TSPs, and when the user names a nature-inspired algorithm or asks for a comparison.
+  - CI installs mealpy on Linux (Python 3.10, 3.13) and Windows (3.13) and runs these tests.
 - Open-source project files: MIT license, contributing guide, code of conduct, security policy, issue and pull
   request templates, CI workflow and `pyproject.toml` packaging (`pip install -e ".[dev]"`, `or-studio` command).
 - Software-engineering and DevOps scenario tests (`tests/test_devops_scenarios.py`), each checked against an
