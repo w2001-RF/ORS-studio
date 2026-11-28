@@ -199,7 +199,8 @@ class GeneticAlgorithm(_NLBase):
         x = X[b]
         viol = _violation(cons, x)
         sol = dict(zip(names, x))
-        return SolverResult("feasible" if viol < 1e-6 else "infeasible", sign * f(x), sol,
+        obj = f(x)  # the raw objective; `sign` only applies to the internal minimisation
+        return SolverResult("feasible" if viol < 1e-6 else "infeasible", obj, sol,
                             {"constraint_violation": viol, "generations": G, "population": P,
                              "device": be.device if batch else "CPU (Python loop)"},
-                            f"Best found {sign * f(x):.6g} at " + ", ".join(f"{k}={v:.4g}" for k, v in sol.items()))
+                            f"Best found {obj:.6g} at " + ", ".join(f"{k}={v:.4g}" for k, v in sol.items()))

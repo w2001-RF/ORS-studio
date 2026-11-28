@@ -11,3 +11,4 @@ ruff>=0.6
 # Optional acceleration, install only if you need it:
 #   pip install maturin       # build the Rust solver kernels in native/
 #   pip install cupy-cuda12x  # NVIDIA GPU support (CUDA 12)
+#   pip install matplotlib && pip install --no-deps "mealpy==3.0.3"  # metaheuristic solver

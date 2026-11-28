@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `metaheuristic` solver backed by the optional mealpy package: TLBO, WOA, GWO, PSO, L-SHADE, SMA, HHO,
+  ABC, EO and AEO, with continuous, integer and binary variables, penalty constraints, live convergence
+  and cancellation. Registered only when mealpy is installed.
 - Open-source project files: MIT license, contributing guide, code of conduct, security policy, issue and pull
   request templates, CI workflow and `pyproject.toml` packaging (`pip install -e ".[dev]"`, `or-studio` command).
 - Software-engineering and DevOps scenario tests (`tests/test_devops_scenarios.py`), each checked against an
@@ -15,6 +18,7 @@ All notable changes to this project are documented here. The format follows
 - `requirements.txt` no longer installs the optional `cupy-cuda12x` and `maturin` packages.
 
 ### Fixed
+- `genetic_algorithm` reported the negated objective for maximisation problems.
 - The convergence chart could crash with `Length of values does not match length of index` while a job was
   running. `JobManager.get` now returns a consistent snapshot of the job.
 

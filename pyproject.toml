@@ -33,6 +33,9 @@ dependencies = [
 dev = ["pytest>=8.0", "ruff>=0.6"]
 native = ["maturin>=1.5"]          # then: cd native && maturin develop --release
 gpu = ["cupy-cuda12x"]             # NVIDIA GPU, CUDA 12
+# mealpy metaheuristics. mealpy 3.0.3 pins numpy<=1.26 but works on numpy 2, so install it separately:
+#   pip install -e ".[metaheuristics]" && pip install --no-deps "mealpy==3.0.3"
+metaheuristics = ["matplotlib>=3.1.3"]
 
 [project.scripts]
 or-studio = "cli:main"

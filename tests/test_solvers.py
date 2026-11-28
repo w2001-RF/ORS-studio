@@ -196,3 +196,10 @@ def test_batch_expr_keeps_whitelist():
 def test_ga_uses_vectorised_fitness():
     r = get_solver("genetic_algorithm").solve(dict(get_solver("genetic_algorithm").example), Progress())
     assert "NumPy" in r.details["device"] or "GPU" in r.details["device"]
+
+
+def test_genetic_algorithm_maximisation_reports_true_objective():
+    d = {"sense": "max", "objective": "10 - (x - 2)**2", "variables": [{"name": "x", "low": -5, "up": 5}],
+         "generations": 60}
+    r = get_solver("genetic_algorithm").solve(d, Progress())
+    assert math.isclose(r.objective, 10, abs_tol=1e-3)
