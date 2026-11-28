@@ -1,94 +1,163 @@
-# OR Studio — Operations Research system with an LLM modelling assistant
+# OR Studio
 
+**An open-source Operations Research toolkit with an AI modelling assistant.**
+Describe an optimisation problem in plain language and OR Studio picks the algorithm, writes the mathematical
+model, solves it with an exact or heuristic solver, and explains the result.
+
+[![CI](https://github.com/w2001-RF/ORS-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/w2001-RF/ORS-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Describe a problem in plain language. The AI:
+---
 
-1. **Picks the right OR algorithm** from a catalogue of 22 solvers, explains why, and lists alternatives.
-2. **Writes the mathematical model**: decision variables, objective, constraints, full LaTeX model, assumptions, and how the method will solve it.
-3. **Generates the solver input**, which is **validated** against the solver. If it's rejected, the error is sent back to the LLM to fix it (up to 2 rounds).
-4. **Hands the model to the OR engine.** It runs in a background worker that you can **monitor live** (progress bar, logs, convergence charts for objective, bound, gap or fitness) and **cancel**.
-5. **Explains the result** in business terms (binding constraints, shadow prices, critical path, sensitivity, caveats).
+## Contents
 
-You can also skip the AI and run any algorithm directly from JSON (the Workbench page or the CLI).
+- [Why OR Studio](#why-or-studio)
+- [Features](#features)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Usage](#usage): web app, CLI, Python
+- [Algorithm catalogue](#algorithm-catalogue)
+- [Example problems](#example-problems)
+- [Optional acceleration](#optional-acceleration-rust-kernels-and-gpu)
+- [Architecture](#architecture)
+- [Development](#development)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License](#license)
 
-## Quick start
+## Why OR Studio
+
+Real problems such as sizing a cloud cluster, planning a release or routing deliveries are usually written in
+words, not equations. Turning them into a correct model is the hard part. OR Studio closes that gap:
+
+1. **Picks the right algorithm** from 22 solvers, explains why, and lists alternatives.
+2. **Writes the model**: decision variables, objective, constraints, a full LaTeX formulation and its assumptions.
+3. **Generates and validates the solver input.** If the solver rejects it, the error goes back to the LLM to fix
+   (up to 2 rounds).
+4. **Solves it in a background job** that you can watch live (progress, logs, convergence charts) and cancel.
+5. **Explains the result** in business terms: binding constraints, shadow prices, critical path, sensitivity,
+   caveats.
+
+Prefer to skip the AI? Every solver also runs directly from JSON, in the web app or the CLI.
+
+## Features
+
+- **22 solvers** for LP/MIP, networks, combinatorial problems, scheduling, queueing, inventory, Markov
+  chains, decision analysis, games and nonlinear optimisation. They are built on SciPy's HiGHS and SLSQP, with
+  readable textbook implementations such as the two-phase simplex and branch & bound.
+- **Any LLM provider**: Groq, Cloudflare Workers AI, OpenAI, Anthropic, Ollama (local) or any OpenAI-compatible
+  server, with automatic fallback.
+- **Answers in your language.** Ask in French, English or another language and get the explanation in it.
+- **Live job engine**: thread pool, progress, logs, metrics, cancellation, and a run history saved to disk.
+- **Safe by design.** Math written by the LLM is compiled through an AST whitelist and never `eval`'d.
+- **Optional speed-ups**: Rust kernels (PyO3) for TSP and shortest paths, and a GPU for the genetic algorithm.
+- **Fully offline test suite** of 108 tests, each checked against independently computed optima.
+
+## Installation
+
+You need **Python 3.10 or newer**.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"     # or: pip install -r requirements.txt
-cp .env.example .env          # add GROQ_API_KEY (+ Cloudflare keys for the modeler role)
-streamlit run app.py
+git clone https://github.com/w2001-RF/ORS-studio.git
+cd ORS-studio
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -e .                     # add ".[dev]" for tests and lint
 ```
 
-CLI:
+`pip install -r requirements.txt` also works if you don't want an editable install.
+
+## Configuration
+
+The solvers need no configuration. The AI assistant needs at least one LLM provider. Copy the example file and
+fill in the keys you have:
 
 ```bash
-python cli.py solvers
-python cli.py example transportation > t.json && python cli.py run transportation t.json
-python cli.py ask "Une usine fabrique A et B ... maximiser le profit"  --assistant groq --modeler cloudflare
+cp .env.example .env
 ```
 
-Tests (108, fully offline): `pytest -q`. Lint: `ruff check .`
-
-## Acceleration (optional): Rust kernels and GPU
-
-Both are optional. Without them every solver runs in pure Python/NumPy and gives the same kind of result.
-The sidebar shows what is active (`Compute: … · Solver kernels: …`), and each result's `details` records it.
-
-**Rust solver kernels** (`native/`, PyO3 + maturin). They cover the TSP Held-Karp DP, the TSP
-nearest-neighbour + 2-opt + simulated annealing heuristic, and Dijkstra / Bellman-Ford shortest paths. The
-kernels release the GIL and call back into Python between chunks, so live progress and **Cancel** keep working.
-Needs a Rust toolchain (and the MSVC Build Tools on Windows):
-
-```bash
-pip install maturin
-cd native && maturin develop --release     # builds and installs `ors_native` into the active venv
-```
-
-One `abi3` build works on every CPython ≥ 3.9. Set `OR_NATIVE=off` to force the Python code.
-
-| Kernel | Python | Rust |
+| Provider | `*_PROVIDER` value | Environment variables |
 |---|---|---|
-| Held-Karp, 13 cities | 0.12 s | 0.001 s |
-| 2-opt + SA, 150 cities, 200k iterations | 0.60 s | 0.015 s |
-| Dijkstra, 20k nodes / 100k arcs | 0.53 s | 0.43 s (graph conversion dominates) |
+| Groq Cloud | `groq` | `GROQ_API_KEY`, `GROQ_MODEL` |
+| Cloudflare Workers AI | `cloudflare` | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_MODEL` |
+| OpenAI | `openai` | `OPENAI_API_KEY`, `OPENAI_MODEL`, optional `OPENAI_BASE_URL` |
+| Anthropic | `anthropic` | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` |
+| Ollama (local, no key) | `ollama` | `OLLAMA_HOST`, `OLLAMA_MODEL` |
+| Any OpenAI-compatible server (vLLM, LM Studio, OpenRouter…) | `openai_compatible` | `COMPAT_BASE_URL`, `COMPAT_API_KEY`, `COMPAT_MODEL` |
 
-**GPU** (`ors/compute.py`). With an NVIDIA GPU and `pip install cupy-cuda12x`, the genetic algorithm
-scores its population on the GPU. It does this only when the population is at least `OR_GPU_MIN_BATCH`
-(default 2048), because smaller batches are faster on the CPU. The fitness is always vectorised (NumPy on the
-CPU), which is about 10× faster than the old per-individual loop. `OR_DEVICE=auto | cpu | gpu` overrides
-detection. Exact solvers (HiGHS, DP, graph algorithms) don't benefit from a GPU and stay on the CPU. Ollama
-uses your GPU by itself when it can.
-
-## LLM layer: the Adapter pattern
-
-```
-          LLMClient  (target interface: chat(messages, json_mode) -> LLMResponse)
-               ▲
- ┌─────────────┼────────────────────┬───────────────────┬──────────────┐
-OpenAICompatibleAdapter       AnthropicAdapter      OllamaAdapter     MockAdapter
- ├── GroqAdapter              (/v1/messages,        (/api/chat,       (offline tests)
- ├── OpenAIAdapter             system top-level)     format=json)
- └── CloudflareAdapter (Workers AI /ai/v1)
-```
-
-* `ors/llm/base.py`: the interface, plus robust JSON extraction.
-* `ors/llm/adapters.py`: one adapter per vendor. Retries with backoff on 429/5xx.
-* `ors/llm/factory.py`: a registry/factory (`create_llm("groq", model=...)`). To add a vendor, write a class and decorate a builder with `@register_provider("name")`.
-
-There are two roles, and each can use any provider:
+OR Studio uses two **roles**, and each can use any provider:
 
 | Role | Default | Used for |
 |---|---|---|
-| `modeler` (system model) | Cloudflare Workers AI, `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | algorithm choice, equations, solver JSON |
-| `assistant` | Groq, `llama-3.3-70b-versatile` | chat, explaining results |
+| `MODELER_PROVIDER` | Cloudflare, `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | choosing the algorithm, writing equations and solver JSON |
+| `ASSISTANT_PROVIDER` | Groq, `llama-3.3-70b-versatile` | chat and explaining results |
 
-If a role is set to `cloudflare` but `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` are missing, it falls back to
-**Ollama** (when a local server is running with `OLLAMA_MODEL` pulled), then to **Groq** as the last resort. Switch providers in the **Settings** page or in `.env`.
+If the modeler is set to `cloudflare` but its keys are missing, it falls back to **Ollama** (when a local server
+is running with `OLLAMA_MODEL` pulled), then to **Groq**. You can also switch providers on the **Settings**
+page. Keys entered there stay in your browser session and are never written to disk.
 
-## Algorithm catalogue (`ors/solvers/`)
+Never commit your `.env` file. It is already in `.gitignore`.
+
+## Usage
+
+### Web app
+
+```bash
+streamlit run app.py
+```
+
+| Page | What it does |
+|---|---|
+| **Assistant** | Describe a problem in words. The AI formulates it, solves it and explains the result, and you can keep chatting about it. |
+| **Workbench** | Pick any solver, edit its JSON input and run it without the AI. |
+| **Monitor** | All jobs with live progress, logs, convergence charts and cancellation. |
+| **Catalog** | Every algorithm with its input format and an example. |
+| **Settings** | Choose providers and models, and enter keys for the current session. |
+
+### Command line
+
+```bash
+python cli.py solvers                                   # list algorithms
+python cli.py example transportation > t.json           # print an example input
+python cli.py run transportation t.json                 # solve with live progress
+python cli.py ask "A factory makes chairs and tables... maximise profit" --assistant groq --modeler cloudflare
+```
+
+After `pip install -e .` the same commands are available as `or-studio`, for example `or-studio solvers`.
+
+### Python
+
+Call a solver directly:
+
+```python
+from ors.solvers import Progress, get_solver
+
+backlog = {"capacity": 40, "items": [
+    {"name": "auth_sso", "value": 90, "weight": 13}, {"name": "search", "value": 70, "weight": 8},
+    {"name": "perf_fix", "value": 60, "weight": 5}, {"name": "billing_v2", "value": 120, "weight": 21}]}
+result = get_solver("knapsack").solve(backlog, Progress())
+print(result.status, result.objective, result.solution)
+# optimal 270.0 {'selected': {'auth_sso': 1, 'perf_fix': 1, 'billing_v2': 1}}
+```
+
+Or let the agent formulate the problem:
+
+```python
+from ors.agent import ORAgent
+from ors.llm import llm_from_env
+
+agent = ORAgent(modeler=llm_from_env("MODELER"), assistant=llm_from_env("ASSISTANT"))
+formulation, job_id = agent.solve("Our API receives 120 req/s and each worker handles 25 req/s. "
+                                  "How many workers keep the average wait under 50 ms?")
+job = agent.jobs.wait(job_id)
+print(agent.explain(job))
+```
+
+## Algorithm catalogue
+
+All solvers live in [`ors/solvers/`](ors/solvers/).
 
 | Category | Solvers |
 |---|---|
@@ -100,9 +169,50 @@ If a role is set to `cloudflare` but `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_T
 | Decision & Games | `decision_analysis` (maximax, maximin, Laplace, Hurwicz, regret, EMV, EVPI) · `zero_sum_game` (saddle point / mixed LP) |
 | Nonlinear & Metaheuristics | `nonlinear_programming` (SLSQP multi-start) · `genetic_algorithm` (integer support, penalties) |
 
-To add an algorithm, subclass `Solver` and decorate it with `@register`. It then appears automatically in the AI catalogue, the UI and the CLI. Report progress with `progress.update(pct, msg)`, `progress.log(msg)` and `progress.metric(iteration=..., objective=...)`, and call `progress.check()` so the job can be cancelled.
+## Example problems
 
-Nonlinear objectives are strings (`"x*y - x**2"`). They are compiled through an **AST whitelist** (`ors/solvers/expr.py`), so LLM-written text can never run arbitrary code.
+Paste any of these into the **Assistant** page:
+
+- **Cloud costs:** "We need at least 64 vCPUs and 256 GB of RAM. m5.large has 2 vCPU and 8 GB for $0.096/h,
+  r5.xlarge has 4 vCPU and 32 GB for $0.252/h, … What is the cheapest mix of at most 20 machines?"
+- **Release planning:** "Design API takes 3/5/8 days (optimistic/likely/pessimistic), backend 5/8/14 after the
+  API, … What is the critical path, and how likely are we to ship within 20 days?"
+- **Autoscaling:** "Our API receives 120 req/s and each worker handles 25 req/s. How many workers keep the average
+  wait under 50 ms?"
+- **Production planning:** "A chair earns $40 and needs 2 h of carpentry and 1 h of painting; a table earns $70 and
+  needs 3 h and 2 h. We have 120 h and 70 h per week. What should we make, and what is an extra hour worth?"
+- **En français :** « Trois usines fournissent 200, 300 et 250 tonnes à quatre marchés… minimiser le coût de
+  transport. »
+
+[`tests/test_devops_scenarios.py`](tests/test_devops_scenarios.py) contains 25 complete software-engineering and
+DevOps scenarios with verified answers.
+
+## Optional acceleration: Rust kernels and GPU
+
+Both are optional. Without them every solver runs in pure Python/NumPy and returns the same kind of result. The
+sidebar shows what is active, and each result's `details` records which engine ran.
+
+**Rust kernels** (`native/`, PyO3 + maturin) cover the TSP Held-Karp DP, the TSP 2-opt + simulated annealing
+heuristic, and Dijkstra / Bellman-Ford. They release the GIL and call back into Python between chunks, so live
+progress and **Cancel** keep working. You need a Rust toolchain, plus the MSVC Build Tools on Windows:
+
+```bash
+pip install -e ".[native]"
+cd native && maturin develop --release
+```
+
+One `abi3` build works on every CPython ≥ 3.9. Set `OR_NATIVE=off` to force the Python code.
+
+| Kernel | Python | Rust |
+|---|---|---|
+| Held-Karp, 13 cities | 0.12 s | 0.001 s |
+| 2-opt + SA, 150 cities, 200k iterations | 0.60 s | 0.015 s |
+| Dijkstra, 20k nodes / 100k arcs | 0.53 s | 0.43 s (graph conversion dominates) |
+
+**GPU** (`ors/compute.py`). With an NVIDIA GPU and `pip install -e ".[gpu]"` (CuPy, CUDA 12), the genetic
+algorithm scores its population on the GPU. It only does this when the population is at least
+`OR_GPU_MIN_BATCH` (default 2048), because smaller batches are faster on the CPU. `OR_DEVICE=auto | cpu | gpu`
+overrides detection. Exact solvers (HiGHS, DP, graph algorithms) stay on the CPU.
 
 ## Architecture
 
@@ -121,13 +231,72 @@ app.py (Streamlit: Assistant · Workbench · Monitor · Catalog · Settings)    
                                                          ors/solvers/*  (22 algorithms)
 ```
 
+The LLM layer uses the **Adapter pattern**. Every vendor implements one interface,
+`chat(messages, json_mode) -> LLMResponse`:
+
+```
+          LLMClient
+               ▲
+ ┌─────────────┼────────────────────┬───────────────────┬──────────────┐
+OpenAICompatibleAdapter       AnthropicAdapter      OllamaAdapter     MockAdapter
+ ├── GroqAdapter                                                      (offline tests)
+ ├── OpenAIAdapter
+ └── CloudflareAdapter
+```
+
+| Path | Contents |
+|---|---|
+| `ors/solvers/` | the 22 solvers, the `Solver` base class and registry, and the safe expression compiler (`expr.py`) |
+| `ors/jobs.py` | background job manager: threads, progress, cancellation, run history |
+| `ors/agent.py` | the AI agent and its prompts |
+| `ors/llm/` | LLM interface, vendor adapters, provider factory |
+| `ors/compute.py` | CPU/GPU backend selection |
+| `native/` | optional Rust kernels |
+| `app.py`, `cli.py` | Streamlit web app and command line |
+| `tests/` | offline test suite |
+
+[ARCHITECTURE.md](ARCHITECTURE.md) has the detailed design, and an interactive diagram is in
+[`.archify/`](.archify/).
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest -q                  # 108 tests, fully offline, a few seconds
+OR_NATIVE=off pytest -q    # same suite on the pure-Python solver paths
+ruff check .               # lint
+```
+
+CI runs lint and the tests on Linux, Windows and macOS with Python 3.10 and 3.13, with and without the Rust
+kernels.
+
+**Adding a solver** takes one class: subclass `Solver`, decorate it with `@register`, and it appears
+automatically in the AI catalogue, the web app and the CLI. **Adding an LLM provider** takes one adapter and one
+`@register_provider` builder. [CONTRIBUTING.md](CONTRIBUTING.md) walks through both.
+
 ## Contributing
 
-Contributions are welcome: bug reports, new solvers, LLM providers, docs and translations. Read
-[CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the project rules and the pull request checklist. Everyone
-taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately
-as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Contributions of all sizes are welcome: bug reports, new algorithms, LLM providers, docs, translations and
+examples.
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the project rules and the pull request checklist.
+2. Look for issues labelled `good first issue`, or open one to discuss your idea.
+3. Fork, branch from `main`, add tests, and open a pull request.
+
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
+
+## Security
+
+Please don't report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md) for how to report them
+privately.
 
 ## License
 
 OR Studio is released under the [MIT License](LICENSE).
+
+## Acknowledgements
+
+OR Studio builds on [SciPy](https://scipy.org/) (including the [HiGHS](https://highs.dev/) solver),
+[NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [Streamlit](https://streamlit.io/),
+[httpx](https://www.python-httpx.org/) and [PyO3](https://pyo3.rs/).
