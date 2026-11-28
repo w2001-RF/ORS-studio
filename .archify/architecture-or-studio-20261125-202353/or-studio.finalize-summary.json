@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\candidate.json",
+    "sha256": "3f27812a70667caf8b31d36d3b7972473ddc7e8856056b3fa6fc175c2cfae22f",
+    "bytes": 3431
+  },
+  "artifact": {
+    "path": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+    "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+    "bytes": 828507
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-startup-timeout",
+      "severity": "error",
+      "message": "Chrome did not finish its initial DevTools handshake within the startup window.",
+      "subject": {
+        "artifact": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nDevTools remote debugging is disallowed by the system admin.\r\n[44048:36940:1125/202413.303:ERROR:chrome\\browser\\edge_dual_engine\\sitelist_downloader.cc:254] Sitelist download failed: ERR_NAME_NOT_RESOLVED url=https://itsupport.equant.com/EdgeChromium_Sitelist/Sitelist.xml cid=N/A status=-105\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=44048, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "do not edit or simplify the artifact because this is a browser-startup failure",
+        "retry browser-check once after host load subsides; if it repeats, stop and report the environment failure"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.finalize.json",
+    "summaryReceipt": "C:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.finalize-summary.json",
+    "browserCheckReceipt": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.1",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.1",
+    "severity": "normal",
+    "summary": "Polishes automatic Architecture layout, spine labels, crossing reduction, and Classic styling, and deduplicates cited Explainer files.",
+    "checkedAt": "2026-11-25T20:24:09.797Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.1. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.1. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:b92b4d55446966fd74e5338a45d6de9a7a1b194420cd5eb14d2cdc39f1053b80"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 92122,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

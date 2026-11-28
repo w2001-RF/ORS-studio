@@ -26,5 +26,9 @@ runs/
 .DS_Store
 Thumbs.db
 
-# Generated diagrams (Archify output + receipts)
-.archify/
+# Packaging / tooling
+build/
+dist/
+.ruff_cache/
+.coverage
+htmlcov/

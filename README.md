@@ -1,5 +1,8 @@
 # OR Studio — Operations Research system with an LLM modelling assistant
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 Describe a problem in plain language. The AI:
 
 1. **Picks the right OR algorithm** from a catalogue of 22 solvers, explains why, and lists alternatives.
@@ -14,7 +17,7 @@ You can also skip the AI and run any algorithm directly from JSON (the Workbench
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -e ".[dev]"     # or: pip install -r requirements.txt
 cp .env.example .env          # add GROQ_API_KEY (+ Cloudflare keys for the modeler role)
 streamlit run app.py
 ```
@@ -27,7 +30,7 @@ python cli.py example transportation > t.json && python cli.py run transportatio
 python cli.py ask "Une usine fabrique A et B ... maximiser le profit"  --assistant groq --modeler cloudflare
 ```
 
-Tests (80, offline): `pytest -q`
+Tests (108, fully offline): `pytest -q`. Lint: `ruff check .`
 
 ## Acceleration (optional): Rust kernels and GPU
 
@@ -117,3 +120,14 @@ app.py (Streamlit: Assistant · Workbench · Monitor · Catalog · Settings)    
                                                                 ▼
                                                          ors/solvers/*  (22 algorithms)
 ```
+
+## Contributing
+
+Contributions are welcome: bug reports, new solvers, LLM providers, docs and translations. Read
+[CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the project rules and the pull request checklist. Everyone
+taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately
+as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+OR Studio is released under the [MIT License](LICENSE).

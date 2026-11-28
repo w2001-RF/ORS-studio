@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-25T20:24:09.443Z",
+  "specification": {
+    "path": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\candidate.json",
+    "sha256": "3f27812a70667caf8b31d36d3b7972473ddc7e8856056b3fa6fc175c2cfae22f",
+    "bytes": 3431
+  },
+  "artifact": {
+    "path": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+    "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+    "bytes": 828507
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\BXSW0279\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\candidate.json",
+        "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "3f27812a70667caf8b31d36d3b7972473ddc7e8856056b3fa6fc175c2cfae22f",
+          "bytes": 3431
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 861,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\BXSW0279\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\candidate.json",
+        "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "34181e06-de49-4e6c-8f71-3b5b249e12d5",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\candidate.json",
+        "output": "C:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+        "specification": {
+          "sha256": "3f27812a70667caf8b31d36d3b7972473ddc7e8856056b3fa6fc175c2cfae22f",
+          "bytes": 3431
+        },
+        "artifact": {
+          "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+          "bytes": 828507
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 286,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\BXSW0279\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+        "artifact": {
+          "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+          "bytes": 828507
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 49.5,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.5,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1.099,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 480,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 40,
+            "emptyTopRatio": 0.07,
+            "occupiedTop": 40,
+            "viewBoxTop": 0,
+            "canvasHeight": 568,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1153.125,
+            "actualBudgetPx": 1153.125,
+            "actualReaderWidth": 1183.125,
+            "desiredReaderWidth": 1183.125,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "ask",
+              "from": "analyst",
+              "to": "frontends"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 7.5,
+            "semanticTextCount": 30
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "34181e06-de49-4e6c-8f71-3b5b249e12d5"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 90443,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\BXSW0279\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "34181e06-de49-4e6c-8f71-3b5b249e12d5",
+        "artifact": {
+          "path": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+          "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+          "bytes": 828507
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-startup-timeout",
+            "severity": "error",
+            "message": "Chrome did not finish its initial DevTools handshake within the startup window.",
+            "subject": {
+              "artifact": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nDevTools remote debugging is disallowed by the system admin.\r\n[44048:36940:1125/202413.303:ERROR:chrome\\browser\\edge_dual_engine\\sitelist_downloader.cc:254] Sitelist download failed: ERR_NAME_NOT_RESOLVED url=https://itsupport.equant.com/EdgeChromium_Sitelist/Sitelist.xml cid=N/A status=-105\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=44048, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "do not edit or simplify the artifact because this is a browser-startup failure",
+              "retry browser-check once after host load subsides; if it repeats, stop and report the environment failure"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "or-studio.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nDevTools remote debugging is disallowed by the system admin.\r\n[44048:36940:1125/202413.303:ERROR:chrome\\browser\\edge_dual_engine\\sitelist_downloader.cc:254] Sitelist download failed: ERR_NAME_NOT_RESOLVED url=https://itsupport.equant.com/EdgeChromium_Sitelist/Sitelist.xml cid=N/A status=-105\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=44048, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-startup-timeout",
+      "severity": "error",
+      "message": "Chrome did not finish its initial DevTools handshake within the startup window.",
+      "subject": {
+        "artifact": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nDevTools remote debugging is disallowed by the system admin.\r\n[44048:36940:1125/202413.303:ERROR:chrome\\browser\\edge_dual_engine\\sitelist_downloader.cc:254] Sitelist download failed: ERR_NAME_NOT_RESOLVED url=https://itsupport.equant.com/EdgeChromium_Sitelist/Sitelist.xml cid=N/A status=-105\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=44048, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "do not edit or simplify the artifact because this is a browser-startup failure",
+        "retry browser-check once after host load subsides; if it repeats, stop and report the environment failure"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.finalize.json",
+    "summaryReceipt": "C:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.finalize-summary.json",
+    "browserCheckReceipt": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-25T20:25:41.566Z",
+  "durationMs": 92122,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.1",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.1",
+    "severity": "normal",
+    "summary": "Polishes automatic Architecture layout, spine labels, crossing reduction, and Classic styling, and deduplicates cited Explainer files.",
+    "checkedAt": "2026-11-25T20:24:09.797Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.1. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.1. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:b92b4d55446966fd74e5338a45d6de9a7a1b194420cd5eb14d2cdc39f1053b80"
+  }
+}

@@ -27,8 +27,10 @@ def test_cloud_instance_mix():
     data = {"sense": "min",
             "variables": [{"name": n, "low": 0, "type": "integer"} for n in types],
             "objective": {n: c for n, (_, _, c) in types.items()},
-            "constraints": [{"name": "vcpu", "coefs": {n: v for n, (v, _, _) in types.items()}, "sense": ">=", "rhs": 64},
-                            {"name": "ram", "coefs": {n: m for n, (_, m, _) in types.items()}, "sense": ">=", "rhs": 256},
+            "constraints": [{"name": "vcpu", "coefs": {n: v for n, (v, _, _) in types.items()},
+                             "sense": ">=", "rhs": 64},
+                            {"name": "ram", "coefs": {n: m for n, (_, m, _) in types.items()},
+                             "sense": ">=", "rhs": 256},
                             {"name": "machines", "coefs": {n: 1 for n in types}, "sense": "<=", "rhs": 20}]}
     r = solve("integer_programming", data)
     spec = list(types.values())
@@ -59,10 +61,9 @@ def test_kubernetes_bin_packing():
     cons = [{"name": f"place{p}", "coefs": {f"x{p}_{n}": 1 for n in range(nodes)}, "sense": "=", "rhs": 1}
             for p in range(len(pods))]
     for n in range(nodes):
-        cons.append({"name": f"cpu{n}", "coefs": {**{f"x{p}_{n}": c for p, (c, _) in enumerate(pods)}, f"y{n}": -cpu_cap},
-                     "sense": "<=", "rhs": 0})
-        cons.append({"name": f"mem{n}", "coefs": {**{f"x{p}_{n}": m for p, (_, m) in enumerate(pods)}, f"y{n}": -mem_cap},
-                     "sense": "<=", "rhs": 0})
+        for res, (i, cap) in {"cpu": (0, cpu_cap), "mem": (1, mem_cap)}.items():
+            coefs = {**{f"x{p}_{n}": pod[i] for p, pod in enumerate(pods)}, f"y{n}": -cap}
+            cons.append({"name": f"{res}{n}", "coefs": coefs, "sense": "<=", "rhs": 0})
     r = solve("integer_programming", {"sense": "min", "variables": variables,
                                       "objective": {f"y{n}": 1 for n in range(nodes)}, "constraints": cons})
     lower_bound = max(math.ceil(sum(c for c, _ in pods) / cpu_cap), math.ceil(sum(m for _, m in pods) / mem_cap))
@@ -158,7 +159,8 @@ def test_cdn_bandwidth_bottleneck():
 def test_data_replication_min_cost():
     supplies = {"src_eu": 6, "src_us": 4, "hub": 0, "dst_ap": -3, "dst_sa": -4, "dst_af": -3}
     edges = [("src_eu", "hub", 1, 5), ("src_us", "hub", 2, 5), ("src_eu", "dst_af", 3, None),
-             ("src_us", "dst_sa", 2, 3), ("hub", "dst_ap", 4, None), ("hub", "dst_sa", 3, None), ("hub", "dst_af", 2, None)]
+             ("src_us", "dst_sa", 2, 3), ("hub", "dst_ap", 4, None), ("hub", "dst_sa", 3, None),
+             ("hub", "dst_af", 2, None)]
     r = solve("min_cost_flow", {"supplies": supplies, "edges": [
         {"from": a, "to": b, "cost": c, **({"capacity": k} if k else {})} for a, b, c, k in edges]})
     variables = [{"name": f"f{i}", "low": 0, "up": k} for i, (_, _, _, k) in enumerate(edges)]
@@ -337,7 +339,8 @@ def test_cache_and_pool_tuning():
 def test_retry_policy_genetic():
     r = solve("genetic_algorithm", {
         "sense": "min", "objective": "(timeout - 3)**2 + 4*(retries - 2)**2 + (batch - 64)**2 / 100", "seed": 0,
-        "variables": [{"name": "timeout", "low": 0.5, "up": 10}, {"name": "retries", "low": 0, "up": 5, "type": "integer"},
+        "variables": [{"name": "timeout", "low": 0.5, "up": 10},
+                      {"name": "retries", "low": 0, "up": 5, "type": "integer"},
                       {"name": "batch", "low": 8, "up": 256}],
         "population": 80, "generations": 200})
     assert r.objective < 0.1 and round(r.solution["retries"]) == 2

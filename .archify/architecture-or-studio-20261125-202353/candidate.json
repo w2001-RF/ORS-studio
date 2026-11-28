@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OR Studio Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-or-studio-20261125-202353/or-studio.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "analyst", "type": "external", "label": "Analyst", "sublabel": "plain-language problem", "pos": [40, 290], "size": [140, 60] },
+    { "id": "frontends", "type": "frontend", "label": "Front ends", "sublabel": "app.py Streamlit · cli.py", "pos": [250, 290], "size": [150, 60] },
+    { "id": "agent", "type": "backend", "label": "ORAgent", "sublabel": "select → model → repair", "pos": [490, 290], "size": [150, 64], "tag": "ors/agent.py" },
+    { "id": "jobs", "type": "messagebus", "label": "JobManager", "sublabel": "thread pool · cancel", "pos": [730, 290], "size": [150, 64], "tag": "ors/jobs.py" },
+    { "id": "solvers", "type": "backend", "label": "Solver registry", "sublabel": "22 algorithms · @register", "pos": [1030, 290], "size": [160, 64], "tag": "ors/solvers/" },
+    { "id": "llm", "type": "backend", "label": "LLM adapters", "sublabel": "LLMClient · factory", "pos": [490, 160], "size": [150, 64], "tag": "ors/llm/" },
+    { "id": "providers", "type": "cloud", "label": "LLM providers", "sublabel": "Groq · Cloudflare · OpenAI …", "pos": [480, 40], "size": [170, 60] },
+    { "id": "env", "type": "security", "label": ".env", "sublabel": "API keys · roles", "pos": [250, 162], "size": [150, 60] },
+    { "id": "runs", "type": "database", "label": "runs/*.json", "sublabel": "job history", "pos": [730, 162], "size": [150, 60] },
+    { "id": "expr", "type": "security", "label": "expr.py", "sublabel": "AST-whitelisted eval", "pos": [1030, 440], "size": [160, 60] }
+  ],
+  "connections": [
+    { "id": "ask", "from": "analyst", "to": "frontends", "label": "problem", "variant": "emphasis" },
+    { "id": "formulate", "from": "frontends", "to": "agent", "label": "formulate", "variant": "emphasis" },
+    { "id": "submit", "from": "agent", "to": "jobs", "label": "submit", "variant": "emphasis" },
+    { "id": "solve", "from": "jobs", "to": "solvers", "label": "solve + Progress", "variant": "emphasis" },
+    { "id": "prompt", "from": "agent", "to": "llm", "label": "chat / JSON" },
+    { "id": "http", "from": "llm", "to": "providers", "label": "HTTPS + retry" },
+    { "id": "keys", "from": "env", "to": "llm", "label": "keys", "variant": "security" },
+    { "id": "persist", "from": "jobs", "to": "runs", "label": "persist" },
+    { "id": "compile", "from": "solvers", "to": "expr", "label": "compile expr", "variant": "security" },
+    { "id": "direct", "from": "frontends", "to": "jobs", "label": "direct JSON run", "variant": "dashed", "fromSide": "bottom", "toSide": "bottom" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "AI pipeline", "items": ["Modeler LLM picks an algorithm from REGISTRY", "Builds equations + solver_input", "Solver.validate errors go back to the LLM (≤2 repairs)", "Assistant LLM explains the result"] },
+    { "dot": "violet", "title": "Job engine", "items": ["queued → running → completed / failed / cancelled", "Progress: update · log · metric · check()", "Unfinished jobs marked failed on restart"] },
+    { "dot": "rose", "title": "Safety", "items": ["LLM output never reaches eval directly", "Secrets only in .env (git-ignored)", "MockAdapter keeps tests offline"] }
+  ]
+}

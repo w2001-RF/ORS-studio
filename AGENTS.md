@@ -13,9 +13,10 @@ front ends: Streamlit (`app.py`) and the CLI (`cli.py`).
 ```bash
 python -m venv .ors                     # the repo's venv is .ors/ (git-ignored)
 .ors/Scripts/activate                   # Windows; on Unix: source .ors/bin/activate
-pip install -r requirements.txt
+pip install -e ".[dev]"                 # or: pip install -r requirements.txt
 
-pytest -q                               # 80 tests, fully offline, a few seconds
+pytest -q                               # 108 tests, fully offline, a few seconds
+ruff check .                            # lint (config in pyproject.toml)
 OR_NATIVE=off pytest -q                 # same suite on the pure-Python solver paths
 cd native && maturin develop --release  # rebuild the Rust kernels after editing native/src
 streamlit run app.py                    # UI

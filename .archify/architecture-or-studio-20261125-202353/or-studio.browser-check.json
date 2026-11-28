@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "browser-check",
+  "evidenceKind": "automated-browser",
+  "status": "fail",
+  "visualReview": "not-requested",
+  "provenance": "current",
+  "deliveryReceiptId": "34181e06-de49-4e6c-8f71-3b5b249e12d5",
+  "artifact": {
+    "path": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+    "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+    "bytes": 828507
+  },
+  "state": {
+    "detail": "read",
+    "motion": "still"
+  },
+  "chrome": {
+    "status": "available",
+    "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-startup-timeout",
+      "severity": "error",
+      "message": "Chrome did not finish its initial DevTools handshake within the startup window.",
+      "subject": {
+        "artifact": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nDevTools remote debugging is disallowed by the system admin.\r\n[44048:36940:1125/202413.303:ERROR:chrome\\browser\\edge_dual_engine\\sitelist_downloader.cc:254] Sitelist download failed: ERR_NAME_NOT_RESOLVED url=https://itsupport.equant.com/EdgeChromium_Sitelist/Sitelist.xml cid=N/A status=-105\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=44048, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "do not edit or simplify the artifact because this is a browser-startup failure",
+        "retry browser-check once after host load subsides; if it repeats, stop and report the environment failure"
+      ]
+    }
+  ],
+  "containment": {
+    "status": "fail",
+    "policy": "fit-or-reader-declared-readable-vertical-scroll",
+    "viewports": []
+  },
+  "themeStates": {
+    "status": "fail",
+    "viewports": []
+  },
+  "readability": {
+    "status": "fail",
+    "minimumProjectedNodeTextPx": 6,
+    "viewports": []
+  },
+  "viewerChrome": {
+    "status": "fail",
+    "viewports": []
+  },
+  "captures": {
+    "status": "not-requested",
+    "screenshots": [],
+    "contactSheet": null
+  },
+  "sidecars": {
+    "receipt": "or-studio.browser-check.json",
+    "files": []
+  },
+  "error": "Chrome DevTools protocol timeout failed: Target.getTargets: timed out after 90000ms [ERR_CHROME_CDP_TIMEOUT]\nChrome process: still running.\nChrome stderr:\nDevTools remote debugging is disallowed by the system admin.\r\n[44048:36940:1125/202413.303:ERROR:chrome\\browser\\edge_dual_engine\\sitelist_downloader.cc:254] Sitelist download failed: ERR_NAME_NOT_RESOLVED url=https://itsupport.equant.com/EdgeChromium_Sitelist/Sitelist.xml cid=N/A status=-105\nWindows browser startup may have relaunched before connecting to the DevTools pipe. Retry from a non-elevated PowerShell opened normally, outside an elevated or compatibility-mode parent. Archify does not disable browser de-elevation or the sandbox to preserve pipe handles.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=44048, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=0, messages=0, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=1, writtenBytes=50, bufferedBytes=0."
+}

@@ -1,0 +1,21 @@
+name: Feature or new algorithm
+description: Suggest an improvement, a new solver or a new LLM provider
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: For a new solver, give the algorithm, its input format and a small example with a known optimum.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to implement this myself

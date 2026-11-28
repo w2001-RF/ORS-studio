@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: solver
+    attributes:
+      label: Solver or component
+      placeholder: e.g. transportation, ORAgent, Streamlit Monitor page, cli.py run
+  - type: textarea
+    id: input
+    attributes:
+      label: Input to reproduce
+      description: The solver JSON or the plain-language prompt. Remove any API keys or private data.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or traceback
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: OS, Python version, OR Studio version, LLM provider, Rust kernels on/off

@@ -127,7 +127,6 @@ def test_validation_messages():
 
 
 # ---- Rust kernels & batched (CPU/GPU) evaluation -------------------------------
-import numpy as np
 import pytest
 
 from ors.solvers import native

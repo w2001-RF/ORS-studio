@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "34181e06-de49-4e6c-8f71-3b5b249e12d5",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "c:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\candidate.json",
+  "output": "C:\\Users\\BXSW0279\\Desktop\\Projects\\or_studio\\.archify\\architecture-or-studio-20261125-202353\\or-studio.html",
+  "specification": {
+    "sha256": "3f27812a70667caf8b31d36d3b7972473ddc7e8856056b3fa6fc175c2cfae22f",
+    "bytes": 3431
+  },
+  "artifact": {
+    "sha256": "7c8d5fb170b5d8b81162edaddbde4941978cfe905e8108197f14643a62d005f2",
+    "bytes": 828507
+  }
+}
