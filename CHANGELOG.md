@@ -9,6 +9,12 @@ All notable changes to this project are documented here. The format follows
 - `metaheuristic` solver backed by the optional mealpy package: TLBO, WOA, GWO, PSO, L-SHADE, SMA, HHO,
   ABC, EO and AEO, with continuous, integer and binary variables, penalty constraints, live convergence
   and cancellation. Registered only when mealpy is installed.
+  - Permutation modes: `tsp` (closed or open), m-machine `flow_shop` (makespan), single-machine
+    `weighted_tardiness` and `qap`, scored by fixed numpy code. The best permutation is polished by an
+    iterated local search (swap, 2-opt and insertion moves with double-bridge kicks); set
+    `"local_search": false` to see the raw mealpy result.
+  - `"compare": [...]` runs several algorithms on the same problem and returns a ranked comparison table, with
+    one convergence curve per algorithm in the monitor.
 - Open-source project files: MIT license, contributing guide, code of conduct, security policy, issue and pull
   request templates, CI workflow and `pyproject.toml` packaging (`pip install -e ".[dev]"`, `or-studio` command).
 - Software-engineering and DevOps scenario tests (`tests/test_devops_scenarios.py`), each checked against an
