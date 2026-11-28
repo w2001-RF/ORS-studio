@@ -51,3 +51,26 @@ jobs:
       - run: pip install -e ".[dev]" ./native
       - run: python -c "from ors.solvers import native; assert native.lib() is not None, 'ors_native not loaded'"
       - run: pytest -q
+
+  metaheuristics:
+    name: test with mealpy (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.10" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev,metaheuristics]"
+      # mealpy 3.0.3 pins numpy<=1.26 but works on numpy 2; --no-deps also skips its unused GPLv3 dependency opfunu
+      - run: pip install --no-deps "mealpy==3.0.3"
+      - run: python -c "from ors.solvers import REGISTRY; assert 'metaheuristic' in REGISTRY, 'mealpy solver not registered'"
+      - run: pytest -q -rs tests/test_metaheuristic.py
+      - run: pytest -q
