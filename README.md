@@ -119,7 +119,25 @@ streamlit run app.py
 | **Workbench** | Pick any solver, edit its JSON input and run it without the AI. |
 | **Monitor** | All jobs with live progress, logs, convergence charts and cancellation. |
 | **Catalog** | Every algorithm with its input format and an example. |
-| **Settings** | Choose providers and models, and enter keys for the current session. |
+| **Settings** | Admin console: LLM providers and a health check, live engine statistics and maintenance (cancel all, purge history), system resources, packages and masked configuration. |
+
+#### Restricting Settings to administrators
+
+With no access control configured (local development), Settings is open. As soon as `OR_ADMIN_EMAILS` is set,
+the page locks and only signed-in users whose email is on that list can open it. Sign-in uses Streamlit's
+OpenID Connect support (`st.login`); configure it in `.streamlit/secrets.toml` locally or in the Community Cloud
+**Secrets** box. [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example) has a full template.
+
+- **GitHub accounts.** GitHub does not speak OpenID Connect, so route it through an OIDC broker. With Auth0 (free
+  tier): create a *Regular Web Application*, enable only the **GitHub** social connection, add
+  `https://<your-app>.streamlit.app/oauth2callback` (and `http://localhost:8501/oauth2callback`) to *Allowed
+  Callback URLs*, then put its client ID, secret and `https://<tenant>.auth0.com/.well-known/openid-configuration`
+  in an `[auth.github]` section.
+- **Google or Microsoft accounts** work directly as `[auth.google]` / `[auth.microsoft]` sections.
+- **Streamlit Community Cloud accounts.** Cloud's own viewer list (App settings → Sharing → private app) can
+  only lock the *whole* app, not one page. Use it in addition to the above if the entire app should be private.
+
+The other pages stay public and keep using the server's default LLM keys.
 
 ### Command line
 

@@ -8,7 +8,8 @@ import time
 import pandas as pd
 import streamlit as st
 
-import ors  # noqa: F401  (loads .env)
+import ors  # loads .env
+from ors import access, monitoring
 from ors.compute import device_info
 from ors.solvers import native
 from ors.agent import Formulation, ORAgent
@@ -356,9 +357,77 @@ def page_catalog():
                 st.json(s.example, expanded=False)
 
 
-def page_settings():
-    st.title("⚙️ LLM settings")
-    st.caption("Keys typed here live only in this browser session. Put permanent keys in `.env`.")
+def _secret(name: str):
+    """A value from st.secrets, or None when there is no secrets file or no such key."""
+    try:
+        return st.secrets.get(name)
+    except Exception:  # noqa: BLE001 - st.secrets raises when no secrets.toml exists
+        return None
+
+
+def auth_providers() -> list[str]:
+    """Named [auth.<name>] OIDC providers from secrets, or ["default"] for a single flat [auth] section."""
+    cfg = _secret("auth")
+    if not cfg:
+        return []
+    named = [k for k, v in cfg.items() if hasattr(v, "get") and v.get("client_id")]
+    return named or (["default"] if cfg.get("client_id") else [])
+
+
+def admin_decision() -> access.Decision:
+    raw = _secret("OR_ADMIN_EMAILS") or os.getenv("OR_ADMIN_EMAILS", "")
+    allow = access.parse_allowlist(",".join(raw) if isinstance(raw, (list, tuple)) else str(raw))
+    configured = bool(auth_providers())
+    logged = configured and bool(st.user.get("is_logged_in", False))
+    return access.decide(allow, configured, logged, st.user.get("email") if logged else None,
+                         st.user.get("email_verified") if logged else None)
+
+
+PROVIDER_LABELS = {"github": "GitHub", "google": "Google", "microsoft": "Microsoft", "auth0": "Auth0",
+                   "default": "your account"}
+
+
+def admin_gate(d: access.Decision) -> bool:
+    """True when the visitor may see the admin console; otherwise renders the sign-in or refusal screen."""
+    if d.allowed:
+        return True
+    st.title("🔐 Admin settings")
+    if d.state == access.LOCKED:
+        st.error(d.reason)
+        st.caption("Add an `[auth]` OIDC provider and `OR_ADMIN_EMAILS` to the app secrets (see README).")
+    elif d.state == access.LOGIN:
+        st.info("Settings and monitoring are restricted to administrators. " + d.reason)
+        for p in auth_providers():
+            if st.button(f"Sign in with {PROVIDER_LABELS.get(p, p.title())}", key=f"login_{p}", type="primary"):
+                st.login(None if p == "default" else p)
+    else:
+        st.error(d.reason)
+        if st.button("Log out"):
+            st.logout()
+    return False
+
+
+def probe_llm(role: str) -> tuple[bool, str]:
+    """Send a tiny JSON prompt, record latency and outcome in the session's health history."""
+    cfg = st.session_state.llm_cfg[role]
+    row = {"time": time.strftime("%H:%M:%S"), "role": role, "provider": cfg["provider"],
+           "model": cfg.get("model") or DEFAULT_MODELS.get(cfg["provider"], ""), "ok": False, "latency s": None}
+    try:
+        llm = build_llm(role)
+        t = time.time()
+        r = llm.chat([Message("user", 'Reply with the JSON {"ok": true}')], json_mode=True)
+        row.update({"ok": True, "latency s": round(time.time() - t, 2), "detail": r.text[:120]})
+        msg = f"{llm.describe()} answered in {row['latency s']:.2f}s: {r.text[:200]}"
+    except (LLMError, ValueError) as e:
+        row["detail"] = msg = str(e)[:300]
+    hist = st.session_state.setdefault("llm_health", [])
+    hist.append(row)
+    del hist[:-50]
+    return row["ok"], msg
+
+
+def settings_llm():
+    st.caption("Keys typed here live only in this browser session. Put permanent keys in `.env` or app secrets.")
     for role, label in (("assistant", "💬 Assistant (chat & explanations) — default Groq"),
                         ("modeler", "🧠 Modeler / system model (formulation engine) — default Cloudflare Llama")):
         st.subheader(label)
@@ -380,14 +449,131 @@ def page_settings():
         cfg["temperature"] = cols[-1].slider("temperature", 0.0, 1.0, float(cfg.get("temperature", 0.1)),
                                              key=f"{role}_temp")
         if st.button("🔌 Test connection", key=f"{role}_test"):
-            try:
-                llm = build_llm(role)
-                t = time.time()
-                r = llm.chat([Message("user", 'Reply with the JSON {"ok": true}')], json_mode=True)
-                st.success(f"{llm.describe()} answered in {time.time() - t:.2f}s: {r.text[:200]}")
-            except (LLMError, ValueError) as e:
-                st.error(str(e))
+            ok, msg = probe_llm(role)
+            (st.success if ok else st.error)(msg)
         st.divider()
+    st.subheader("🩺 Provider health")
+    if st.button("Check both roles now"):
+        for role in ("assistant", "modeler"):
+            probe_llm(role)
+    hist = st.session_state.get("llm_health", [])
+    if hist:
+        st.dataframe(pd.DataFrame(hist[::-1]), hide_index=True, width="stretch")
+    else:
+        st.caption("No checks yet in this session.")
+
+
+def _fmt_duration(s: float) -> str:
+    h, rem = divmod(int(s), 3600)
+    return f"{h}h {rem // 60:02d}m" if h else f"{rem // 60}m {rem % 60:02d}s"
+
+
+def settings_engine():
+    jm = job_manager()
+
+    @st.fragment(run_every=3.0)
+    def live():
+        s = jm.stats()
+        c = st.columns(6)
+        c[0].metric("Workers", s["workers"])
+        c[1].metric("Queued", s["queued"])
+        c[2].metric("Running", s["running"])
+        c[3].metric("Success rate", f"{s['success_rate']:.0%}" if s["success_rate"] is not None else "—")
+        c[4].metric("Finished (1h)", s["finished_last_window"])
+        c[5].metric("Engine uptime", _fmt_duration(s["uptime_s"]))
+        if s["queued"]:
+            st.warning(f"{s['queued']} job(s) waiting for a worker; raise OR_MAX_WORKERS if the host has spare CPU.")
+        if s["per_solver"]:
+            st.markdown("**Per solver**")
+            df = pd.DataFrame(s["per_solver"])
+            st.dataframe(df, hide_index=True, width="stretch")
+            timed = df.dropna(subset=["avg_s"])
+            if not timed.empty:
+                st.bar_chart(timed.set_index("solver")[["avg_s"]], y_label="avg seconds")
+        failed = [j for j in jm.list() if j.status == "failed"][:10]
+        if failed:
+            st.markdown("**Recent failures**")
+            st.dataframe(pd.DataFrame([{"id": j.id, "solver": j.solver, "title": j.title, "error": j.error,
+                                        "finished": time.strftime("%Y-%m-%d %H:%M:%S",
+                                                                  time.localtime(j.finished_at or j.created_at))}
+                                       for j in failed]), hide_index=True, width="stretch")
+
+    live()
+    st.divider()
+    st.subheader("Maintenance")
+    c1, c2 = st.columns(2)
+    with c1.container(border=True):
+        st.markdown("**Cancel every queued or running job**")
+        sure = st.checkbox("I understand running work will be lost", key="confirm_cancel_all")
+        if st.button("🛑 Cancel all", disabled=not sure):
+            st.success(f"Cancelled {jm.cancel_all()} job(s).")
+    with c2.container(border=True):
+        st.markdown("**Purge finished jobs from history**")
+        statuses = st.multiselect("Statuses", sorted(FINAL), default=["cancelled", "failed"])
+        days = st.number_input("Older than (days)", min_value=0, value=7, step=1)
+        if st.button("🗑 Purge", disabled=not statuses):
+            st.success(f"Deleted {jm.purge(set(statuses), older_than_s=days * 86400)} job(s).")
+    usage = monitoring.dir_usage(jm.storage)
+    st.caption(f"Run history: {usage['files']} file(s), {usage['mb']:.2f} MB in `{usage['path']}`")
+
+
+def settings_system():
+    if st.button("↻ Refresh"):
+        st.rerun()
+    info = monitoring.system_info()
+    c = st.columns(4)
+    c[0].metric("Python", info["python"])
+    c[1].metric("CPUs", info["cpus"] or "—")
+    c[2].metric("Threads", info["threads"])
+    c[3].metric("Load avg (1/5/15 min)", " / ".join(map(str, info["load_avg"])) if info["load_avg"] else "—")
+    c = st.columns(3)
+    c[0].metric("Process memory", f"{info['process_mb']:.0f} MB" if info["process_mb"] else "—")
+    used, limit = info["container_mb"], info["container_limit_mb"]
+    c[1].metric("Container memory", f"{used:.0f} MB" if used else "—")
+    c[2].metric("Container limit", f"{limit:.0f} MB" if limit else "—")
+    if used and limit:
+        st.progress(min(1.0, used / limit), text=f"Memory use {used / limit:.0%} of the container limit")
+    st.caption(f"{info['platform']} · compute: {device_info()} · solver kernels: {native.engine()} · "
+               f"{len(REGISTRY)} solvers registered · OR Studio {ors.__version__}")
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Packages**")
+        st.dataframe(pd.DataFrame([{"package": k, "version": v or "not installed"}
+                                   for k, v in monitoring.package_versions().items()]),
+                     hide_index=True, width="stretch")
+    with right:
+        st.markdown("**Configuration** (secrets show only whether they are set)")
+        st.dataframe(pd.DataFrame(monitoring.config_overview()), hide_index=True, width="stretch")
+
+
+def settings_access(d: access.Decision):
+    if d.state == access.OPEN:
+        st.warning("Access control is off: anyone who can open the app can use this page. To lock it, configure "
+                   "an `[auth]` OIDC provider and `OR_ADMIN_EMAILS` in the app secrets.")
+        return
+    st.success(d.reason)
+    st.dataframe(pd.DataFrame([{"field": k, "value": str(v)} for k, v in (
+        ("name", st.user.get("name")), ("email", st.user.get("email")),
+        ("identity", str(st.user.get("sub", "")).split("|")[0] or "—"),
+        ("sign-in providers", ", ".join(auth_providers())))]), hide_index=True, width="stretch")
+    if st.button("Log out", key="logout_access"):
+        st.logout()
+
+
+def page_settings():
+    d = admin_decision()
+    if not admin_gate(d):
+        return
+    st.title("⚙️ Settings & monitoring")
+    tabs = st.tabs(["🧠 LLM providers", "📈 Engine", "🖥 System", "🔐 Access"])
+    with tabs[0]:
+        settings_llm()
+    with tabs[1]:
+        settings_engine()
+    with tabs[2]:
+        settings_system()
+    with tabs[3]:
+        settings_access(d)
 
 
 # ---------------------------------------------------------------- main

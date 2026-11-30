@@ -59,6 +59,7 @@ class JobManager:
         self._jobs: dict[str, Job] = {}
         self._cancel: dict[str, threading.Event] = {}
         self._lock = threading.RLock()
+        self.max_workers, self.started_at = max_workers, time.time()
         self.storage = Path(storage_dir)
         self.storage.mkdir(parents=True, exist_ok=True)
         self._load_history()
@@ -124,6 +125,40 @@ class JobManager:
             j = self._jobs.pop(job_id, None)
         if j:
             (self.storage / f"{job_id}.json").unlink(missing_ok=True)
+
+    def cancel_all(self) -> int:
+        """Cancel every queued or running job; returns how many were cancelled."""
+        return sum(self.cancel(j.id) for j in self.list() if j.status not in FINAL)
+
+    def purge(self, statuses: set[str] = FINAL, older_than_s: float = 0.0) -> int:
+        """Delete finished jobs with one of `statuses` that finished more than `older_than_s` seconds ago."""
+        cutoff = time.time() - older_than_s
+        ids = [j.id for j in self.list() if j.status in statuses & FINAL and (j.finished_at or j.created_at) <= cutoff]
+        for jid in ids:
+            self.delete(jid)
+        return len(ids)
+
+    def stats(self, window_s: float = 3600.0) -> dict[str, Any]:
+        """Engine health: queue depth, outcome counts, success rate, throughput and per-solver timings."""
+        jobs, now = self.list(), time.time()
+        counts = {s: sum(j.status == s for j in jobs) for s in (QUEUED, RUNNING, COMPLETED, FAILED, CANCELLED)}
+        done = counts[COMPLETED] + counts[FAILED]
+        per: dict[str, dict[str, Any]] = {}
+        for j in jobs:
+            r = per.setdefault(j.solver, {"solver": j.solver, "runs": 0, "completed": 0, "failed": 0, "_t": []})
+            r["runs"] += 1
+            if j.status in (COMPLETED, FAILED):
+                r[j.status] += 1
+            if j.status == COMPLETED and j.started_at and j.finished_at:
+                r["_t"].append(j.finished_at - j.started_at)
+        for r in per.values():
+            t = r.pop("_t")
+            r["avg_s"] = round(sum(t) / len(t), 4) if t else None
+            r["max_s"] = round(max(t), 4) if t else None
+        return {"workers": self.max_workers, "uptime_s": now - self.started_at, "total": len(jobs), **counts,
+                "success_rate": counts[COMPLETED] / done if done else None,
+                "finished_last_window": sum(bool(j.finished_at and now - j.finished_at <= window_s) for j in jobs),
+                "window_s": window_s, "per_solver": sorted(per.values(), key=lambda r: -r["runs"])}
 
     # ---- internals ---------------------------------------------------------
     def _event(self, job: Job, kind: str, payload: Any) -> None:
