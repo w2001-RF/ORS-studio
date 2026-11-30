@@ -13,7 +13,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # abi3: one build works on every CPython >= 3.9 (including versions newer than PyO3 knows)
-pyo3 = { version = "0.25", features = ["abi3-py39"] }
+pyo3 = { version = "0.30", features = ["abi3-py39"] }
 
 [profile.release]
 lto = true
