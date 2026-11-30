@@ -15,7 +15,7 @@ python -m venv .ors                     # the repo's venv is .ors/ (git-ignored)
 .ors/Scripts/activate                   # Windows; on Unix: source .ors/bin/activate
 pip install -e ".[dev]"                 # or: pip install -r requirements.txt
 
-pytest -q                               # 108 tests, fully offline, a few seconds
+pytest -q                               # 160 tests with mealpy (111 without), fully offline
 ruff check .                            # lint (config in pyproject.toml)
 OR_NATIVE=off pytest -q                 # same suite on the pure-Python solver paths
 cd native && maturin develop --release  # rebuild the Rust kernels after editing native/src
@@ -53,6 +53,8 @@ Run `pytest -q` before you say a change is finished. Tests must stay offline: us
 - **Rust kernels** (`native/src/lib.rs`) must keep a Python fallback with the same result shape, release the GIL
   for compute (`py.allow_threads`) and call the Python `check`/progress callbacks between chunks. Add a test
   comparing both engines (`needs_rust` marker) and run the suite with `OR_NATIVE=off` too.
+- **mealpy** is optional: import it only inside `ors/solvers/metaheuristic.py` (lazily), and keep the solver
+  unregistered when it is missing. Permutation objectives are fixed numpy code, never model text.
 - **GPU code** goes through `ors.compute` (`backend_for`, `xp`). Never import `cupy` directly in a solver; CPU
   must always work.
 
