@@ -1,0 +1,70 @@
+{
+ "title": "Détection d'arbitrage : cycle négatif dans le graphe -log(taux)",
+ "notes": [
+  "Edge weight = -ln(rate). A round trip multiplies money by prod(rates) > 1 exactly when its weights sum to < 0, so a negative cycle (status 'unbounded') signals an arbitrage. Bellman-Ford is used automatically because weights are negative. Illustrative data and a decision-support example, not investment advice."
+ ],
+ "directed": true,
+ "source": "MAD",
+ "edges": [
+  {
+   "from": "EUR",
+   "to": "MAD",
+   "weight": -2.37914605
+  },
+  {
+   "from": "MAD",
+   "to": "EUR",
+   "weight": 2.37994621
+  },
+  {
+   "from": "USD",
+   "to": "MAD",
+   "weight": -2.29717247
+  },
+  {
+   "from": "MAD",
+   "to": "USD",
+   "weight": 2.29797263
+  },
+  {
+   "from": "GBP",
+   "to": "MAD",
+   "weight": -2.53329673
+  },
+  {
+   "from": "MAD",
+   "to": "GBP",
+   "weight": 2.53409689
+  },
+  {
+   "from": "EUR",
+   "to": "USD",
+   "weight": -0.08485976
+  },
+  {
+   "from": "USD",
+   "to": "EUR",
+   "weight": 0.08565992
+  },
+  {
+   "from": "GBP",
+   "to": "USD",
+   "weight": -0.23546224
+  },
+  {
+   "from": "USD",
+   "to": "GBP",
+   "weight": 0.2362624
+  },
+  {
+   "from": "EUR",
+   "to": "GBP",
+   "weight": 0.15471744
+  },
+  {
+   "from": "GBP",
+   "to": "EUR",
+   "weight": -0.15391728
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "title": "Allocation de portefeuille (Markowitz) : variance minimale pour un rendement cible",
+ "notes": [
+  "w_x = share of the portfolio in asset x. Minimise yearly variance s.t. expected return >= 8%, fully invested, no short selling, max 25% per stock, max 40% in banks, bonds up to 100%.",
+  "Re-run with several targets to draw the efficient frontier. Illustrative data and a decision-support example, not investment advice."
+ ],
+ "assets": [
+  {
+   "ticker": "IAM",
+   "name": "Itissalat Al-Maghrib (Maroc Telecom)",
+   "sector": "Telecom",
+   "expected_return": 0.06,
+   "volatility": 0.18,
+   "beta": 0.8
+  },
+  {
+   "ticker": "ATW",
+   "name": "Attijariwafa Bank",
+   "sector": "Banks",
+   "expected_return": 0.1,
+   "volatility": 0.2,
+   "beta": 1.1
+  },
+  {
+   "ticker": "BCP",
+   "name": "Banque Centrale Populaire",
+   "sector": "Banks",
+   "expected_return": 0.09,
+   "volatility": 0.19,
+   "beta": 1.0
+  },
+  {
+   "ticker": "LHM",
+   "name": "LafargeHolcim Maroc",
+   "sector": "Building materials",
+   "expected_return": 0.09,
+   "volatility": 0.22,
+   "beta": 0.9
+  },
+  {
+   "ticker": "CSR",
+   "name": "Cosumar",
+   "sector": "Agri-food",
+   "expected_return": 0.07,
+   "volatility": 0.17,
+   "beta": 0.7
+  },
+  {
+   "ticker": "MNG",
+   "name": "Managem",
+   "sector": "Mining",
+   "expected_return": 0.14,
+   "volatility": 0.35,
+   "beta": 1.3
+  },
+  {
+   "ticker": "TQM",
+   "name": "Taqa Morocco",
+   "sector": "Utilities",
+   "expected_return": 0.08,
+   "volatility": 0.2,
+   "beta": 0.8
+  },
+  {
+   "ticker": "MSA",
+   "name": "Marsa Maroc",
+   "sector": "Transport",
+   "expected_return": 0.12,
+   "volatility": 0.28,
+   "beta": 1.2
+  },
+  {
+   "ticker": "BDT",
+   "name": "Moroccan Treasury bond fund (OPCVM obligataire)",
+   "sector": "Bonds",
+   "expected_return": 0.035,
+   "volatility": 0.03,
+   "beta": 0.0
+  }
+ ],
+ "sense": "min",
+ "objective": "0.032400*w_iam**2 + 0.040000*w_atw**2 + 0.036100*w_bcp**2 + 0.048400*w_lhm**2 + 0.028900*w_csr**2 + 0.122500*w_mng**2 + 0.040000*w_tqm**2 + 0.078400*w_msa**2 + 0.000900*w_bdt**2 + 0.034496*w_iam*w_atw + 0.031360*w_iam*w_bcp + 0.028224*w_iam*w_lhm + 0.021952*w_iam*w_csr + 0.040768*w_iam*w_mng + 0.025088*w_iam*w_tqm + 0.037632*w_iam*w_msa + 0.000000*w_iam*w_bdt + 0.043120*w_atw*w_bcp + 0.038808*w_atw*w_lhm + 0.030184*w_atw*w_csr + 0.056056*w_atw*w_mng + 0.034496*w_atw*w_tqm + 0.051744*w_atw*w_msa + 0.000000*w_atw*w_bdt + 0.035280*w_bcp*w_lhm + 0.027440*w_bcp*w_csr + 0.050960*w_bcp*w_mng + 0.031360*w_bcp*w_tqm + 0.047040*w_bcp*w_msa + 0.000000*w_bcp*w_bdt + 0.024696*w_lhm*w_csr + 0.045864*w_lhm*w_mng + 0.028224*w_lhm*w_tqm + 0.042336*w_lhm*w_msa + 0.000000*w_lhm*w_bdt + 0.035672*w_csr*w_mng + 0.021952*w_csr*w_tqm + 0.032928*w_csr*w_msa + 0.000000*w_csr*w_bdt + 0.040768*w_mng*w_tqm + 0.061152*w_mng*w_msa + 0.000000*w_mng*w_bdt + 0.037632*w_tqm*w_msa + 0.000000*w_tqm*w_bdt + 0.000000*w_msa*w_bdt",
+ "variables": [
+  {
+   "name": "w_iam",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_atw",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_bcp",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_lhm",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_csr",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_mng",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_tqm",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_msa",
+   "low": 0,
+   "up": 0.25,
+   "init": 0.1111111111111111
+  },
+  {
+   "name": "w_bdt",
+   "low": 0,
+   "up": 1.0,
+   "init": 0.1111111111111111
+  }
+ ],
+ "constraints": [
+  {
+   "expr": "w_iam + w_atw + w_bcp + w_lhm + w_csr + w_mng + w_tqm + w_msa + w_bdt",
+   "sense": "=",
+   "rhs": 1
+  },
+  {
+   "expr": "0.06*w_iam + 0.1*w_atw + 0.09*w_bcp + 0.09*w_lhm + 0.07*w_csr + 0.14*w_mng + 0.08*w_tqm + 0.12*w_msa + 0.035*w_bdt",
+   "sense": ">=",
+   "rhs": 0.08
+  },
+  {
+   "expr": "w_atw + w_bcp",
+   "sense": "<=",
+   "rhs": 0.4
+  }
+ ],
+ "multistart": 6
+}

@@ -1,0 +1,9533 @@
+{
+ "title": "Gestion des risques : achats / ventes à horizon trimestriel sous contrainte de CVaR 95 % (Monte-Carlo)",
+ "notes": [
+  "buy_x / sell_x = shares to buy / sell today, hold_x = shares after trading, cash_end = cash left, var = 95% VaR of the loss over the 3-month horizon at the optimum (DH).",
+  "Objective = expected portfolio value in 3 months (DH), net of trading fees. With a 1-month horizon the expected gain (~0.5%) is below the 0.6% buying fee, so the model would never buy.",
+  "Risk: 95% CVaR of the 3-month loss <= 10% of today's value (104,200 DH) over 300 Monte-Carlo scenarios: Student-t market factor (df 4, fat tails) with 3 crash scenarios at -20% for the market, one-factor MASI model, seed 7.",
+  "Fees 0.6% per side. Max 25% per stock, 40% per sector, min 5% cash. No short selling. Illustrative data and a decision-support example, not investment advice."
+ ],
+ "portfolio_value_dh": 104200.0,
+ "cash_dh": 20000.0,
+ "catalogue": [
+  {
+   "ticker": "IAM",
+   "company": "Itissalat Al-Maghrib (Maroc Telecom)",
+   "sector": "Telecom",
+   "price_dh": 95.0,
+   "shares_held": 200,
+   "expected_return_year": 0.06,
+   "volatility_year": 0.18,
+   "beta_masi": 0.8,
+   "scenario_mean_return_horizon": 0.00374
+  },
+  {
+   "ticker": "ATW",
+   "company": "Attijariwafa Bank",
+   "sector": "Banks",
+   "price_dh": 690.0,
+   "shares_held": 30,
+   "expected_return_year": 0.1,
+   "volatility_year": 0.2,
+   "beta_masi": 1.1,
+   "scenario_mean_return_horizon": 0.01377
+  },
+  {
+   "ticker": "BCP",
+   "company": "Banque Centrale Populaire",
+   "sector": "Banks",
+   "price_dh": 290.0,
+   "shares_held": 0,
+   "expected_return_year": 0.09,
+   "volatility_year": 0.19,
+   "beta_masi": 1.0,
+   "scenario_mean_return_horizon": 0.00778
+  },
+  {
+   "ticker": "BOA",
+   "company": "Bank of Africa",
+   "sector": "Banks",
+   "price_dh": 230.0,
+   "shares_held": 0,
+   "expected_return_year": 0.09,
+   "volatility_year": 0.22,
+   "beta_masi": 1.1,
+   "scenario_mean_return_horizon": 0.01205
+  },
+  {
+   "ticker": "LHM",
+   "company": "LafargeHolcim Maroc",
+   "sector": "Building materials",
+   "price_dh": 1950.0,
+   "shares_held": 0,
+   "expected_return_year": 0.09,
+   "volatility_year": 0.22,
+   "beta_masi": 0.9,
+   "scenario_mean_return_horizon": 0.01184
+  },
+  {
+   "ticker": "CSR",
+   "company": "Cosumar",
+   "sector": "Agri-food",
+   "price_dh": 190.0,
+   "shares_held": 50,
+   "expected_return_year": 0.07,
+   "volatility_year": 0.17,
+   "beta_masi": 0.7,
+   "scenario_mean_return_horizon": 0.01252
+  },
+  {
+   "ticker": "MNG",
+   "company": "Managem",
+   "sector": "Mining",
+   "price_dh": 4500.0,
+   "shares_held": 0,
+   "expected_return_year": 0.14,
+   "volatility_year": 0.35,
+   "beta_masi": 1.3,
+   "scenario_mean_return_horizon": 0.0072
+  },
+  {
+   "ticker": "TQM",
+   "company": "Taqa Morocco",
+   "sector": "Utilities",
+   "price_dh": 1500.0,
+   "shares_held": 0,
+   "expected_return_year": 0.08,
+   "volatility_year": 0.2,
+   "beta_masi": 0.8,
+   "scenario_mean_return_horizon": 0.01852
+  },
+  {
+   "ticker": "LBV",
+   "company": "Label'Vie",
+   "sector": "Distribution",
+   "price_dh": 4500.0,
+   "shares_held": 0,
+   "expected_return_year": 0.09,
+   "volatility_year": 0.24,
+   "beta_masi": 0.9,
+   "scenario_mean_return_horizon": 0.00811
+  },
+  {
+   "ticker": "MSA",
+   "company": "Marsa Maroc",
+   "sector": "Transport",
+   "price_dh": 700.0,
+   "shares_held": 0,
+   "expected_return_year": 0.12,
+   "volatility_year": 0.28,
+   "beta_masi": 1.2,
+   "scenario_mean_return_horizon": 0.01585
+  },
+  {
+   "ticker": "ADH",
+   "company": "Douja Prom Addoha",
+   "sector": "Real estate",
+   "price_dh": 35.0,
+   "shares_held": 1000,
+   "expected_return_year": 0.11,
+   "volatility_year": 0.4,
+   "beta_masi": 1.5,
+   "scenario_mean_return_horizon": 0.02283
+  },
+  {
+   "ticker": "TGC",
+   "company": "TGCC",
+   "sector": "Construction",
+   "price_dh": 700.0,
+   "shares_held": 0,
+   "expected_return_year": 0.13,
+   "volatility_year": 0.33,
+   "beta_masi": 1.3,
+   "scenario_mean_return_horizon": -0.00248
+  }
+ ],
+ "sense": "max",
+ "variables": [
+  {
+   "name": "cash_end",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_iam",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_iam",
+   "low": 0,
+   "up": 200,
+   "type": "integer"
+  },
+  {
+   "name": "hold_iam",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_atw",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_atw",
+   "low": 0,
+   "up": 30,
+   "type": "integer"
+  },
+  {
+   "name": "hold_atw",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_bcp",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_bcp",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_bcp",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_boa",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_boa",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_boa",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_lhm",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_lhm",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_lhm",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_csr",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_csr",
+   "low": 0,
+   "up": 50,
+   "type": "integer"
+  },
+  {
+   "name": "hold_csr",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_mng",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_mng",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_mng",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_tqm",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_tqm",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_tqm",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_lbv",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_lbv",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_lbv",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_msa",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_msa",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_msa",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_adh",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_adh",
+   "low": 0,
+   "up": 1000,
+   "type": "integer"
+  },
+  {
+   "name": "hold_adh",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "buy_tgc",
+   "low": 0,
+   "up": null,
+   "type": "integer"
+  },
+  {
+   "name": "sell_tgc",
+   "low": 0,
+   "up": 0,
+   "type": "integer"
+  },
+  {
+   "name": "hold_tgc",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "var",
+   "low": null,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_0",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_1",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_2",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_3",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_4",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_5",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_6",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_7",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_8",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_9",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_10",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_11",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_12",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_13",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_14",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_15",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_16",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_17",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_18",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_19",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_20",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_21",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_22",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_23",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_24",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_25",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_26",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_27",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_28",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_29",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_30",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_31",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_32",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_33",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_34",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_35",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_36",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_37",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_38",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_39",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_40",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_41",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_42",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_43",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_44",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_45",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_46",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_47",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_48",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_49",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_50",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_51",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_52",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_53",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_54",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_55",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_56",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_57",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_58",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_59",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_60",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_61",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_62",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_63",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_64",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_65",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_66",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_67",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_68",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_69",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_70",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_71",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_72",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_73",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_74",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_75",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_76",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_77",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_78",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_79",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_80",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_81",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_82",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_83",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_84",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_85",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_86",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_87",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_88",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_89",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_90",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_91",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_92",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_93",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_94",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_95",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_96",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_97",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_98",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_99",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_100",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_101",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_102",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_103",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_104",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_105",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_106",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_107",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_108",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_109",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_110",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_111",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_112",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_113",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_114",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_115",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_116",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_117",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_118",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_119",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_120",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_121",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_122",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_123",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_124",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_125",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_126",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_127",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_128",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_129",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_130",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_131",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_132",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_133",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_134",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_135",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_136",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_137",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_138",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_139",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_140",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_141",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_142",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_143",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_144",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_145",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_146",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_147",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_148",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_149",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_150",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_151",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_152",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_153",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_154",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_155",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_156",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_157",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_158",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_159",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_160",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_161",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_162",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_163",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_164",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_165",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_166",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_167",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_168",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_169",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_170",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_171",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_172",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_173",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_174",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_175",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_176",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_177",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_178",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_179",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_180",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_181",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_182",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_183",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_184",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_185",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_186",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_187",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_188",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_189",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_190",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_191",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_192",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_193",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_194",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_195",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_196",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_197",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_198",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_199",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_200",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_201",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_202",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_203",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_204",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_205",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_206",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_207",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_208",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_209",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_210",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_211",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_212",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_213",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_214",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_215",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_216",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_217",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_218",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_219",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_220",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_221",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_222",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_223",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_224",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_225",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_226",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_227",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_228",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_229",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_230",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_231",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_232",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_233",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_234",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_235",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_236",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_237",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_238",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_239",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_240",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_241",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_242",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_243",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_244",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_245",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_246",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_247",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_248",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_249",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_250",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_251",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_252",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_253",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_254",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_255",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_256",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_257",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_258",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_259",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_260",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_261",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_262",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_263",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_264",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_265",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_266",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_267",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_268",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_269",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_270",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_271",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_272",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_273",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_274",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_275",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_276",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_277",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_278",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_279",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_280",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_281",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_282",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_283",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_284",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_285",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_286",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_287",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_288",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_289",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_290",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_291",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_292",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_293",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_294",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_295",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_296",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_297",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_298",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  },
+  {
+   "name": "u_299",
+   "low": 0,
+   "up": null,
+   "type": "continuous"
+  }
+ ],
+ "objective": {
+  "cash_end": 1.00625,
+  "hold_iam": 95.3555,
+  "hold_atw": 699.5041,
+  "hold_bcp": 292.2551,
+  "hold_boa": 232.7709,
+  "hold_lhm": 1973.095,
+  "hold_csr": 192.3793,
+  "hold_mng": 4532.3951,
+  "hold_tqm": 1527.7863,
+  "hold_lbv": 4536.5131,
+  "hold_msa": 711.097,
+  "hold_adh": 35.799,
+  "hold_tgc": 698.2647
+ },
+ "constraints": [
+  {
+   "name": "position_iam",
+   "coefs": {
+    "hold_iam": 1,
+    "buy_iam": -1,
+    "sell_iam": 1
+   },
+   "sense": "=",
+   "rhs": 200
+  },
+  {
+   "name": "position_atw",
+   "coefs": {
+    "hold_atw": 1,
+    "buy_atw": -1,
+    "sell_atw": 1
+   },
+   "sense": "=",
+   "rhs": 30
+  },
+  {
+   "name": "position_bcp",
+   "coefs": {
+    "hold_bcp": 1,
+    "buy_bcp": -1,
+    "sell_bcp": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_boa",
+   "coefs": {
+    "hold_boa": 1,
+    "buy_boa": -1,
+    "sell_boa": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_lhm",
+   "coefs": {
+    "hold_lhm": 1,
+    "buy_lhm": -1,
+    "sell_lhm": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_csr",
+   "coefs": {
+    "hold_csr": 1,
+    "buy_csr": -1,
+    "sell_csr": 1
+   },
+   "sense": "=",
+   "rhs": 50
+  },
+  {
+   "name": "position_mng",
+   "coefs": {
+    "hold_mng": 1,
+    "buy_mng": -1,
+    "sell_mng": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_tqm",
+   "coefs": {
+    "hold_tqm": 1,
+    "buy_tqm": -1,
+    "sell_tqm": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_lbv",
+   "coefs": {
+    "hold_lbv": 1,
+    "buy_lbv": -1,
+    "sell_lbv": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_msa",
+   "coefs": {
+    "hold_msa": 1,
+    "buy_msa": -1,
+    "sell_msa": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "position_adh",
+   "coefs": {
+    "hold_adh": 1,
+    "buy_adh": -1,
+    "sell_adh": 1
+   },
+   "sense": "=",
+   "rhs": 1000
+  },
+  {
+   "name": "position_tgc",
+   "coefs": {
+    "hold_tgc": 1,
+    "buy_tgc": -1,
+    "sell_tgc": 1
+   },
+   "sense": "=",
+   "rhs": 0
+  },
+  {
+   "name": "cash_balance",
+   "coefs": {
+    "cash_end": 1,
+    "buy_iam": 95.57,
+    "sell_iam": -94.43,
+    "buy_atw": 694.14,
+    "sell_atw": -685.86,
+    "buy_bcp": 291.74,
+    "sell_bcp": -288.26,
+    "buy_boa": 231.38,
+    "sell_boa": -228.62,
+    "buy_lhm": 1961.7,
+    "sell_lhm": -1938.3,
+    "buy_csr": 191.14,
+    "sell_csr": -188.86,
+    "buy_mng": 4527.0,
+    "sell_mng": -4473.0,
+    "buy_tqm": 1509.0,
+    "sell_tqm": -1491.0,
+    "buy_lbv": 4527.0,
+    "sell_lbv": -4473.0,
+    "buy_msa": 704.2,
+    "sell_msa": -695.8,
+    "buy_adh": 35.21,
+    "sell_adh": -34.79,
+    "buy_tgc": 704.2,
+    "sell_tgc": -695.8
+   },
+   "sense": "=",
+   "rhs": 20000.0
+  },
+  {
+   "name": "max_weight_iam",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": 71.25,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_atw",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": 517.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_bcp",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": 217.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_boa",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": 172.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_lhm",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": 1462.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_csr",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": 142.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_mng",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": 3375.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_tqm",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": 1125.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_lbv",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": 3375.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_msa",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": 525.0,
+    "hold_adh": -8.75,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_adh",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": 26.25,
+    "hold_tgc": -175.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_weight_tgc",
+   "coefs": {
+    "cash_end": -0.25,
+    "hold_iam": -23.75,
+    "hold_atw": -172.5,
+    "hold_bcp": -72.5,
+    "hold_boa": -57.5,
+    "hold_lhm": -487.5,
+    "hold_csr": -47.5,
+    "hold_mng": -1125.0,
+    "hold_tqm": -375.0,
+    "hold_lbv": -1125.0,
+    "hold_msa": -175.0,
+    "hold_adh": -8.75,
+    "hold_tgc": 525.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "max_sector_banks",
+   "coefs": {
+    "cash_end": -0.4,
+    "hold_iam": -38.0,
+    "hold_atw": 414.0,
+    "hold_bcp": 174.0,
+    "hold_boa": 138.0,
+    "hold_lhm": -780.0,
+    "hold_csr": -76.0,
+    "hold_mng": -1800.0,
+    "hold_tqm": -600.0,
+    "hold_lbv": -1800.0,
+    "hold_msa": -280.0,
+    "hold_adh": -14.0,
+    "hold_tgc": -280.0
+   },
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "name": "min_cash",
+   "coefs": {
+    "cash_end": 0.95,
+    "hold_iam": -4.75,
+    "hold_atw": -34.5,
+    "hold_bcp": -14.5,
+    "hold_boa": -11.5,
+    "hold_lhm": -97.5,
+    "hold_csr": -9.5,
+    "hold_mng": -225.0,
+    "hold_tqm": -75.0,
+    "hold_lbv": -225.0,
+    "hold_msa": -35.0,
+    "hold_adh": -1.75,
+    "hold_tgc": -35.0
+   },
+   "sense": ">=",
+   "rhs": 0
+  },
+  {
+   "name": "tail_0",
+   "coefs": {
+    "u_0": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 73.2325,
+    "hold_atw": 591.9434,
+    "hold_bcp": 214.0358,
+    "hold_boa": 172.9988,
+    "hold_lhm": 1585.6612,
+    "hold_csr": 173.0275,
+    "hold_mng": 2401.5253,
+    "hold_tqm": 1232.8988,
+    "hold_lbv": 4378.5356,
+    "hold_msa": 541.7782,
+    "hold_adh": 23.0195,
+    "hold_tgc": 432.3688
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_1",
+   "coefs": {
+    "u_1": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 78.0913,
+    "hold_atw": 590.3105,
+    "hold_bcp": 225.3617,
+    "hold_boa": 186.2001,
+    "hold_lhm": 1583.2581,
+    "hold_csr": 169.6095,
+    "hold_mng": 4906.1893,
+    "hold_tqm": 1085.2228,
+    "hold_lbv": 3855.4561,
+    "hold_msa": 494.0868,
+    "hold_adh": 29.3919,
+    "hold_tgc": 470.9964
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_2",
+   "coefs": {
+    "u_2": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 84.1546,
+    "hold_atw": 601.4546,
+    "hold_bcp": 224.7692,
+    "hold_boa": 137.9986,
+    "hold_lhm": 1944.6005,
+    "hold_csr": 142.2112,
+    "hold_mng": 4174.5958,
+    "hold_tqm": 1205.9571,
+    "hold_lbv": 3935.1927,
+    "hold_msa": 497.7853,
+    "hold_adh": 28.1674,
+    "hold_tgc": 369.0754
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_3",
+   "coefs": {
+    "u_3": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.1255,
+    "hold_atw": 679.4785,
+    "hold_bcp": 302.217,
+    "hold_boa": 241.6459,
+    "hold_lhm": 1884.9139,
+    "hold_csr": 177.116,
+    "hold_mng": 4348.2411,
+    "hold_tqm": 1746.7481,
+    "hold_lbv": 4303.5931,
+    "hold_msa": 727.2,
+    "hold_adh": 36.1654,
+    "hold_tgc": 744.0829
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_4",
+   "coefs": {
+    "u_4": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.3034,
+    "hold_atw": 706.1348,
+    "hold_bcp": 291.5964,
+    "hold_boa": 216.0025,
+    "hold_lhm": 2006.7993,
+    "hold_csr": 187.6886,
+    "hold_mng": 3925.5586,
+    "hold_tqm": 1409.3036,
+    "hold_lbv": 3711.812,
+    "hold_msa": 760.3327,
+    "hold_adh": 26.5892,
+    "hold_tgc": 686.4554
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_5",
+   "coefs": {
+    "u_5": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.7601,
+    "hold_atw": 797.8097,
+    "hold_bcp": 313.5703,
+    "hold_boa": 233.988,
+    "hold_lhm": 2223.6319,
+    "hold_csr": 191.9984,
+    "hold_mng": 5331.173,
+    "hold_tqm": 1406.0883,
+    "hold_lbv": 4536.2464,
+    "hold_msa": 841.5507,
+    "hold_adh": 41.8721,
+    "hold_tgc": 828.4319
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_6",
+   "coefs": {
+    "u_6": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.6384,
+    "hold_atw": 503.4677,
+    "hold_bcp": 218.959,
+    "hold_boa": 199.5487,
+    "hold_lhm": 1940.7097,
+    "hold_csr": 152.5591,
+    "hold_mng": 2292.6238,
+    "hold_tqm": 1337.1366,
+    "hold_lbv": 3321.6942,
+    "hold_msa": 573.1176,
+    "hold_adh": 19.9373,
+    "hold_tgc": 447.1513
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_7",
+   "coefs": {
+    "u_7": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 110.1497,
+    "hold_atw": 698.9364,
+    "hold_bcp": 320.4569,
+    "hold_boa": 227.982,
+    "hold_lhm": 1942.2146,
+    "hold_csr": 200.0192,
+    "hold_mng": 3998.1562,
+    "hold_tqm": 1576.424,
+    "hold_lbv": 4677.8579,
+    "hold_msa": 589.3562,
+    "hold_adh": 50.0545,
+    "hold_tgc": 667.1028
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_8",
+   "coefs": {
+    "u_8": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 110.6562,
+    "hold_atw": 690.84,
+    "hold_bcp": 308.6226,
+    "hold_boa": 209.731,
+    "hold_lhm": 2192.7174,
+    "hold_csr": 191.3819,
+    "hold_mng": 5214.7071,
+    "hold_tqm": 1598.6534,
+    "hold_lbv": 4682.6931,
+    "hold_msa": 770.392,
+    "hold_adh": 35.1715,
+    "hold_tgc": 831.1768
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_9",
+   "coefs": {
+    "u_9": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.6957,
+    "hold_atw": 668.4215,
+    "hold_bcp": 321.2116,
+    "hold_boa": 260.9719,
+    "hold_lhm": 2032.7329,
+    "hold_csr": 194.4558,
+    "hold_mng": 4534.1186,
+    "hold_tqm": 1355.1288,
+    "hold_lbv": 4112.2726,
+    "hold_msa": 671.7736,
+    "hold_adh": 35.5241,
+    "hold_tgc": 678.8677
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_10",
+   "coefs": {
+    "u_10": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.6972,
+    "hold_atw": 553.8595,
+    "hold_bcp": 282.0541,
+    "hold_boa": 194.052,
+    "hold_lhm": 1764.3897,
+    "hold_csr": 174.2001,
+    "hold_mng": 3735.9275,
+    "hold_tqm": 1532.7403,
+    "hold_lbv": 4013.2704,
+    "hold_msa": 613.662,
+    "hold_adh": 23.824,
+    "hold_tgc": 691.0444
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_11",
+   "coefs": {
+    "u_11": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.9168,
+    "hold_atw": 644.8932,
+    "hold_bcp": 315.4249,
+    "hold_boa": 231.9266,
+    "hold_lhm": 1953.9818,
+    "hold_csr": 193.2976,
+    "hold_mng": 5118.5873,
+    "hold_tqm": 1395.802,
+    "hold_lbv": 5197.6644,
+    "hold_msa": 579.1186,
+    "hold_adh": 31.5081,
+    "hold_tgc": 745.8959
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_12",
+   "coefs": {
+    "u_12": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.01,
+    "hold_atw": 705.3646,
+    "hold_bcp": 291.5211,
+    "hold_boa": 238.4589,
+    "hold_lhm": 1996.6437,
+    "hold_csr": 183.2402,
+    "hold_mng": 3951.2793,
+    "hold_tqm": 1387.4101,
+    "hold_lbv": 4155.0946,
+    "hold_msa": 674.9476,
+    "hold_adh": 28.2028,
+    "hold_tgc": 687.5445
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_13",
+   "coefs": {
+    "u_13": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 106.3433,
+    "hold_atw": 741.957,
+    "hold_bcp": 308.1987,
+    "hold_boa": 259.2056,
+    "hold_lhm": 1822.6149,
+    "hold_csr": 192.2028,
+    "hold_mng": 4815.0375,
+    "hold_tqm": 1447.4143,
+    "hold_lbv": 4155.8463,
+    "hold_msa": 659.1384,
+    "hold_adh": 41.5054,
+    "hold_tgc": 567.1907
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_14",
+   "coefs": {
+    "u_14": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.6924,
+    "hold_atw": 701.8706,
+    "hold_bcp": 328.2079,
+    "hold_boa": 210.6203,
+    "hold_lhm": 2094.0629,
+    "hold_csr": 192.4231,
+    "hold_mng": 3945.1936,
+    "hold_tqm": 1439.0758,
+    "hold_lbv": 4235.0275,
+    "hold_msa": 663.9504,
+    "hold_adh": 31.0148,
+    "hold_tgc": 758.9826
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_15",
+   "coefs": {
+    "u_15": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.7681,
+    "hold_atw": 656.5728,
+    "hold_bcp": 255.7243,
+    "hold_boa": 237.6754,
+    "hold_lhm": 1641.2322,
+    "hold_csr": 185.6593,
+    "hold_mng": 3724.1727,
+    "hold_tqm": 1544.2119,
+    "hold_lbv": 4028.388,
+    "hold_msa": 554.8803,
+    "hold_adh": 36.0539,
+    "hold_tgc": 682.6777
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_16",
+   "coefs": {
+    "u_16": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.6817,
+    "hold_atw": 684.7806,
+    "hold_bcp": 313.0326,
+    "hold_boa": 217.0587,
+    "hold_lhm": 2167.1221,
+    "hold_csr": 184.8157,
+    "hold_mng": 4860.2526,
+    "hold_tqm": 1585.1766,
+    "hold_lbv": 4328.7706,
+    "hold_msa": 709.3269,
+    "hold_adh": 30.9061,
+    "hold_tgc": 800.5369
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_17",
+   "coefs": {
+    "u_17": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.0499,
+    "hold_atw": 622.7143,
+    "hold_bcp": 309.8237,
+    "hold_boa": 239.4611,
+    "hold_lhm": 2050.7886,
+    "hold_csr": 170.5799,
+    "hold_mng": 3619.943,
+    "hold_tqm": 1451.3699,
+    "hold_lbv": 4589.5615,
+    "hold_msa": 677.6641,
+    "hold_adh": 29.6591,
+    "hold_tgc": 471.328
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_18",
+   "coefs": {
+    "u_18": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.0685,
+    "hold_atw": 718.8742,
+    "hold_bcp": 302.042,
+    "hold_boa": 219.3597,
+    "hold_lhm": 1963.4331,
+    "hold_csr": 194.4701,
+    "hold_mng": 5889.9607,
+    "hold_tqm": 1636.3081,
+    "hold_lbv": 5364.8783,
+    "hold_msa": 626.4708,
+    "hold_adh": 43.2159,
+    "hold_tgc": 556.0339
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_19",
+   "coefs": {
+    "u_19": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.6347,
+    "hold_atw": 713.4483,
+    "hold_bcp": 317.3103,
+    "hold_boa": 234.33,
+    "hold_lhm": 1898.8175,
+    "hold_csr": 200.8731,
+    "hold_mng": 4395.9695,
+    "hold_tqm": 1567.1594,
+    "hold_lbv": 3874.6373,
+    "hold_msa": 690.9496,
+    "hold_adh": 31.3561,
+    "hold_tgc": 536.8062
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_20",
+   "coefs": {
+    "u_20": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.2934,
+    "hold_atw": 744.0447,
+    "hold_bcp": 324.2258,
+    "hold_boa": 272.8045,
+    "hold_lhm": 1977.4628,
+    "hold_csr": 191.689,
+    "hold_mng": 6073.9689,
+    "hold_tqm": 1657.3484,
+    "hold_lbv": 4646.8682,
+    "hold_msa": 664.9685,
+    "hold_adh": 25.9301,
+    "hold_tgc": 650.4042
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_21",
+   "coefs": {
+    "u_21": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.1129,
+    "hold_atw": 722.0687,
+    "hold_bcp": 260.2369,
+    "hold_boa": 220.1355,
+    "hold_lhm": 1932.9538,
+    "hold_csr": 172.256,
+    "hold_mng": 3441.4614,
+    "hold_tqm": 1257.0388,
+    "hold_lbv": 4287.8677,
+    "hold_msa": 723.2091,
+    "hold_adh": 34.0735,
+    "hold_tgc": 748.4442
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_22",
+   "coefs": {
+    "u_22": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.1756,
+    "hold_atw": 730.9035,
+    "hold_bcp": 313.8817,
+    "hold_boa": 245.5177,
+    "hold_lhm": 2182.5196,
+    "hold_csr": 204.8797,
+    "hold_mng": 5258.392,
+    "hold_tqm": 1374.0216,
+    "hold_lbv": 4696.4949,
+    "hold_msa": 550.5393,
+    "hold_adh": 30.8975,
+    "hold_tgc": 807.3492
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_23",
+   "coefs": {
+    "u_23": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.0942,
+    "hold_atw": 615.3893,
+    "hold_bcp": 270.0743,
+    "hold_boa": 267.0374,
+    "hold_lhm": 1984.3465,
+    "hold_csr": 221.5296,
+    "hold_mng": 3650.6681,
+    "hold_tqm": 1585.3905,
+    "hold_lbv": 4376.8415,
+    "hold_msa": 665.3754,
+    "hold_adh": 31.55,
+    "hold_tgc": 688.3592
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_24",
+   "coefs": {
+    "u_24": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.9504,
+    "hold_atw": 649.5481,
+    "hold_bcp": 276.0838,
+    "hold_boa": 235.103,
+    "hold_lhm": 2122.5385,
+    "hold_csr": 185.8635,
+    "hold_mng": 3602.7585,
+    "hold_tqm": 1325.9401,
+    "hold_lbv": 4339.1498,
+    "hold_msa": 568.8985,
+    "hold_adh": 40.0237,
+    "hold_tgc": 711.6519
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_25",
+   "coefs": {
+    "u_25": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.3854,
+    "hold_atw": 675.4436,
+    "hold_bcp": 297.1369,
+    "hold_boa": 231.2254,
+    "hold_lhm": 1970.7488,
+    "hold_csr": 203.4442,
+    "hold_mng": 5014.562,
+    "hold_tqm": 1543.7363,
+    "hold_lbv": 5235.5966,
+    "hold_msa": 723.002,
+    "hold_adh": 33.3259,
+    "hold_tgc": 834.8811
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_26",
+   "coefs": {
+    "u_26": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.8223,
+    "hold_atw": 648.2869,
+    "hold_bcp": 291.4087,
+    "hold_boa": 246.3614,
+    "hold_lhm": 2020.6465,
+    "hold_csr": 197.2083,
+    "hold_mng": 5065.0128,
+    "hold_tqm": 1507.9107,
+    "hold_lbv": 4354.0703,
+    "hold_msa": 780.4561,
+    "hold_adh": 40.763,
+    "hold_tgc": 686.1333
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_27",
+   "coefs": {
+    "u_27": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 100.0066,
+    "hold_atw": 753.748,
+    "hold_bcp": 295.1245,
+    "hold_boa": 210.1691,
+    "hold_lhm": 1692.7465,
+    "hold_csr": 157.5351,
+    "hold_mng": 3715.8342,
+    "hold_tqm": 1452.0219,
+    "hold_lbv": 4484.2187,
+    "hold_msa": 659.4231,
+    "hold_adh": 31.1454,
+    "hold_tgc": 747.7613
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_28",
+   "coefs": {
+    "u_28": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.0646,
+    "hold_atw": 703.7245,
+    "hold_bcp": 299.9896,
+    "hold_boa": 251.0598,
+    "hold_lhm": 2096.9226,
+    "hold_csr": 192.5932,
+    "hold_mng": 5349.9399,
+    "hold_tqm": 1452.2926,
+    "hold_lbv": 4529.1398,
+    "hold_msa": 716.9043,
+    "hold_adh": 43.9095,
+    "hold_tgc": 720.0433
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_29",
+   "coefs": {
+    "u_29": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.6512,
+    "hold_atw": 628.0237,
+    "hold_bcp": 264.8011,
+    "hold_boa": 252.8642,
+    "hold_lhm": 1992.3667,
+    "hold_csr": 181.846,
+    "hold_mng": 4026.1833,
+    "hold_tqm": 1683.6195,
+    "hold_lbv": 4585.0189,
+    "hold_msa": 641.1563,
+    "hold_adh": 43.0063,
+    "hold_tgc": 497.2893
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_30",
+   "coefs": {
+    "u_30": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.2829,
+    "hold_atw": 735.2436,
+    "hold_bcp": 333.9759,
+    "hold_boa": 224.562,
+    "hold_lhm": 1918.9929,
+    "hold_csr": 211.4608,
+    "hold_mng": 4739.7363,
+    "hold_tqm": 1214.3994,
+    "hold_lbv": 4518.5462,
+    "hold_msa": 872.1894,
+    "hold_adh": 33.0999,
+    "hold_tgc": 684.735
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_31",
+   "coefs": {
+    "u_31": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.7102,
+    "hold_atw": 806.1283,
+    "hold_bcp": 335.1475,
+    "hold_boa": 238.2936,
+    "hold_lhm": 2298.4446,
+    "hold_csr": 197.5766,
+    "hold_mng": 5247.3913,
+    "hold_tqm": 1708.4436,
+    "hold_lbv": 5292.0277,
+    "hold_msa": 840.6154,
+    "hold_adh": 37.6934,
+    "hold_tgc": 905.6834
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_32",
+   "coefs": {
+    "u_32": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.0183,
+    "hold_atw": 644.6914,
+    "hold_bcp": 292.5253,
+    "hold_boa": 222.7923,
+    "hold_lhm": 2007.4527,
+    "hold_csr": 174.8784,
+    "hold_mng": 4697.4589,
+    "hold_tqm": 1741.3721,
+    "hold_lbv": 4347.9908,
+    "hold_msa": 757.6713,
+    "hold_adh": 27.7748,
+    "hold_tgc": 628.6015
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_33",
+   "coefs": {
+    "u_33": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.6797,
+    "hold_atw": 582.781,
+    "hold_bcp": 253.5118,
+    "hold_boa": 203.8613,
+    "hold_lhm": 1279.663,
+    "hold_csr": 173.8458,
+    "hold_mng": 2718.2246,
+    "hold_tqm": 1383.1943,
+    "hold_lbv": 4175.8862,
+    "hold_msa": 512.0549,
+    "hold_adh": 30.6031,
+    "hold_tgc": 595.4136
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_34",
+   "coefs": {
+    "u_34": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.7245,
+    "hold_atw": 695.7977,
+    "hold_bcp": 296.1237,
+    "hold_boa": 218.6439,
+    "hold_lhm": 2008.7514,
+    "hold_csr": 196.1189,
+    "hold_mng": 5772.4474,
+    "hold_tqm": 1533.0187,
+    "hold_lbv": 4595.7489,
+    "hold_msa": 638.4391,
+    "hold_adh": 43.0442,
+    "hold_tgc": 668.3582
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_35",
+   "coefs": {
+    "u_35": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 84.7612,
+    "hold_atw": 696.0171,
+    "hold_bcp": 297.8977,
+    "hold_boa": 237.5182,
+    "hold_lhm": 1683.0846,
+    "hold_csr": 181.7723,
+    "hold_mng": 4852.2419,
+    "hold_tqm": 1582.6994,
+    "hold_lbv": 4013.4676,
+    "hold_msa": 779.3543,
+    "hold_adh": 25.6995,
+    "hold_tgc": 647.5674
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_36",
+   "coefs": {
+    "u_36": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.6132,
+    "hold_atw": 727.5448,
+    "hold_bcp": 301.3638,
+    "hold_boa": 195.6561,
+    "hold_lhm": 2163.2113,
+    "hold_csr": 191.2492,
+    "hold_mng": 4310.4875,
+    "hold_tqm": 1744.8205,
+    "hold_lbv": 4177.7541,
+    "hold_msa": 697.0407,
+    "hold_adh": 40.8833,
+    "hold_tgc": 821.5965
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_37",
+   "coefs": {
+    "u_37": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.5595,
+    "hold_atw": 793.3843,
+    "hold_bcp": 277.4933,
+    "hold_boa": 238.7166,
+    "hold_lhm": 2510.361,
+    "hold_csr": 181.428,
+    "hold_mng": 4231.3243,
+    "hold_tqm": 1436.2494,
+    "hold_lbv": 4300.56,
+    "hold_msa": 738.5039,
+    "hold_adh": 30.4327,
+    "hold_tgc": 737.7897
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_38",
+   "coefs": {
+    "u_38": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.2916,
+    "hold_atw": 762.9686,
+    "hold_bcp": 311.5608,
+    "hold_boa": 228.6564,
+    "hold_lhm": 1908.1072,
+    "hold_csr": 190.7624,
+    "hold_mng": 3536.0023,
+    "hold_tqm": 1544.5959,
+    "hold_lbv": 4702.2723,
+    "hold_msa": 749.7575,
+    "hold_adh": 31.0023,
+    "hold_tgc": 627.0938
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_39",
+   "coefs": {
+    "u_39": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.3321,
+    "hold_atw": 734.2025,
+    "hold_bcp": 342.5411,
+    "hold_boa": 221.8261,
+    "hold_lhm": 1948.6392,
+    "hold_csr": 199.1392,
+    "hold_mng": 3547.2323,
+    "hold_tqm": 1466.9611,
+    "hold_lbv": 4138.6792,
+    "hold_msa": 594.6662,
+    "hold_adh": 23.5664,
+    "hold_tgc": 392.7272
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_40",
+   "coefs": {
+    "u_40": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.2483,
+    "hold_atw": 771.9202,
+    "hold_bcp": 263.0616,
+    "hold_boa": 242.2964,
+    "hold_lhm": 1960.6288,
+    "hold_csr": 220.1367,
+    "hold_mng": 5060.3708,
+    "hold_tqm": 1606.9656,
+    "hold_lbv": 4138.5821,
+    "hold_msa": 786.8072,
+    "hold_adh": 48.8291,
+    "hold_tgc": 673.2212
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_41",
+   "coefs": {
+    "u_41": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 73.8994,
+    "hold_atw": 598.3216,
+    "hold_bcp": 262.7722,
+    "hold_boa": 166.972,
+    "hold_lhm": 1736.3631,
+    "hold_csr": 178.4586,
+    "hold_mng": 3364.0842,
+    "hold_tqm": 1331.5282,
+    "hold_lbv": 3974.0733,
+    "hold_msa": 569.6584,
+    "hold_adh": 26.7636,
+    "hold_tgc": 367.7453
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_42",
+   "coefs": {
+    "u_42": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.5033,
+    "hold_atw": 574.7318,
+    "hold_bcp": 278.6937,
+    "hold_boa": 224.1015,
+    "hold_lhm": 1956.6356,
+    "hold_csr": 185.5025,
+    "hold_mng": 3394.4659,
+    "hold_tqm": 1509.0211,
+    "hold_lbv": 4495.0737,
+    "hold_msa": 686.5028,
+    "hold_adh": 32.9163,
+    "hold_tgc": 468.9636
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_43",
+   "coefs": {
+    "u_43": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.1689,
+    "hold_atw": 746.5459,
+    "hold_bcp": 311.6112,
+    "hold_boa": 246.9405,
+    "hold_lhm": 2324.4032,
+    "hold_csr": 216.8427,
+    "hold_mng": 4650.3667,
+    "hold_tqm": 1548.8457,
+    "hold_lbv": 4032.4377,
+    "hold_msa": 718.2944,
+    "hold_adh": 35.0513,
+    "hold_tgc": 853.3887
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_44",
+   "coefs": {
+    "u_44": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.5558,
+    "hold_atw": 732.5742,
+    "hold_bcp": 327.1269,
+    "hold_boa": 227.2616,
+    "hold_lhm": 1846.851,
+    "hold_csr": 208.7894,
+    "hold_mng": 5798.2755,
+    "hold_tqm": 1554.2776,
+    "hold_lbv": 5439.1996,
+    "hold_msa": 773.9687,
+    "hold_adh": 43.1149,
+    "hold_tgc": 804.8206
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_45",
+   "coefs": {
+    "u_45": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.6621,
+    "hold_atw": 751.2603,
+    "hold_bcp": 297.1812,
+    "hold_boa": 230.7719,
+    "hold_lhm": 2410.9882,
+    "hold_csr": 225.9494,
+    "hold_mng": 4904.2827,
+    "hold_tqm": 1542.9428,
+    "hold_lbv": 4940.9261,
+    "hold_msa": 733.1115,
+    "hold_adh": 27.6433,
+    "hold_tgc": 611.0229
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_46",
+   "coefs": {
+    "u_46": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.1267,
+    "hold_atw": 737.2027,
+    "hold_bcp": 295.7532,
+    "hold_boa": 210.4103,
+    "hold_lhm": 1806.5763,
+    "hold_csr": 205.8309,
+    "hold_mng": 4186.016,
+    "hold_tqm": 1431.3739,
+    "hold_lbv": 4498.6723,
+    "hold_msa": 784.573,
+    "hold_adh": 35.4182,
+    "hold_tgc": 792.5987
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_47",
+   "coefs": {
+    "u_47": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.9223,
+    "hold_atw": 668.5988,
+    "hold_bcp": 315.7911,
+    "hold_boa": 234.0877,
+    "hold_lhm": 1989.8945,
+    "hold_csr": 187.7756,
+    "hold_mng": 5390.3179,
+    "hold_tqm": 1476.3743,
+    "hold_lbv": 4969.9134,
+    "hold_msa": 784.3391,
+    "hold_adh": 47.533,
+    "hold_tgc": 739.6801
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_48",
+   "coefs": {
+    "u_48": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.407,
+    "hold_atw": 619.5221,
+    "hold_bcp": 274.8137,
+    "hold_boa": 202.1031,
+    "hold_lhm": 2088.983,
+    "hold_csr": 188.5047,
+    "hold_mng": 4606.1578,
+    "hold_tqm": 1438.088,
+    "hold_lbv": 4382.6949,
+    "hold_msa": 740.5071,
+    "hold_adh": 30.4373,
+    "hold_tgc": 590.9395
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_49",
+   "coefs": {
+    "u_49": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.3467,
+    "hold_atw": 766.2945,
+    "hold_bcp": 286.7948,
+    "hold_boa": 234.8213,
+    "hold_lhm": 2108.7812,
+    "hold_csr": 194.8936,
+    "hold_mng": 4652.2876,
+    "hold_tqm": 1377.1118,
+    "hold_lbv": 4299.4898,
+    "hold_msa": 756.4654,
+    "hold_adh": 35.7506,
+    "hold_tgc": 788.0605
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_50",
+   "coefs": {
+    "u_50": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.9457,
+    "hold_atw": 703.9547,
+    "hold_bcp": 286.2604,
+    "hold_boa": 243.4907,
+    "hold_lhm": 1753.4234,
+    "hold_csr": 191.5968,
+    "hold_mng": 3997.2825,
+    "hold_tqm": 1673.5502,
+    "hold_lbv": 5435.827,
+    "hold_msa": 734.5942,
+    "hold_adh": 37.7114,
+    "hold_tgc": 526.9244
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_51",
+   "coefs": {
+    "u_51": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.8755,
+    "hold_atw": 717.2843,
+    "hold_bcp": 288.1635,
+    "hold_boa": 253.9598,
+    "hold_lhm": 1871.3344,
+    "hold_csr": 196.0354,
+    "hold_mng": 3616.2033,
+    "hold_tqm": 1513.816,
+    "hold_lbv": 4109.4993,
+    "hold_msa": 509.2777,
+    "hold_adh": 31.1545,
+    "hold_tgc": 607.1655
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_52",
+   "coefs": {
+    "u_52": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.066,
+    "hold_atw": 667.5056,
+    "hold_bcp": 295.3503,
+    "hold_boa": 236.5204,
+    "hold_lhm": 1726.3455,
+    "hold_csr": 168.8862,
+    "hold_mng": 3249.3432,
+    "hold_tqm": 1230.7017,
+    "hold_lbv": 4126.61,
+    "hold_msa": 697.3166,
+    "hold_adh": 30.5275,
+    "hold_tgc": 487.4752
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_53",
+   "coefs": {
+    "u_53": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.419,
+    "hold_atw": 709.5404,
+    "hold_bcp": 262.1708,
+    "hold_boa": 214.9924,
+    "hold_lhm": 1882.0107,
+    "hold_csr": 157.7689,
+    "hold_mng": 3991.425,
+    "hold_tqm": 1596.5557,
+    "hold_lbv": 4753.2315,
+    "hold_msa": 650.2798,
+    "hold_adh": 38.6106,
+    "hold_tgc": 562.3226
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_54",
+   "coefs": {
+    "u_54": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.6499,
+    "hold_atw": 702.5413,
+    "hold_bcp": 305.6952,
+    "hold_boa": 208.9945,
+    "hold_lhm": 2149.946,
+    "hold_csr": 181.0052,
+    "hold_mng": 4357.7538,
+    "hold_tqm": 1405.8257,
+    "hold_lbv": 4004.4059,
+    "hold_msa": 706.6161,
+    "hold_adh": 35.7564,
+    "hold_tgc": 783.7616
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_55",
+   "coefs": {
+    "u_55": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.5175,
+    "hold_atw": 587.8407,
+    "hold_bcp": 268.2764,
+    "hold_boa": 249.8768,
+    "hold_lhm": 1740.8068,
+    "hold_csr": 164.6241,
+    "hold_mng": 4810.7223,
+    "hold_tqm": 1575.4418,
+    "hold_lbv": 4494.5388,
+    "hold_msa": 686.3504,
+    "hold_adh": 37.3973,
+    "hold_tgc": 580.8191
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_56",
+   "coefs": {
+    "u_56": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.6303,
+    "hold_atw": 708.0293,
+    "hold_bcp": 320.9934,
+    "hold_boa": 250.9429,
+    "hold_lhm": 2146.5126,
+    "hold_csr": 199.5702,
+    "hold_mng": 5263.8974,
+    "hold_tqm": 1576.1416,
+    "hold_lbv": 4941.7785,
+    "hold_msa": 645.7143,
+    "hold_adh": 35.9919,
+    "hold_tgc": 648.4214
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_57",
+   "coefs": {
+    "u_57": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.2523,
+    "hold_atw": 660.938,
+    "hold_bcp": 284.5024,
+    "hold_boa": 246.7453,
+    "hold_lhm": 2040.5231,
+    "hold_csr": 188.7919,
+    "hold_mng": 4605.427,
+    "hold_tqm": 1519.7045,
+    "hold_lbv": 5565.1738,
+    "hold_msa": 649.7628,
+    "hold_adh": 36.0297,
+    "hold_tgc": 599.6319
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_58",
+   "coefs": {
+    "u_58": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.8798,
+    "hold_atw": 654.1695,
+    "hold_bcp": 243.3454,
+    "hold_boa": 232.1244,
+    "hold_lhm": 2069.4952,
+    "hold_csr": 169.5047,
+    "hold_mng": 4730.6033,
+    "hold_tqm": 1535.8369,
+    "hold_lbv": 4138.8937,
+    "hold_msa": 761.8375,
+    "hold_adh": 35.6203,
+    "hold_tgc": 729.8913
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_59",
+   "coefs": {
+    "u_59": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 109.1422,
+    "hold_atw": 783.8375,
+    "hold_bcp": 322.3313,
+    "hold_boa": 279.3913,
+    "hold_lhm": 2232.7331,
+    "hold_csr": 214.2941,
+    "hold_mng": 4502.6656,
+    "hold_tqm": 1565.7797,
+    "hold_lbv": 4941.3409,
+    "hold_msa": 907.2024,
+    "hold_adh": 49.3239,
+    "hold_tgc": 771.3592
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_60",
+   "coefs": {
+    "u_60": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.3022,
+    "hold_atw": 758.0695,
+    "hold_bcp": 275.4598,
+    "hold_boa": 249.9116,
+    "hold_lhm": 2256.9943,
+    "hold_csr": 204.4723,
+    "hold_mng": 3195.2414,
+    "hold_tqm": 1532.4527,
+    "hold_lbv": 4895.0925,
+    "hold_msa": 670.3178,
+    "hold_adh": 40.1629,
+    "hold_tgc": 803.8341
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_61",
+   "coefs": {
+    "u_61": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.2989,
+    "hold_atw": 715.1891,
+    "hold_bcp": 299.2072,
+    "hold_boa": 257.8815,
+    "hold_lhm": 2147.3681,
+    "hold_csr": 199.7219,
+    "hold_mng": 4532.8599,
+    "hold_tqm": 1828.9639,
+    "hold_lbv": 4794.7728,
+    "hold_msa": 682.5412,
+    "hold_adh": 36.5365,
+    "hold_tgc": 689.3268
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_62",
+   "coefs": {
+    "u_62": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 111.6862,
+    "hold_atw": 657.9033,
+    "hold_bcp": 326.217,
+    "hold_boa": 244.4773,
+    "hold_lhm": 2145.9793,
+    "hold_csr": 215.4399,
+    "hold_mng": 4020.4207,
+    "hold_tqm": 1252.8953,
+    "hold_lbv": 4051.7051,
+    "hold_msa": 835.498,
+    "hold_adh": 21.4276,
+    "hold_tgc": 599.2553
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_63",
+   "coefs": {
+    "u_63": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.8971,
+    "hold_atw": 816.4687,
+    "hold_bcp": 282.7486,
+    "hold_boa": 249.0053,
+    "hold_lhm": 2139.0598,
+    "hold_csr": 221.5175,
+    "hold_mng": 4372.1511,
+    "hold_tqm": 1569.7136,
+    "hold_lbv": 4895.1934,
+    "hold_msa": 673.8683,
+    "hold_adh": 41.6054,
+    "hold_tgc": 698.0781
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_64",
+   "coefs": {
+    "u_64": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.6373,
+    "hold_atw": 715.3524,
+    "hold_bcp": 286.9135,
+    "hold_boa": 248.7111,
+    "hold_lhm": 2373.8578,
+    "hold_csr": 182.3126,
+    "hold_mng": 4688.4527,
+    "hold_tqm": 1628.2893,
+    "hold_lbv": 4799.9638,
+    "hold_msa": 914.5357,
+    "hold_adh": 42.3973,
+    "hold_tgc": 759.6511
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_65",
+   "coefs": {
+    "u_65": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.9905,
+    "hold_atw": 669.8961,
+    "hold_bcp": 330.575,
+    "hold_boa": 244.8991,
+    "hold_lhm": 1698.9623,
+    "hold_csr": 209.972,
+    "hold_mng": 3951.4486,
+    "hold_tqm": 1425.9928,
+    "hold_lbv": 4896.3842,
+    "hold_msa": 743.7048,
+    "hold_adh": 31.6707,
+    "hold_tgc": 653.0475
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_66",
+   "coefs": {
+    "u_66": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 113.4273,
+    "hold_atw": 763.4633,
+    "hold_bcp": 316.2252,
+    "hold_boa": 268.3155,
+    "hold_lhm": 2325.0998,
+    "hold_csr": 207.1594,
+    "hold_mng": 4263.1239,
+    "hold_tqm": 1432.0329,
+    "hold_lbv": 5365.3847,
+    "hold_msa": 702.3727,
+    "hold_adh": 27.2213,
+    "hold_tgc": 803.9992
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_67",
+   "coefs": {
+    "u_67": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.006,
+    "hold_atw": 688.0357,
+    "hold_bcp": 311.5396,
+    "hold_boa": 213.273,
+    "hold_lhm": 1860.215,
+    "hold_csr": 192.1945,
+    "hold_mng": 4297.4826,
+    "hold_tqm": 1738.289,
+    "hold_lbv": 4864.3835,
+    "hold_msa": 756.1665,
+    "hold_adh": 26.5346,
+    "hold_tgc": 851.7603
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_68",
+   "coefs": {
+    "u_68": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.334,
+    "hold_atw": 696.0747,
+    "hold_bcp": 310.3099,
+    "hold_boa": 273.1566,
+    "hold_lhm": 1990.4469,
+    "hold_csr": 209.1373,
+    "hold_mng": 4888.4799,
+    "hold_tqm": 1515.2382,
+    "hold_lbv": 4894.6522,
+    "hold_msa": 875.743,
+    "hold_adh": 42.8545,
+    "hold_tgc": 689.8933
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_69",
+   "coefs": {
+    "u_69": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 78.7983,
+    "hold_atw": 630.7781,
+    "hold_bcp": 237.1155,
+    "hold_boa": 196.1649,
+    "hold_lhm": 1566.1184,
+    "hold_csr": 164.3363,
+    "hold_mng": 3358.6115,
+    "hold_tqm": 1612.4413,
+    "hold_lbv": 4150.2519,
+    "hold_msa": 485.3693,
+    "hold_adh": 21.9222,
+    "hold_tgc": 592.8377
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_70",
+   "coefs": {
+    "u_70": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.6685,
+    "hold_atw": 643.8221,
+    "hold_bcp": 279.218,
+    "hold_boa": 238.9875,
+    "hold_lhm": 1568.2383,
+    "hold_csr": 178.1527,
+    "hold_mng": 4669.1621,
+    "hold_tqm": 1530.2199,
+    "hold_lbv": 3872.4276,
+    "hold_msa": 796.7696,
+    "hold_adh": 30.3215,
+    "hold_tgc": 801.8479
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_71",
+   "coefs": {
+    "u_71": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 79.6559,
+    "hold_atw": 446.3484,
+    "hold_bcp": 235.9095,
+    "hold_boa": 160.1217,
+    "hold_lhm": 1417.4076,
+    "hold_csr": 143.8181,
+    "hold_mng": 2812.1599,
+    "hold_tqm": 1191.2116,
+    "hold_lbv": 3364.1732,
+    "hold_msa": 455.1623,
+    "hold_adh": 22.0396,
+    "hold_tgc": 395.283
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_72",
+   "coefs": {
+    "u_72": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.5568,
+    "hold_atw": 717.1279,
+    "hold_bcp": 315.3154,
+    "hold_boa": 231.3901,
+    "hold_lhm": 1877.6847,
+    "hold_csr": 183.7161,
+    "hold_mng": 3986.9836,
+    "hold_tqm": 1592.3372,
+    "hold_lbv": 4713.2632,
+    "hold_msa": 839.7588,
+    "hold_adh": 43.3963,
+    "hold_tgc": 642.4959
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_73",
+   "coefs": {
+    "u_73": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 88.4933,
+    "hold_atw": 666.7072,
+    "hold_bcp": 268.0861,
+    "hold_boa": 247.0679,
+    "hold_lhm": 1908.5612,
+    "hold_csr": 178.9745,
+    "hold_mng": 4110.874,
+    "hold_tqm": 1491.1662,
+    "hold_lbv": 4019.5443,
+    "hold_msa": 608.7477,
+    "hold_adh": 30.7028,
+    "hold_tgc": 526.94
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_74",
+   "coefs": {
+    "u_74": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.3031,
+    "hold_atw": 587.7842,
+    "hold_bcp": 262.4754,
+    "hold_boa": 199.0656,
+    "hold_lhm": 1523.2879,
+    "hold_csr": 158.1219,
+    "hold_mng": 5218.0132,
+    "hold_tqm": 1531.8407,
+    "hold_lbv": 4157.5466,
+    "hold_msa": 496.0163,
+    "hold_adh": 29.0312,
+    "hold_tgc": 650.0945
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_75",
+   "coefs": {
+    "u_75": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 100.578,
+    "hold_atw": 719.6303,
+    "hold_bcp": 293.5388,
+    "hold_boa": 211.3733,
+    "hold_lhm": 2240.5732,
+    "hold_csr": 179.1439,
+    "hold_mng": 4186.7395,
+    "hold_tqm": 1580.7211,
+    "hold_lbv": 4210.3287,
+    "hold_msa": 757.9466,
+    "hold_adh": 32.5421,
+    "hold_tgc": 768.3928
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_76",
+   "coefs": {
+    "u_76": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.6615,
+    "hold_atw": 660.7666,
+    "hold_bcp": 269.2612,
+    "hold_boa": 208.1506,
+    "hold_lhm": 1943.7264,
+    "hold_csr": 193.5223,
+    "hold_mng": 5115.3635,
+    "hold_tqm": 1480.9873,
+    "hold_lbv": 5080.3479,
+    "hold_msa": 746.7549,
+    "hold_adh": 42.7469,
+    "hold_tgc": 656.2318
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_77",
+   "coefs": {
+    "u_77": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.431,
+    "hold_atw": 842.8804,
+    "hold_bcp": 337.8248,
+    "hold_boa": 233.2049,
+    "hold_lhm": 1976.3778,
+    "hold_csr": 194.366,
+    "hold_mng": 5671.2454,
+    "hold_tqm": 1569.7492,
+    "hold_lbv": 5650.5496,
+    "hold_msa": 897.8124,
+    "hold_adh": 43.0937,
+    "hold_tgc": 738.8409
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_78",
+   "coefs": {
+    "u_78": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.0465,
+    "hold_atw": 683.4957,
+    "hold_bcp": 299.5054,
+    "hold_boa": 276.5946,
+    "hold_lhm": 1886.3365,
+    "hold_csr": 199.6824,
+    "hold_mng": 5722.5918,
+    "hold_tqm": 1709.7705,
+    "hold_lbv": 4461.9165,
+    "hold_msa": 864.3641,
+    "hold_adh": 35.9104,
+    "hold_tgc": 852.7867
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_79",
+   "coefs": {
+    "u_79": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.4567,
+    "hold_atw": 806.0333,
+    "hold_bcp": 289.325,
+    "hold_boa": 251.5257,
+    "hold_lhm": 1942.9634,
+    "hold_csr": 175.0251,
+    "hold_mng": 4395.8456,
+    "hold_tqm": 1691.3619,
+    "hold_lbv": 4987.1929,
+    "hold_msa": 817.3908,
+    "hold_adh": 30.2598,
+    "hold_tgc": 849.9845
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_80",
+   "coefs": {
+    "u_80": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.2808,
+    "hold_atw": 632.8103,
+    "hold_bcp": 259.8292,
+    "hold_boa": 228.0182,
+    "hold_lhm": 1628.3709,
+    "hold_csr": 170.3406,
+    "hold_mng": 5457.171,
+    "hold_tqm": 1291.4272,
+    "hold_lbv": 4108.7207,
+    "hold_msa": 622.5304,
+    "hold_adh": 26.2646,
+    "hold_tgc": 499.4302
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_81",
+   "coefs": {
+    "u_81": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.5122,
+    "hold_atw": 698.3788,
+    "hold_bcp": 309.1777,
+    "hold_boa": 215.9814,
+    "hold_lhm": 1890.5486,
+    "hold_csr": 185.4188,
+    "hold_mng": 4710.4015,
+    "hold_tqm": 1445.8056,
+    "hold_lbv": 5164.0968,
+    "hold_msa": 676.5392,
+    "hold_adh": 39.1873,
+    "hold_tgc": 715.963
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_82",
+   "coefs": {
+    "u_82": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.692,
+    "hold_atw": 786.9348,
+    "hold_bcp": 327.1165,
+    "hold_boa": 257.517,
+    "hold_lhm": 2105.7269,
+    "hold_csr": 202.1502,
+    "hold_mng": 4856.0807,
+    "hold_tqm": 1646.8559,
+    "hold_lbv": 5056.8371,
+    "hold_msa": 750.9087,
+    "hold_adh": 34.9783,
+    "hold_tgc": 788.3051
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_83",
+   "coefs": {
+    "u_83": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.2035,
+    "hold_atw": 663.9906,
+    "hold_bcp": 262.3322,
+    "hold_boa": 219.768,
+    "hold_lhm": 1771.656,
+    "hold_csr": 171.111,
+    "hold_mng": 3865.7811,
+    "hold_tqm": 1321.9668,
+    "hold_lbv": 4195.9486,
+    "hold_msa": 564.4207,
+    "hold_adh": 35.5638,
+    "hold_tgc": 690.9413
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_84",
+   "coefs": {
+    "u_84": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.4033,
+    "hold_atw": 727.8333,
+    "hold_bcp": 270.2763,
+    "hold_boa": 255.9941,
+    "hold_lhm": 1663.7733,
+    "hold_csr": 199.4725,
+    "hold_mng": 4790.8704,
+    "hold_tqm": 1427.565,
+    "hold_lbv": 4310.6452,
+    "hold_msa": 660.5219,
+    "hold_adh": 35.6814,
+    "hold_tgc": 656.8052
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_85",
+   "coefs": {
+    "u_85": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.6587,
+    "hold_atw": 725.0496,
+    "hold_bcp": 298.2555,
+    "hold_boa": 223.7052,
+    "hold_lhm": 1954.8344,
+    "hold_csr": 193.1396,
+    "hold_mng": 4717.5627,
+    "hold_tqm": 1416.4701,
+    "hold_lbv": 4676.9901,
+    "hold_msa": 525.1952,
+    "hold_adh": 37.9364,
+    "hold_tgc": 662.2492
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_86",
+   "coefs": {
+    "u_86": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.7041,
+    "hold_atw": 724.6445,
+    "hold_bcp": 281.2217,
+    "hold_boa": 260.6877,
+    "hold_lhm": 1938.1608,
+    "hold_csr": 201.2294,
+    "hold_mng": 4876.3065,
+    "hold_tqm": 1566.7763,
+    "hold_lbv": 4375.344,
+    "hold_msa": 783.5275,
+    "hold_adh": 42.8871,
+    "hold_tgc": 728.7592
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_87",
+   "coefs": {
+    "u_87": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.7176,
+    "hold_atw": 681.4123,
+    "hold_bcp": 270.7674,
+    "hold_boa": 239.9194,
+    "hold_lhm": 2016.9753,
+    "hold_csr": 193.1238,
+    "hold_mng": 5504.2049,
+    "hold_tqm": 1579.2184,
+    "hold_lbv": 4900.1538,
+    "hold_msa": 716.3323,
+    "hold_adh": 38.783,
+    "hold_tgc": 546.3572
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_88",
+   "coefs": {
+    "u_88": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.3455,
+    "hold_atw": 750.6524,
+    "hold_bcp": 319.8344,
+    "hold_boa": 223.7032,
+    "hold_lhm": 2370.2232,
+    "hold_csr": 206.3416,
+    "hold_mng": 4332.9167,
+    "hold_tqm": 1686.8187,
+    "hold_lbv": 4384.9695,
+    "hold_msa": 945.3668,
+    "hold_adh": 32.3177,
+    "hold_tgc": 742.861
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_89",
+   "coefs": {
+    "u_89": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.5697,
+    "hold_atw": 760.98,
+    "hold_bcp": 298.1047,
+    "hold_boa": 244.2088,
+    "hold_lhm": 2168.8797,
+    "hold_csr": 192.0351,
+    "hold_mng": 4172.8349,
+    "hold_tqm": 1575.6624,
+    "hold_lbv": 4997.3181,
+    "hold_msa": 811.646,
+    "hold_adh": 35.9688,
+    "hold_tgc": 696.3849
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_90",
+   "coefs": {
+    "u_90": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.7425,
+    "hold_atw": 713.5727,
+    "hold_bcp": 282.6038,
+    "hold_boa": 212.0057,
+    "hold_lhm": 1811.1197,
+    "hold_csr": 198.4592,
+    "hold_mng": 4765.3279,
+    "hold_tqm": 1700.535,
+    "hold_lbv": 4366.1427,
+    "hold_msa": 622.2305,
+    "hold_adh": 46.0824,
+    "hold_tgc": 698.7681
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_91",
+   "coefs": {
+    "u_91": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.3325,
+    "hold_atw": 694.2744,
+    "hold_bcp": 307.859,
+    "hold_boa": 182.6951,
+    "hold_lhm": 1635.5649,
+    "hold_csr": 193.8944,
+    "hold_mng": 4888.786,
+    "hold_tqm": 1470.8642,
+    "hold_lbv": 4936.947,
+    "hold_msa": 730.5275,
+    "hold_adh": 26.5947,
+    "hold_tgc": 583.4373
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_92",
+   "coefs": {
+    "u_92": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.984,
+    "hold_atw": 739.397,
+    "hold_bcp": 303.4148,
+    "hold_boa": 241.1493,
+    "hold_lhm": 1711.5262,
+    "hold_csr": 192.8122,
+    "hold_mng": 5281.4037,
+    "hold_tqm": 1903.8916,
+    "hold_lbv": 4515.9247,
+    "hold_msa": 608.8227,
+    "hold_adh": 32.1305,
+    "hold_tgc": 660.4537
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_93",
+   "coefs": {
+    "u_93": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 86.7411,
+    "hold_atw": 676.1139,
+    "hold_bcp": 259.5093,
+    "hold_boa": 212.2987,
+    "hold_lhm": 1470.8918,
+    "hold_csr": 176.7186,
+    "hold_mng": 3181.6206,
+    "hold_tqm": 1499.6776,
+    "hold_lbv": 4548.9931,
+    "hold_msa": 565.3878,
+    "hold_adh": 35.5391,
+    "hold_tgc": 508.1226
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_94",
+   "coefs": {
+    "u_94": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.3596,
+    "hold_atw": 720.0883,
+    "hold_bcp": 339.4106,
+    "hold_boa": 229.1054,
+    "hold_lhm": 2134.4353,
+    "hold_csr": 201.1695,
+    "hold_mng": 5427.9353,
+    "hold_tqm": 1600.5565,
+    "hold_lbv": 4207.1318,
+    "hold_msa": 580.7594,
+    "hold_adh": 35.3998,
+    "hold_tgc": 623.7019
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_95",
+   "coefs": {
+    "u_95": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.7723,
+    "hold_atw": 636.9372,
+    "hold_bcp": 307.435,
+    "hold_boa": 209.3531,
+    "hold_lhm": 1847.9932,
+    "hold_csr": 205.864,
+    "hold_mng": 4943.8829,
+    "hold_tqm": 1460.2187,
+    "hold_lbv": 4855.1429,
+    "hold_msa": 828.1676,
+    "hold_adh": 30.7844,
+    "hold_tgc": 781.155
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_96",
+   "coefs": {
+    "u_96": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.4952,
+    "hold_atw": 655.1935,
+    "hold_bcp": 289.6837,
+    "hold_boa": 261.867,
+    "hold_lhm": 2004.5614,
+    "hold_csr": 205.7783,
+    "hold_mng": 5842.0371,
+    "hold_tqm": 1178.7697,
+    "hold_lbv": 4497.5158,
+    "hold_msa": 767.3643,
+    "hold_adh": 28.0698,
+    "hold_tgc": 674.5829
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_97",
+   "coefs": {
+    "u_97": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.99,
+    "hold_atw": 632.469,
+    "hold_bcp": 306.1575,
+    "hold_boa": 236.1538,
+    "hold_lhm": 1857.9542,
+    "hold_csr": 196.2731,
+    "hold_mng": 3729.3364,
+    "hold_tqm": 1492.5683,
+    "hold_lbv": 4629.2455,
+    "hold_msa": 616.1271,
+    "hold_adh": 38.3618,
+    "hold_tgc": 748.5009
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_98",
+   "coefs": {
+    "u_98": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.4363,
+    "hold_atw": 803.7139,
+    "hold_bcp": 314.4203,
+    "hold_boa": 262.3426,
+    "hold_lhm": 2070.9405,
+    "hold_csr": 209.5196,
+    "hold_mng": 5007.7335,
+    "hold_tqm": 1593.8777,
+    "hold_lbv": 4775.0639,
+    "hold_msa": 745.4686,
+    "hold_adh": 43.8644,
+    "hold_tgc": 643.2095
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_99",
+   "coefs": {
+    "u_99": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.2224,
+    "hold_atw": 658.6966,
+    "hold_bcp": 275.8378,
+    "hold_boa": 256.9077,
+    "hold_lhm": 2214.3355,
+    "hold_csr": 192.9162,
+    "hold_mng": 4384.1123,
+    "hold_tqm": 1751.1302,
+    "hold_lbv": 4971.5555,
+    "hold_msa": 783.0154,
+    "hold_adh": 43.5248,
+    "hold_tgc": 715.1929
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_100",
+   "coefs": {
+    "u_100": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.074,
+    "hold_atw": 812.3653,
+    "hold_bcp": 317.3638,
+    "hold_boa": 242.7245,
+    "hold_lhm": 1991.0926,
+    "hold_csr": 218.7698,
+    "hold_mng": 3980.3192,
+    "hold_tqm": 1438.9813,
+    "hold_lbv": 3944.5583,
+    "hold_msa": 816.1302,
+    "hold_adh": 39.8026,
+    "hold_tgc": 617.5276
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_101",
+   "coefs": {
+    "u_101": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.275,
+    "hold_atw": 701.8448,
+    "hold_bcp": 281.4477,
+    "hold_boa": 239.4515,
+    "hold_lhm": 1861.799,
+    "hold_csr": 187.5081,
+    "hold_mng": 3936.2132,
+    "hold_tqm": 1717.5364,
+    "hold_lbv": 4583.2969,
+    "hold_msa": 716.4497,
+    "hold_adh": 40.0307,
+    "hold_tgc": 635.7018
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_102",
+   "coefs": {
+    "u_102": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.3403,
+    "hold_atw": 803.0833,
+    "hold_bcp": 266.6357,
+    "hold_boa": 237.5908,
+    "hold_lhm": 1899.0726,
+    "hold_csr": 169.5009,
+    "hold_mng": 5572.2313,
+    "hold_tqm": 1530.901,
+    "hold_lbv": 4022.8044,
+    "hold_msa": 676.232,
+    "hold_adh": 31.214,
+    "hold_tgc": 695.036
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_103",
+   "coefs": {
+    "u_103": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.0537,
+    "hold_atw": 704.5609,
+    "hold_bcp": 275.3229,
+    "hold_boa": 218.4281,
+    "hold_lhm": 2039.3266,
+    "hold_csr": 202.7707,
+    "hold_mng": 3980.9517,
+    "hold_tqm": 1545.9098,
+    "hold_lbv": 4905.9055,
+    "hold_msa": 619.1899,
+    "hold_adh": 33.7229,
+    "hold_tgc": 718.9862
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_104",
+   "coefs": {
+    "u_104": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.7491,
+    "hold_atw": 685.0548,
+    "hold_bcp": 284.3455,
+    "hold_boa": 227.732,
+    "hold_lhm": 1772.6177,
+    "hold_csr": 191.6487,
+    "hold_mng": 4035.1077,
+    "hold_tqm": 1186.3977,
+    "hold_lbv": 3600.2025,
+    "hold_msa": 708.884,
+    "hold_adh": 30.7033,
+    "hold_tgc": 715.0861
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_105",
+   "coefs": {
+    "u_105": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.8998,
+    "hold_atw": 708.4293,
+    "hold_bcp": 291.9469,
+    "hold_boa": 238.4797,
+    "hold_lhm": 1817.7457,
+    "hold_csr": 179.6207,
+    "hold_mng": 5318.5052,
+    "hold_tqm": 1563.0655,
+    "hold_lbv": 4193.2,
+    "hold_msa": 804.1994,
+    "hold_adh": 37.6889,
+    "hold_tgc": 714.0058
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_106",
+   "coefs": {
+    "u_106": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.2405,
+    "hold_atw": 685.173,
+    "hold_bcp": 255.1595,
+    "hold_boa": 246.693,
+    "hold_lhm": 1690.1572,
+    "hold_csr": 186.1836,
+    "hold_mng": 5123.6159,
+    "hold_tqm": 1446.4507,
+    "hold_lbv": 3694.1339,
+    "hold_msa": 627.4342,
+    "hold_adh": 38.6486,
+    "hold_tgc": 768.555
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_107",
+   "coefs": {
+    "u_107": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 100.4914,
+    "hold_atw": 729.4008,
+    "hold_bcp": 295.2485,
+    "hold_boa": 242.2239,
+    "hold_lhm": 1779.5926,
+    "hold_csr": 184.191,
+    "hold_mng": 5432.5236,
+    "hold_tqm": 1637.6302,
+    "hold_lbv": 5431.6595,
+    "hold_msa": 649.0577,
+    "hold_adh": 43.3341,
+    "hold_tgc": 754.5071
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_108",
+   "coefs": {
+    "u_108": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.8094,
+    "hold_atw": 715.8437,
+    "hold_bcp": 307.9763,
+    "hold_boa": 243.0506,
+    "hold_lhm": 2150.574,
+    "hold_csr": 226.6406,
+    "hold_mng": 4372.6381,
+    "hold_tqm": 1591.8662,
+    "hold_lbv": 4179.3687,
+    "hold_msa": 846.0624,
+    "hold_adh": 32.2756,
+    "hold_tgc": 808.8477
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_109",
+   "coefs": {
+    "u_109": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 109.9384,
+    "hold_atw": 705.6833,
+    "hold_bcp": 298.4271,
+    "hold_boa": 230.1352,
+    "hold_lhm": 2445.3172,
+    "hold_csr": 199.8699,
+    "hold_mng": 4617.4761,
+    "hold_tqm": 1387.8435,
+    "hold_lbv": 4652.9095,
+    "hold_msa": 647.9193,
+    "hold_adh": 43.5048,
+    "hold_tgc": 792.3514
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_110",
+   "coefs": {
+    "u_110": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 108.1194,
+    "hold_atw": 870.0883,
+    "hold_bcp": 309.9291,
+    "hold_boa": 272.0044,
+    "hold_lhm": 2031.5519,
+    "hold_csr": 188.7427,
+    "hold_mng": 6059.7769,
+    "hold_tqm": 1793.1213,
+    "hold_lbv": 4845.847,
+    "hold_msa": 907.2543,
+    "hold_adh": 39.499,
+    "hold_tgc": 822.547
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_111",
+   "coefs": {
+    "u_111": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.4946,
+    "hold_atw": 594.1251,
+    "hold_bcp": 294.0449,
+    "hold_boa": 206.2773,
+    "hold_lhm": 2072.8898,
+    "hold_csr": 193.8407,
+    "hold_mng": 3921.879,
+    "hold_tqm": 1555.9477,
+    "hold_lbv": 3570.317,
+    "hold_msa": 697.7919,
+    "hold_adh": 27.21,
+    "hold_tgc": 644.5632
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_112",
+   "coefs": {
+    "u_112": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.8722,
+    "hold_atw": 688.9435,
+    "hold_bcp": 261.9065,
+    "hold_boa": 216.1976,
+    "hold_lhm": 1969.3859,
+    "hold_csr": 182.8611,
+    "hold_mng": 3924.6493,
+    "hold_tqm": 1557.2276,
+    "hold_lbv": 4287.828,
+    "hold_msa": 757.2195,
+    "hold_adh": 32.8927,
+    "hold_tgc": 714.4806
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_113",
+   "coefs": {
+    "u_113": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.7009,
+    "hold_atw": 694.3724,
+    "hold_bcp": 302.576,
+    "hold_boa": 243.2474,
+    "hold_lhm": 1862.6491,
+    "hold_csr": 223.3599,
+    "hold_mng": 5423.111,
+    "hold_tqm": 1698.1502,
+    "hold_lbv": 5050.1832,
+    "hold_msa": 887.6973,
+    "hold_adh": 29.1201,
+    "hold_tgc": 710.8429
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_114",
+   "coefs": {
+    "u_114": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.1032,
+    "hold_atw": 727.8309,
+    "hold_bcp": 326.2316,
+    "hold_boa": 229.0669,
+    "hold_lhm": 1973.7698,
+    "hold_csr": 181.5966,
+    "hold_mng": 5803.5844,
+    "hold_tqm": 1686.3418,
+    "hold_lbv": 4582.4421,
+    "hold_msa": 788.6554,
+    "hold_adh": 36.8438,
+    "hold_tgc": 770.6364
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_115",
+   "coefs": {
+    "u_115": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.6873,
+    "hold_atw": 697.719,
+    "hold_bcp": 265.4991,
+    "hold_boa": 217.5325,
+    "hold_lhm": 1845.3871,
+    "hold_csr": 155.523,
+    "hold_mng": 3524.1071,
+    "hold_tqm": 1453.7626,
+    "hold_lbv": 4785.613,
+    "hold_msa": 730.3722,
+    "hold_adh": 34.4717,
+    "hold_tgc": 769.3837
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_116",
+   "coefs": {
+    "u_116": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.2076,
+    "hold_atw": 748.388,
+    "hold_bcp": 303.4337,
+    "hold_boa": 238.6977,
+    "hold_lhm": 1973.4111,
+    "hold_csr": 201.8473,
+    "hold_mng": 3246.8503,
+    "hold_tqm": 1430.3289,
+    "hold_lbv": 4667.9558,
+    "hold_msa": 697.3769,
+    "hold_adh": 37.7897,
+    "hold_tgc": 853.0685
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_117",
+   "coefs": {
+    "u_117": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.411,
+    "hold_atw": 697.8872,
+    "hold_bcp": 300.4957,
+    "hold_boa": 256.9176,
+    "hold_lhm": 2233.0073,
+    "hold_csr": 181.1284,
+    "hold_mng": 3347.4796,
+    "hold_tqm": 1289.2789,
+    "hold_lbv": 4372.8554,
+    "hold_msa": 618.4729,
+    "hold_adh": 36.1553,
+    "hold_tgc": 629.7003
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_118",
+   "coefs": {
+    "u_118": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.729,
+    "hold_atw": 629.464,
+    "hold_bcp": 286.1956,
+    "hold_boa": 256.5905,
+    "hold_lhm": 1640.6913,
+    "hold_csr": 186.4619,
+    "hold_mng": 3916.4011,
+    "hold_tqm": 1685.4174,
+    "hold_lbv": 4382.8136,
+    "hold_msa": 762.8604,
+    "hold_adh": 33.5487,
+    "hold_tgc": 585.4154
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_119",
+   "coefs": {
+    "u_119": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.0697,
+    "hold_atw": 743.4956,
+    "hold_bcp": 286.0674,
+    "hold_boa": 239.1414,
+    "hold_lhm": 2031.9955,
+    "hold_csr": 162.8797,
+    "hold_mng": 4468.6269,
+    "hold_tqm": 1598.5436,
+    "hold_lbv": 4692.508,
+    "hold_msa": 827.4635,
+    "hold_adh": 35.1227,
+    "hold_tgc": 698.0498
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_120",
+   "coefs": {
+    "u_120": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.6281,
+    "hold_atw": 677.8204,
+    "hold_bcp": 299.6605,
+    "hold_boa": 233.2473,
+    "hold_lhm": 2045.5168,
+    "hold_csr": 198.4533,
+    "hold_mng": 5049.5814,
+    "hold_tqm": 1538.1312,
+    "hold_lbv": 5458.63,
+    "hold_msa": 826.9569,
+    "hold_adh": 27.1804,
+    "hold_tgc": 702.8362
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_121",
+   "coefs": {
+    "u_121": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.9661,
+    "hold_atw": 758.4965,
+    "hold_bcp": 325.7219,
+    "hold_boa": 282.7056,
+    "hold_lhm": 1947.0934,
+    "hold_csr": 219.5856,
+    "hold_mng": 4742.7403,
+    "hold_tqm": 1513.6841,
+    "hold_lbv": 4894.9699,
+    "hold_msa": 929.0162,
+    "hold_adh": 37.8661,
+    "hold_tgc": 853.3475
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_122",
+   "coefs": {
+    "u_122": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.4715,
+    "hold_atw": 760.8,
+    "hold_bcp": 271.7365,
+    "hold_boa": 256.1826,
+    "hold_lhm": 2125.4113,
+    "hold_csr": 176.1084,
+    "hold_mng": 4537.2404,
+    "hold_tqm": 1605.8864,
+    "hold_lbv": 4933.4951,
+    "hold_msa": 795.7491,
+    "hold_adh": 34.0407,
+    "hold_tgc": 736.0833
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_123",
+   "coefs": {
+    "u_123": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.3047,
+    "hold_atw": 620.7783,
+    "hold_bcp": 291.1243,
+    "hold_boa": 242.7251,
+    "hold_lhm": 2211.4471,
+    "hold_csr": 213.5749,
+    "hold_mng": 4971.5248,
+    "hold_tqm": 1576.3346,
+    "hold_lbv": 4463.0094,
+    "hold_msa": 767.1756,
+    "hold_adh": 35.1752,
+    "hold_tgc": 731.0077
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_124",
+   "coefs": {
+    "u_124": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.4396,
+    "hold_atw": 592.1034,
+    "hold_bcp": 245.9716,
+    "hold_boa": 213.3649,
+    "hold_lhm": 1831.4481,
+    "hold_csr": 171.4754,
+    "hold_mng": 3379.5475,
+    "hold_tqm": 1358.7253,
+    "hold_lbv": 3817.2276,
+    "hold_msa": 709.2892,
+    "hold_adh": 29.7421,
+    "hold_tgc": 690.8891
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_125",
+   "coefs": {
+    "u_125": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.2748,
+    "hold_atw": 730.1177,
+    "hold_bcp": 280.7965,
+    "hold_boa": 245.0893,
+    "hold_lhm": 2097.6843,
+    "hold_csr": 226.6295,
+    "hold_mng": 4727.3678,
+    "hold_tqm": 1463.9354,
+    "hold_lbv": 5344.3493,
+    "hold_msa": 737.047,
+    "hold_adh": 38.0106,
+    "hold_tgc": 688.1377
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_126",
+   "coefs": {
+    "u_126": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.7403,
+    "hold_atw": 720.6385,
+    "hold_bcp": 259.1516,
+    "hold_boa": 242.3146,
+    "hold_lhm": 1988.481,
+    "hold_csr": 189.4366,
+    "hold_mng": 3801.8369,
+    "hold_tqm": 1711.9715,
+    "hold_lbv": 3796.4571,
+    "hold_msa": 655.2049,
+    "hold_adh": 22.346,
+    "hold_tgc": 636.9741
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_127",
+   "coefs": {
+    "u_127": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.6033,
+    "hold_atw": 707.5448,
+    "hold_bcp": 275.7586,
+    "hold_boa": 230.7149,
+    "hold_lhm": 1608.0059,
+    "hold_csr": 188.6816,
+    "hold_mng": 6365.2438,
+    "hold_tqm": 1538.8748,
+    "hold_lbv": 4115.6633,
+    "hold_msa": 625.2161,
+    "hold_adh": 25.7936,
+    "hold_tgc": 868.3
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_128",
+   "coefs": {
+    "u_128": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 81.4733,
+    "hold_atw": 686.1598,
+    "hold_bcp": 289.8914,
+    "hold_boa": 262.2935,
+    "hold_lhm": 2178.8279,
+    "hold_csr": 202.2285,
+    "hold_mng": 4956.9217,
+    "hold_tqm": 1403.4333,
+    "hold_lbv": 4383.3885,
+    "hold_msa": 762.815,
+    "hold_adh": 31.9199,
+    "hold_tgc": 822.6451
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_129",
+   "coefs": {
+    "u_129": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.7267,
+    "hold_atw": 699.3566,
+    "hold_bcp": 300.2831,
+    "hold_boa": 237.3388,
+    "hold_lhm": 2520.0372,
+    "hold_csr": 209.7817,
+    "hold_mng": 4514.3407,
+    "hold_tqm": 1454.0376,
+    "hold_lbv": 4695.0631,
+    "hold_msa": 697.0503,
+    "hold_adh": 42.5447,
+    "hold_tgc": 843.8948
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_130",
+   "coefs": {
+    "u_130": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.1213,
+    "hold_atw": 763.8863,
+    "hold_bcp": 296.4302,
+    "hold_boa": 245.5916,
+    "hold_lhm": 2151.6046,
+    "hold_csr": 184.3905,
+    "hold_mng": 3937.8097,
+    "hold_tqm": 1429.7441,
+    "hold_lbv": 5466.3152,
+    "hold_msa": 754.1114,
+    "hold_adh": 37.6681,
+    "hold_tgc": 736.4139
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_131",
+   "coefs": {
+    "u_131": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 79.1708,
+    "hold_atw": 679.1207,
+    "hold_bcp": 263.0431,
+    "hold_boa": 181.1789,
+    "hold_lhm": 1923.1163,
+    "hold_csr": 183.8275,
+    "hold_mng": 3532.7669,
+    "hold_tqm": 1449.1889,
+    "hold_lbv": 2939.1327,
+    "hold_msa": 490.5587,
+    "hold_adh": 33.8328,
+    "hold_tgc": 495.924
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_132",
+   "coefs": {
+    "u_132": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 106.3469,
+    "hold_atw": 701.2543,
+    "hold_bcp": 279.8206,
+    "hold_boa": 265.5881,
+    "hold_lhm": 1729.4827,
+    "hold_csr": 185.3145,
+    "hold_mng": 3495.1568,
+    "hold_tqm": 1612.7789,
+    "hold_lbv": 4728.6246,
+    "hold_msa": 798.9249,
+    "hold_adh": 43.2122,
+    "hold_tgc": 763.2175
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_133",
+   "coefs": {
+    "u_133": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 79.3255,
+    "hold_atw": 597.4324,
+    "hold_bcp": 260.7558,
+    "hold_boa": 195.8215,
+    "hold_lhm": 1741.4956,
+    "hold_csr": 152.1752,
+    "hold_mng": 3394.2769,
+    "hold_tqm": 1344.5358,
+    "hold_lbv": 4394.4495,
+    "hold_msa": 529.5115,
+    "hold_adh": 31.9932,
+    "hold_tgc": 603.7248
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_134",
+   "coefs": {
+    "u_134": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.6692,
+    "hold_atw": 654.7876,
+    "hold_bcp": 334.9592,
+    "hold_boa": 240.3958,
+    "hold_lhm": 1894.597,
+    "hold_csr": 223.432,
+    "hold_mng": 4305.9542,
+    "hold_tqm": 1566.1754,
+    "hold_lbv": 4186.6798,
+    "hold_msa": 807.9534,
+    "hold_adh": 37.1457,
+    "hold_tgc": 761.9899
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_135",
+   "coefs": {
+    "u_135": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 88.7678,
+    "hold_atw": 761.354,
+    "hold_bcp": 308.4861,
+    "hold_boa": 256.9459,
+    "hold_lhm": 1925.8081,
+    "hold_csr": 191.378,
+    "hold_mng": 5369.3537,
+    "hold_tqm": 1516.1465,
+    "hold_lbv": 4386.1964,
+    "hold_msa": 613.2357,
+    "hold_adh": 30.8698,
+    "hold_tgc": 686.5903
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_136",
+   "coefs": {
+    "u_136": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.2283,
+    "hold_atw": 854.1934,
+    "hold_bcp": 295.0518,
+    "hold_boa": 267.1814,
+    "hold_lhm": 2228.6008,
+    "hold_csr": 190.1903,
+    "hold_mng": 4586.166,
+    "hold_tqm": 1436.5549,
+    "hold_lbv": 4949.3517,
+    "hold_msa": 717.4794,
+    "hold_adh": 32.2612,
+    "hold_tgc": 750.5895
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_137",
+   "coefs": {
+    "u_137": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.7625,
+    "hold_atw": 783.5379,
+    "hold_bcp": 312.3716,
+    "hold_boa": 229.9915,
+    "hold_lhm": 1955.9177,
+    "hold_csr": 205.6307,
+    "hold_mng": 4470.3913,
+    "hold_tqm": 1762.4644,
+    "hold_lbv": 5588.7748,
+    "hold_msa": 862.8714,
+    "hold_adh": 36.2723,
+    "hold_tgc": 754.0968
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_138",
+   "coefs": {
+    "u_138": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.2434,
+    "hold_atw": 745.0957,
+    "hold_bcp": 272.2585,
+    "hold_boa": 222.991,
+    "hold_lhm": 1929.8663,
+    "hold_csr": 169.6262,
+    "hold_mng": 3618.72,
+    "hold_tqm": 1548.1842,
+    "hold_lbv": 4083.2657,
+    "hold_msa": 638.1736,
+    "hold_adh": 36.3257,
+    "hold_tgc": 727.2107
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_139",
+   "coefs": {
+    "u_139": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 111.4392,
+    "hold_atw": 843.0398,
+    "hold_bcp": 344.4511,
+    "hold_boa": 247.2799,
+    "hold_lhm": 1917.0763,
+    "hold_csr": 195.0751,
+    "hold_mng": 4728.6858,
+    "hold_tqm": 2014.7019,
+    "hold_lbv": 4472.6722,
+    "hold_msa": 850.1367,
+    "hold_adh": 45.0194,
+    "hold_tgc": 989.6989
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_140",
+   "coefs": {
+    "u_140": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.6734,
+    "hold_atw": 638.851,
+    "hold_bcp": 303.3962,
+    "hold_boa": 229.3112,
+    "hold_lhm": 1908.1328,
+    "hold_csr": 182.3448,
+    "hold_mng": 4419.9179,
+    "hold_tqm": 1396.4488,
+    "hold_lbv": 4914.6135,
+    "hold_msa": 655.7858,
+    "hold_adh": 34.2562,
+    "hold_tgc": 722.9494
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_141",
+   "coefs": {
+    "u_141": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.6047,
+    "hold_atw": 754.8765,
+    "hold_bcp": 276.6306,
+    "hold_boa": 229.6032,
+    "hold_lhm": 1983.7583,
+    "hold_csr": 184.5003,
+    "hold_mng": 4426.3095,
+    "hold_tqm": 1495.1682,
+    "hold_lbv": 5241.6825,
+    "hold_msa": 527.5226,
+    "hold_adh": 34.2765,
+    "hold_tgc": 545.3037
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_142",
+   "coefs": {
+    "u_142": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.1558,
+    "hold_atw": 691.8304,
+    "hold_bcp": 307.4156,
+    "hold_boa": 241.8481,
+    "hold_lhm": 1959.9699,
+    "hold_csr": 201.0959,
+    "hold_mng": 5720.5345,
+    "hold_tqm": 1701.2837,
+    "hold_lbv": 4655.0142,
+    "hold_msa": 788.2393,
+    "hold_adh": 42.4118,
+    "hold_tgc": 671.565
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_143",
+   "coefs": {
+    "u_143": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.4123,
+    "hold_atw": 673.0319,
+    "hold_bcp": 308.1773,
+    "hold_boa": 214.4937,
+    "hold_lhm": 1809.6174,
+    "hold_csr": 203.7679,
+    "hold_mng": 4042.0584,
+    "hold_tqm": 1460.1046,
+    "hold_lbv": 3450.7059,
+    "hold_msa": 727.2835,
+    "hold_adh": 35.4783,
+    "hold_tgc": 535.9773
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_144",
+   "coefs": {
+    "u_144": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.1613,
+    "hold_atw": 687.8865,
+    "hold_bcp": 274.9651,
+    "hold_boa": 217.6559,
+    "hold_lhm": 2252.4156,
+    "hold_csr": 181.5252,
+    "hold_mng": 5126.1015,
+    "hold_tqm": 1307.5221,
+    "hold_lbv": 5099.6902,
+    "hold_msa": 599.1341,
+    "hold_adh": 35.5485,
+    "hold_tgc": 603.9542
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_145",
+   "coefs": {
+    "u_145": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.0105,
+    "hold_atw": 668.548,
+    "hold_bcp": 270.4641,
+    "hold_boa": 195.8319,
+    "hold_lhm": 1601.7925,
+    "hold_csr": 186.2352,
+    "hold_mng": 4232.5693,
+    "hold_tqm": 1289.4365,
+    "hold_lbv": 4096.0838,
+    "hold_msa": 680.1264,
+    "hold_adh": 32.4344,
+    "hold_tgc": 678.9126
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_146",
+   "coefs": {
+    "u_146": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 109.7229,
+    "hold_atw": 802.7526,
+    "hold_bcp": 306.5326,
+    "hold_boa": 270.4618,
+    "hold_lhm": 1987.6192,
+    "hold_csr": 214.7891,
+    "hold_mng": 5249.3152,
+    "hold_tqm": 1664.5582,
+    "hold_lbv": 5529.6652,
+    "hold_msa": 744.0438,
+    "hold_adh": 38.047,
+    "hold_tgc": 849.258
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_147",
+   "coefs": {
+    "u_147": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.9898,
+    "hold_atw": 682.9084,
+    "hold_bcp": 265.1319,
+    "hold_boa": 248.7742,
+    "hold_lhm": 1755.9597,
+    "hold_csr": 171.7694,
+    "hold_mng": 2987.7271,
+    "hold_tqm": 1507.2613,
+    "hold_lbv": 4360.5062,
+    "hold_msa": 596.5465,
+    "hold_adh": 26.9594,
+    "hold_tgc": 610.9541
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_148",
+   "coefs": {
+    "u_148": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 106.7696,
+    "hold_atw": 660.6686,
+    "hold_bcp": 281.7864,
+    "hold_boa": 195.9388,
+    "hold_lhm": 2174.4792,
+    "hold_csr": 194.0518,
+    "hold_mng": 3689.0989,
+    "hold_tqm": 1497.5998,
+    "hold_lbv": 4358.9337,
+    "hold_msa": 707.087,
+    "hold_adh": 37.9854,
+    "hold_tgc": 728.1219
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_149",
+   "coefs": {
+    "u_149": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 84.8967,
+    "hold_atw": 667.902,
+    "hold_bcp": 343.7148,
+    "hold_boa": 238.8853,
+    "hold_lhm": 2403.6725,
+    "hold_csr": 183.9371,
+    "hold_mng": 5290.4654,
+    "hold_tqm": 1682.2432,
+    "hold_lbv": 4486.4877,
+    "hold_msa": 686.8524,
+    "hold_adh": 39.65,
+    "hold_tgc": 666.2476
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_150",
+   "coefs": {
+    "u_150": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.0145,
+    "hold_atw": 735.6699,
+    "hold_bcp": 298.7308,
+    "hold_boa": 236.1906,
+    "hold_lhm": 2111.7388,
+    "hold_csr": 211.8704,
+    "hold_mng": 5795.9369,
+    "hold_tqm": 1694.0282,
+    "hold_lbv": 5415.6433,
+    "hold_msa": 929.1841,
+    "hold_adh": 36.4302,
+    "hold_tgc": 612.3837
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_151",
+   "coefs": {
+    "u_151": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.0058,
+    "hold_atw": 672.7956,
+    "hold_bcp": 285.4361,
+    "hold_boa": 243.0083,
+    "hold_lhm": 1860.3735,
+    "hold_csr": 198.7719,
+    "hold_mng": 4771.7972,
+    "hold_tqm": 1565.0727,
+    "hold_lbv": 5243.5057,
+    "hold_msa": 595.5659,
+    "hold_adh": 33.2651,
+    "hold_tgc": 579.1088
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_152",
+   "coefs": {
+    "u_152": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.2314,
+    "hold_atw": 651.2093,
+    "hold_bcp": 286.6215,
+    "hold_boa": 218.4902,
+    "hold_lhm": 1922.2129,
+    "hold_csr": 193.8117,
+    "hold_mng": 5182.2465,
+    "hold_tqm": 1535.7682,
+    "hold_lbv": 3626.8932,
+    "hold_msa": 780.5921,
+    "hold_adh": 49.6429,
+    "hold_tgc": 637.3731
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_153",
+   "coefs": {
+    "u_153": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.7312,
+    "hold_atw": 647.6063,
+    "hold_bcp": 291.9465,
+    "hold_boa": 231.2258,
+    "hold_lhm": 2172.0651,
+    "hold_csr": 174.9605,
+    "hold_mng": 4353.1043,
+    "hold_tqm": 1492.3897,
+    "hold_lbv": 4150.0863,
+    "hold_msa": 794.2027,
+    "hold_adh": 31.1689,
+    "hold_tgc": 850.0188
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_154",
+   "coefs": {
+    "u_154": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.2118,
+    "hold_atw": 571.4865,
+    "hold_bcp": 265.1138,
+    "hold_boa": 178.33,
+    "hold_lhm": 1569.6509,
+    "hold_csr": 174.8468,
+    "hold_mng": 3527.6218,
+    "hold_tqm": 1417.9474,
+    "hold_lbv": 4808.696,
+    "hold_msa": 439.4537,
+    "hold_adh": 26.7682,
+    "hold_tgc": 452.2809
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_155",
+   "coefs": {
+    "u_155": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.4275,
+    "hold_atw": 628.0743,
+    "hold_bcp": 300.9653,
+    "hold_boa": 248.5575,
+    "hold_lhm": 2254.8674,
+    "hold_csr": 183.6207,
+    "hold_mng": 4229.9303,
+    "hold_tqm": 1648.0549,
+    "hold_lbv": 4445.1656,
+    "hold_msa": 587.8119,
+    "hold_adh": 37.7092,
+    "hold_tgc": 840.49
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_156",
+   "coefs": {
+    "u_156": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.0489,
+    "hold_atw": 586.2864,
+    "hold_bcp": 311.301,
+    "hold_boa": 216.4216,
+    "hold_lhm": 2100.4297,
+    "hold_csr": 191.8398,
+    "hold_mng": 4838.0367,
+    "hold_tqm": 1440.0751,
+    "hold_lbv": 3647.0674,
+    "hold_msa": 696.8719,
+    "hold_adh": 24.8222,
+    "hold_tgc": 771.8356
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_157",
+   "coefs": {
+    "u_157": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 114.98,
+    "hold_atw": 657.4367,
+    "hold_bcp": 308.9792,
+    "hold_boa": 239.6487,
+    "hold_lhm": 2057.4911,
+    "hold_csr": 195.6358,
+    "hold_mng": 5058.9881,
+    "hold_tqm": 1620.9801,
+    "hold_lbv": 4721.6201,
+    "hold_msa": 707.7894,
+    "hold_adh": 38.1947,
+    "hold_tgc": 727.1299
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_158",
+   "coefs": {
+    "u_158": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.4175,
+    "hold_atw": 748.5152,
+    "hold_bcp": 336.1846,
+    "hold_boa": 252.9439,
+    "hold_lhm": 2184.3497,
+    "hold_csr": 188.4298,
+    "hold_mng": 4756.1915,
+    "hold_tqm": 1542.2516,
+    "hold_lbv": 4728.8191,
+    "hold_msa": 787.86,
+    "hold_adh": 48.9723,
+    "hold_tgc": 753.1673
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_159",
+   "coefs": {
+    "u_159": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 81.9727,
+    "hold_atw": 655.0101,
+    "hold_bcp": 274.8562,
+    "hold_boa": 207.3211,
+    "hold_lhm": 1963.3835,
+    "hold_csr": 193.2371,
+    "hold_mng": 3895.5274,
+    "hold_tqm": 1243.5908,
+    "hold_lbv": 4181.918,
+    "hold_msa": 732.6394,
+    "hold_adh": 36.6704,
+    "hold_tgc": 574.8957
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_160",
+   "coefs": {
+    "u_160": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.3093,
+    "hold_atw": 882.7981,
+    "hold_bcp": 341.1156,
+    "hold_boa": 236.1621,
+    "hold_lhm": 2468.7511,
+    "hold_csr": 218.124,
+    "hold_mng": 5703.806,
+    "hold_tqm": 1543.4474,
+    "hold_lbv": 4846.0547,
+    "hold_msa": 788.3115,
+    "hold_adh": 45.7595,
+    "hold_tgc": 820.1404
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_161",
+   "coefs": {
+    "u_161": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.5956,
+    "hold_atw": 640.1187,
+    "hold_bcp": 269.1776,
+    "hold_boa": 245.5377,
+    "hold_lhm": 1806.2118,
+    "hold_csr": 185.2849,
+    "hold_mng": 4865.5769,
+    "hold_tqm": 1623.2634,
+    "hold_lbv": 4452.3233,
+    "hold_msa": 636.2542,
+    "hold_adh": 39.4088,
+    "hold_tgc": 779.8138
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_162",
+   "coefs": {
+    "u_162": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 115.7102,
+    "hold_atw": 802.7889,
+    "hold_bcp": 342.0937,
+    "hold_boa": 282.2028,
+    "hold_lhm": 2491.6637,
+    "hold_csr": 230.6437,
+    "hold_mng": 5064.7919,
+    "hold_tqm": 1783.9036,
+    "hold_lbv": 5061.1576,
+    "hold_msa": 645.8588,
+    "hold_adh": 45.3075,
+    "hold_tgc": 869.2293
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_163",
+   "coefs": {
+    "u_163": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.0668,
+    "hold_atw": 668.9332,
+    "hold_bcp": 265.2495,
+    "hold_boa": 206.2263,
+    "hold_lhm": 1746.3974,
+    "hold_csr": 175.6326,
+    "hold_mng": 5206.7709,
+    "hold_tqm": 1603.5201,
+    "hold_lbv": 4335.8677,
+    "hold_msa": 650.1692,
+    "hold_adh": 36.2429,
+    "hold_tgc": 719.6732
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_164",
+   "coefs": {
+    "u_164": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.9914,
+    "hold_atw": 749.5012,
+    "hold_bcp": 311.7896,
+    "hold_boa": 270.2353,
+    "hold_lhm": 1978.6378,
+    "hold_csr": 198.3213,
+    "hold_mng": 5229.6001,
+    "hold_tqm": 1618.8604,
+    "hold_lbv": 4504.0935,
+    "hold_msa": 705.5187,
+    "hold_adh": 38.6166,
+    "hold_tgc": 894.0798
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_165",
+   "coefs": {
+    "u_165": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.4242,
+    "hold_atw": 683.6393,
+    "hold_bcp": 252.9056,
+    "hold_boa": 254.119,
+    "hold_lhm": 1990.622,
+    "hold_csr": 193.3441,
+    "hold_mng": 4593.5272,
+    "hold_tqm": 1622.9003,
+    "hold_lbv": 4418.9621,
+    "hold_msa": 735.3714,
+    "hold_adh": 32.8062,
+    "hold_tgc": 739.8512
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_166",
+   "coefs": {
+    "u_166": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.748,
+    "hold_atw": 817.806,
+    "hold_bcp": 326.4184,
+    "hold_boa": 227.2098,
+    "hold_lhm": 2037.8308,
+    "hold_csr": 189.5803,
+    "hold_mng": 5923.3554,
+    "hold_tqm": 1750.2422,
+    "hold_lbv": 4723.4462,
+    "hold_msa": 778.2372,
+    "hold_adh": 39.0128,
+    "hold_tgc": 791.6479
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_167",
+   "coefs": {
+    "u_167": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 88.9405,
+    "hold_atw": 642.5926,
+    "hold_bcp": 270.3021,
+    "hold_boa": 204.4763,
+    "hold_lhm": 1705.1832,
+    "hold_csr": 178.7776,
+    "hold_mng": 4962.7929,
+    "hold_tqm": 1574.9138,
+    "hold_lbv": 4935.8497,
+    "hold_msa": 557.3884,
+    "hold_adh": 37.9166,
+    "hold_tgc": 652.2697
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_168",
+   "coefs": {
+    "u_168": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 86.3982,
+    "hold_atw": 630.9294,
+    "hold_bcp": 278.6535,
+    "hold_boa": 254.658,
+    "hold_lhm": 1654.2322,
+    "hold_csr": 186.753,
+    "hold_mng": 4402.4106,
+    "hold_tqm": 1414.1852,
+    "hold_lbv": 4637.2324,
+    "hold_msa": 828.0201,
+    "hold_adh": 36.1728,
+    "hold_tgc": 720.6483
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_169",
+   "coefs": {
+    "u_169": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.6276,
+    "hold_atw": 625.0581,
+    "hold_bcp": 282.5207,
+    "hold_boa": 252.7394,
+    "hold_lhm": 1772.2333,
+    "hold_csr": 209.2763,
+    "hold_mng": 4831.4071,
+    "hold_tqm": 1468.7809,
+    "hold_lbv": 4421.6293,
+    "hold_msa": 779.1298,
+    "hold_adh": 38.3064,
+    "hold_tgc": 581.6391
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_170",
+   "coefs": {
+    "u_170": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.1046,
+    "hold_atw": 705.6324,
+    "hold_bcp": 286.0121,
+    "hold_boa": 216.3683,
+    "hold_lhm": 2211.3381,
+    "hold_csr": 210.2419,
+    "hold_mng": 3811.3963,
+    "hold_tqm": 1520.204,
+    "hold_lbv": 4760.1881,
+    "hold_msa": 769.3581,
+    "hold_adh": 22.7692,
+    "hold_tgc": 737.1318
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_171",
+   "coefs": {
+    "u_171": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 80.8499,
+    "hold_atw": 714.2411,
+    "hold_bcp": 301.6441,
+    "hold_boa": 211.6931,
+    "hold_lhm": 2324.0568,
+    "hold_csr": 188.7791,
+    "hold_mng": 4176.7412,
+    "hold_tqm": 1397.289,
+    "hold_lbv": 4753.4979,
+    "hold_msa": 621.0021,
+    "hold_adh": 42.6244,
+    "hold_tgc": 729.7981
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_172",
+   "coefs": {
+    "u_172": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.3402,
+    "hold_atw": 645.8269,
+    "hold_bcp": 272.4562,
+    "hold_boa": 223.3109,
+    "hold_lhm": 2105.7979,
+    "hold_csr": 214.3959,
+    "hold_mng": 3129.1059,
+    "hold_tqm": 1587.3071,
+    "hold_lbv": 5095.6969,
+    "hold_msa": 687.9132,
+    "hold_adh": 49.8356,
+    "hold_tgc": 633.6357
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_173",
+   "coefs": {
+    "u_173": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.4223,
+    "hold_atw": 656.0205,
+    "hold_bcp": 276.1854,
+    "hold_boa": 223.5593,
+    "hold_lhm": 2184.2577,
+    "hold_csr": 191.3787,
+    "hold_mng": 5417.9033,
+    "hold_tqm": 1644.8481,
+    "hold_lbv": 4792.1676,
+    "hold_msa": 669.4359,
+    "hold_adh": 43.3727,
+    "hold_tgc": 915.2808
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_174",
+   "coefs": {
+    "u_174": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.2009,
+    "hold_atw": 696.3806,
+    "hold_bcp": 288.7907,
+    "hold_boa": 195.0844,
+    "hold_lhm": 1823.4325,
+    "hold_csr": 192.3176,
+    "hold_mng": 3115.3061,
+    "hold_tqm": 1415.839,
+    "hold_lbv": 5242.1115,
+    "hold_msa": 650.4004,
+    "hold_adh": 31.6901,
+    "hold_tgc": 583.0583
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_175",
+   "coefs": {
+    "u_175": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.4734,
+    "hold_atw": 698.141,
+    "hold_bcp": 286.0459,
+    "hold_boa": 224.2304,
+    "hold_lhm": 1900.4828,
+    "hold_csr": 198.9356,
+    "hold_mng": 4849.6764,
+    "hold_tqm": 1720.555,
+    "hold_lbv": 5035.0152,
+    "hold_msa": 594.6625,
+    "hold_adh": 28.5198,
+    "hold_tgc": 592.8183
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_176",
+   "coefs": {
+    "u_176": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.384,
+    "hold_atw": 689.9956,
+    "hold_bcp": 293.7367,
+    "hold_boa": 215.7328,
+    "hold_lhm": 2069.1766,
+    "hold_csr": 199.1177,
+    "hold_mng": 4184.012,
+    "hold_tqm": 1511.3622,
+    "hold_lbv": 4641.4402,
+    "hold_msa": 767.3205,
+    "hold_adh": 38.3808,
+    "hold_tgc": 757.7748
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_177",
+   "coefs": {
+    "u_177": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 84.4251,
+    "hold_atw": 691.7497,
+    "hold_bcp": 269.4468,
+    "hold_boa": 199.0081,
+    "hold_lhm": 1704.5655,
+    "hold_csr": 217.6806,
+    "hold_mng": 3668.3878,
+    "hold_tqm": 1436.962,
+    "hold_lbv": 4181.8656,
+    "hold_msa": 691.501,
+    "hold_adh": 27.1154,
+    "hold_tgc": 480.0317
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_178",
+   "coefs": {
+    "u_178": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.2087,
+    "hold_atw": 742.0685,
+    "hold_bcp": 284.6676,
+    "hold_boa": 254.9412,
+    "hold_lhm": 1842.1038,
+    "hold_csr": 198.226,
+    "hold_mng": 4600.6317,
+    "hold_tqm": 1515.6334,
+    "hold_lbv": 5058.321,
+    "hold_msa": 760.3168,
+    "hold_adh": 40.9528,
+    "hold_tgc": 653.178
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_179",
+   "coefs": {
+    "u_179": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.6987,
+    "hold_atw": 633.9813,
+    "hold_bcp": 297.437,
+    "hold_boa": 224.5751,
+    "hold_lhm": 2023.0589,
+    "hold_csr": 178.4378,
+    "hold_mng": 4877.0261,
+    "hold_tqm": 1450.251,
+    "hold_lbv": 4866.6057,
+    "hold_msa": 687.1234,
+    "hold_adh": 33.1941,
+    "hold_tgc": 577.3815
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_180",
+   "coefs": {
+    "u_180": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.5937,
+    "hold_atw": 655.2048,
+    "hold_bcp": 303.8806,
+    "hold_boa": 221.1148,
+    "hold_lhm": 1848.9796,
+    "hold_csr": 203.8401,
+    "hold_mng": 4773.9884,
+    "hold_tqm": 1521.365,
+    "hold_lbv": 4353.3837,
+    "hold_msa": 779.8212,
+    "hold_adh": 39.0362,
+    "hold_tgc": 578.8337
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_181",
+   "coefs": {
+    "u_181": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.7066,
+    "hold_atw": 732.1402,
+    "hold_bcp": 279.3454,
+    "hold_boa": 248.7462,
+    "hold_lhm": 1822.1578,
+    "hold_csr": 189.0462,
+    "hold_mng": 5900.1781,
+    "hold_tqm": 1542.946,
+    "hold_lbv": 3957.7437,
+    "hold_msa": 743.0391,
+    "hold_adh": 44.5352,
+    "hold_tgc": 712.8465
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_182",
+   "coefs": {
+    "u_182": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.3103,
+    "hold_atw": 658.2466,
+    "hold_bcp": 315.8142,
+    "hold_boa": 241.9436,
+    "hold_lhm": 2006.8702,
+    "hold_csr": 185.1436,
+    "hold_mng": 4715.4876,
+    "hold_tqm": 1698.8782,
+    "hold_lbv": 3632.2439,
+    "hold_msa": 480.0441,
+    "hold_adh": 22.2105,
+    "hold_tgc": 719.8699
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_183",
+   "coefs": {
+    "u_183": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.5075,
+    "hold_atw": 591.1254,
+    "hold_bcp": 303.8549,
+    "hold_boa": 221.7664,
+    "hold_lhm": 1896.8086,
+    "hold_csr": 149.9978,
+    "hold_mng": 5080.9994,
+    "hold_tqm": 1570.7565,
+    "hold_lbv": 4644.1405,
+    "hold_msa": 646.5137,
+    "hold_adh": 36.188,
+    "hold_tgc": 797.461
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_184",
+   "coefs": {
+    "u_184": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.1884,
+    "hold_atw": 703.9718,
+    "hold_bcp": 291.5964,
+    "hold_boa": 239.0326,
+    "hold_lhm": 2194.6954,
+    "hold_csr": 208.1434,
+    "hold_mng": 4325.6899,
+    "hold_tqm": 1611.3371,
+    "hold_lbv": 5004.518,
+    "hold_msa": 726.6925,
+    "hold_adh": 32.4374,
+    "hold_tgc": 806.1558
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_185",
+   "coefs": {
+    "u_185": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 78.8434,
+    "hold_atw": 725.5619,
+    "hold_bcp": 305.4558,
+    "hold_boa": 215.3287,
+    "hold_lhm": 1958.7449,
+    "hold_csr": 201.5324,
+    "hold_mng": 5023.5251,
+    "hold_tqm": 1479.0709,
+    "hold_lbv": 4891.5379,
+    "hold_msa": 780.3032,
+    "hold_adh": 26.5398,
+    "hold_tgc": 813.7892
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_186",
+   "coefs": {
+    "u_186": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.7487,
+    "hold_atw": 794.1237,
+    "hold_bcp": 275.8303,
+    "hold_boa": 272.5118,
+    "hold_lhm": 1981.0639,
+    "hold_csr": 206.9001,
+    "hold_mng": 4893.9085,
+    "hold_tqm": 1381.5937,
+    "hold_lbv": 4101.9645,
+    "hold_msa": 716.5658,
+    "hold_adh": 33.4809,
+    "hold_tgc": 794.9302
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_187",
+   "coefs": {
+    "u_187": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.705,
+    "hold_atw": 631.6162,
+    "hold_bcp": 272.2266,
+    "hold_boa": 253.8567,
+    "hold_lhm": 2064.4552,
+    "hold_csr": 209.884,
+    "hold_mng": 4506.3721,
+    "hold_tqm": 1551.787,
+    "hold_lbv": 5189.0791,
+    "hold_msa": 724.4302,
+    "hold_adh": 36.098,
+    "hold_tgc": 697.5135
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_188",
+   "coefs": {
+    "u_188": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.1463,
+    "hold_atw": 844.6842,
+    "hold_bcp": 281.0541,
+    "hold_boa": 222.7028,
+    "hold_lhm": 2015.3886,
+    "hold_csr": 219.5623,
+    "hold_mng": 4765.4536,
+    "hold_tqm": 1459.7185,
+    "hold_lbv": 4475.1871,
+    "hold_msa": 693.8065,
+    "hold_adh": 43.6691,
+    "hold_tgc": 851.675
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_189",
+   "coefs": {
+    "u_189": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.4025,
+    "hold_atw": 606.3517,
+    "hold_bcp": 269.3016,
+    "hold_boa": 218.1563,
+    "hold_lhm": 1757.8454,
+    "hold_csr": 183.7328,
+    "hold_mng": 4220.5471,
+    "hold_tqm": 1567.2203,
+    "hold_lbv": 4506.1589,
+    "hold_msa": 716.4311,
+    "hold_adh": 23.3516,
+    "hold_tgc": 609.1455
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_190",
+   "coefs": {
+    "u_190": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.0523,
+    "hold_atw": 787.4345,
+    "hold_bcp": 305.0037,
+    "hold_boa": 260.7519,
+    "hold_lhm": 2011.187,
+    "hold_csr": 212.3664,
+    "hold_mng": 5079.3581,
+    "hold_tqm": 1586.381,
+    "hold_lbv": 4995.8136,
+    "hold_msa": 728.0241,
+    "hold_adh": 44.8551,
+    "hold_tgc": 704.1166
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_191",
+   "coefs": {
+    "u_191": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 99.1119,
+    "hold_atw": 802.6976,
+    "hold_bcp": 302.6383,
+    "hold_boa": 257.5409,
+    "hold_lhm": 2220.7109,
+    "hold_csr": 190.713,
+    "hold_mng": 5244.3696,
+    "hold_tqm": 1802.0076,
+    "hold_lbv": 4451.8036,
+    "hold_msa": 719.189,
+    "hold_adh": 50.8293,
+    "hold_tgc": 913.924
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_192",
+   "coefs": {
+    "u_192": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.2596,
+    "hold_atw": 782.7363,
+    "hold_bcp": 310.6833,
+    "hold_boa": 278.9604,
+    "hold_lhm": 2182.0308,
+    "hold_csr": 194.3001,
+    "hold_mng": 4563.4427,
+    "hold_tqm": 1672.3031,
+    "hold_lbv": 4501.3458,
+    "hold_msa": 698.4612,
+    "hold_adh": 41.7498,
+    "hold_tgc": 831.9522
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_193",
+   "coefs": {
+    "u_193": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 80.3969,
+    "hold_atw": 696.773,
+    "hold_bcp": 250.2367,
+    "hold_boa": 254.2818,
+    "hold_lhm": 2180.5834,
+    "hold_csr": 204.2804,
+    "hold_mng": 4027.6941,
+    "hold_tqm": 1606.8568,
+    "hold_lbv": 3557.4324,
+    "hold_msa": 745.751,
+    "hold_adh": 38.0348,
+    "hold_tgc": 718.1651
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_194",
+   "coefs": {
+    "u_194": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.0626,
+    "hold_atw": 662.4971,
+    "hold_bcp": 308.1883,
+    "hold_boa": 227.5571,
+    "hold_lhm": 1710.9355,
+    "hold_csr": 199.6042,
+    "hold_mng": 5209.4543,
+    "hold_tqm": 1568.7494,
+    "hold_lbv": 4213.9564,
+    "hold_msa": 686.2741,
+    "hold_adh": 36.3237,
+    "hold_tgc": 797.5167
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_195",
+   "coefs": {
+    "u_195": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.173,
+    "hold_atw": 730.1495,
+    "hold_bcp": 268.2997,
+    "hold_boa": 232.0021,
+    "hold_lhm": 1913.9234,
+    "hold_csr": 174.9077,
+    "hold_mng": 3480.1971,
+    "hold_tqm": 1548.5258,
+    "hold_lbv": 3747.8126,
+    "hold_msa": 584.4249,
+    "hold_adh": 28.6379,
+    "hold_tgc": 796.4212
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_196",
+   "coefs": {
+    "u_196": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.8643,
+    "hold_atw": 651.3175,
+    "hold_bcp": 274.8765,
+    "hold_boa": 203.8722,
+    "hold_lhm": 1864.4564,
+    "hold_csr": 193.8099,
+    "hold_mng": 4053.2546,
+    "hold_tqm": 1572.5376,
+    "hold_lbv": 4671.823,
+    "hold_msa": 742.7633,
+    "hold_adh": 37.458,
+    "hold_tgc": 557.087
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_197",
+   "coefs": {
+    "u_197": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.225,
+    "hold_atw": 599.408,
+    "hold_bcp": 290.0656,
+    "hold_boa": 240.7553,
+    "hold_lhm": 2031.5235,
+    "hold_csr": 191.4754,
+    "hold_mng": 5726.6935,
+    "hold_tqm": 1649.7541,
+    "hold_lbv": 4646.6573,
+    "hold_msa": 669.5786,
+    "hold_adh": 38.4731,
+    "hold_tgc": 712.3095
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_198",
+   "coefs": {
+    "u_198": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.1436,
+    "hold_atw": 830.0119,
+    "hold_bcp": 274.3096,
+    "hold_boa": 237.3101,
+    "hold_lhm": 1910.2528,
+    "hold_csr": 182.2095,
+    "hold_mng": 2822.7646,
+    "hold_tqm": 1438.8797,
+    "hold_lbv": 5011.8435,
+    "hold_msa": 747.0186,
+    "hold_adh": 40.198,
+    "hold_tgc": 601.8878
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_199",
+   "coefs": {
+    "u_199": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.9472,
+    "hold_atw": 776.4965,
+    "hold_bcp": 285.5361,
+    "hold_boa": 296.7118,
+    "hold_lhm": 1991.672,
+    "hold_csr": 205.7275,
+    "hold_mng": 4484.757,
+    "hold_tqm": 1651.371,
+    "hold_lbv": 4968.2676,
+    "hold_msa": 792.4401,
+    "hold_adh": 53.9004,
+    "hold_tgc": 774.866
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_200",
+   "coefs": {
+    "u_200": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.0693,
+    "hold_atw": 810.653,
+    "hold_bcp": 286.7124,
+    "hold_boa": 244.7253,
+    "hold_lhm": 2185.5689,
+    "hold_csr": 192.0807,
+    "hold_mng": 5300.1622,
+    "hold_tqm": 1892.6689,
+    "hold_lbv": 4434.1779,
+    "hold_msa": 841.2181,
+    "hold_adh": 41.9144,
+    "hold_tgc": 680.903
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_201",
+   "coefs": {
+    "u_201": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 101.2062,
+    "hold_atw": 691.5325,
+    "hold_bcp": 305.6321,
+    "hold_boa": 205.4934,
+    "hold_lhm": 2081.6468,
+    "hold_csr": 176.8787,
+    "hold_mng": 3735.5938,
+    "hold_tqm": 1557.4574,
+    "hold_lbv": 4890.6492,
+    "hold_msa": 829.9137,
+    "hold_adh": 40.1877,
+    "hold_tgc": 877.4558
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_202",
+   "coefs": {
+    "u_202": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.7558,
+    "hold_atw": 690.8026,
+    "hold_bcp": 276.5444,
+    "hold_boa": 196.0138,
+    "hold_lhm": 1601.3689,
+    "hold_csr": 164.4585,
+    "hold_mng": 5780.4294,
+    "hold_tqm": 1370.0936,
+    "hold_lbv": 3989.3096,
+    "hold_msa": 586.2134,
+    "hold_adh": 39.6615,
+    "hold_tgc": 670.1659
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_203",
+   "coefs": {
+    "u_203": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.8893,
+    "hold_atw": 645.5248,
+    "hold_bcp": 256.7067,
+    "hold_boa": 193.2985,
+    "hold_lhm": 1923.9604,
+    "hold_csr": 193.5905,
+    "hold_mng": 1901.1677,
+    "hold_tqm": 1235.6923,
+    "hold_lbv": 4178.3221,
+    "hold_msa": 562.1792,
+    "hold_adh": 18.8371,
+    "hold_tgc": 481.3914
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_204",
+   "coefs": {
+    "u_204": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 115.0932,
+    "hold_atw": 807.7688,
+    "hold_bcp": 290.2591,
+    "hold_boa": 223.1748,
+    "hold_lhm": 2243.3158,
+    "hold_csr": 178.9547,
+    "hold_mng": 5871.0648,
+    "hold_tqm": 1400.7002,
+    "hold_lbv": 4917.3702,
+    "hold_msa": 655.3354,
+    "hold_adh": 31.3736,
+    "hold_tgc": 754.1141
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_205",
+   "coefs": {
+    "u_205": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 86.5894,
+    "hold_atw": 705.848,
+    "hold_bcp": 281.6024,
+    "hold_boa": 219.3503,
+    "hold_lhm": 1891.8694,
+    "hold_csr": 196.1831,
+    "hold_mng": 5701.4446,
+    "hold_tqm": 1677.007,
+    "hold_lbv": 4144.4071,
+    "hold_msa": 851.9845,
+    "hold_adh": 33.6947,
+    "hold_tgc": 600.2754
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_206",
+   "coefs": {
+    "u_206": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.0235,
+    "hold_atw": 650.1023,
+    "hold_bcp": 277.7699,
+    "hold_boa": 227.1657,
+    "hold_lhm": 2130.3106,
+    "hold_csr": 200.638,
+    "hold_mng": 5241.4466,
+    "hold_tqm": 1530.9214,
+    "hold_lbv": 4579.8,
+    "hold_msa": 750.9651,
+    "hold_adh": 31.7695,
+    "hold_tgc": 716.276
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_207",
+   "coefs": {
+    "u_207": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 117.9848,
+    "hold_atw": 747.0451,
+    "hold_bcp": 323.0906,
+    "hold_boa": 257.2179,
+    "hold_lhm": 1974.6735,
+    "hold_csr": 210.1012,
+    "hold_mng": 4875.3368,
+    "hold_tqm": 1642.4949,
+    "hold_lbv": 4880.6804,
+    "hold_msa": 883.0037,
+    "hold_adh": 43.3893,
+    "hold_tgc": 827.1395
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_208",
+   "coefs": {
+    "u_208": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.6147,
+    "hold_atw": 619.6895,
+    "hold_bcp": 262.1747,
+    "hold_boa": 235.3264,
+    "hold_lhm": 2213.586,
+    "hold_csr": 178.8032,
+    "hold_mng": 4970.3355,
+    "hold_tqm": 1774.1524,
+    "hold_lbv": 4510.0734,
+    "hold_msa": 706.4121,
+    "hold_adh": 34.7226,
+    "hold_tgc": 754.0226
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_209",
+   "coefs": {
+    "u_209": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.7838,
+    "hold_atw": 631.1123,
+    "hold_bcp": 319.1288,
+    "hold_boa": 218.7063,
+    "hold_lhm": 1952.7827,
+    "hold_csr": 188.8704,
+    "hold_mng": 4044.6601,
+    "hold_tqm": 1839.9191,
+    "hold_lbv": 5006.1067,
+    "hold_msa": 559.0118,
+    "hold_adh": 46.2451,
+    "hold_tgc": 530.2068
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_210",
+   "coefs": {
+    "u_210": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.3636,
+    "hold_atw": 704.6183,
+    "hold_bcp": 284.9432,
+    "hold_boa": 247.1802,
+    "hold_lhm": 1837.2624,
+    "hold_csr": 194.0133,
+    "hold_mng": 5150.4158,
+    "hold_tqm": 1409.0167,
+    "hold_lbv": 5352.9192,
+    "hold_msa": 833.6941,
+    "hold_adh": 44.5589,
+    "hold_tgc": 677.0958
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_211",
+   "coefs": {
+    "u_211": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.4034,
+    "hold_atw": 719.5377,
+    "hold_bcp": 303.3028,
+    "hold_boa": 244.0696,
+    "hold_lhm": 2057.6036,
+    "hold_csr": 213.6863,
+    "hold_mng": 4335.3283,
+    "hold_tqm": 1749.4873,
+    "hold_lbv": 4730.7036,
+    "hold_msa": 790.2037,
+    "hold_adh": 44.4193,
+    "hold_tgc": 833.3976
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_212",
+   "coefs": {
+    "u_212": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.7139,
+    "hold_atw": 657.1794,
+    "hold_bcp": 286.4827,
+    "hold_boa": 211.8767,
+    "hold_lhm": 1760.1792,
+    "hold_csr": 177.3085,
+    "hold_mng": 4143.1584,
+    "hold_tqm": 1539.811,
+    "hold_lbv": 4211.5269,
+    "hold_msa": 684.0401,
+    "hold_adh": 30.7003,
+    "hold_tgc": 695.4515
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_213",
+   "coefs": {
+    "u_213": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.0037,
+    "hold_atw": 725.0701,
+    "hold_bcp": 324.4004,
+    "hold_boa": 217.7873,
+    "hold_lhm": 2079.9605,
+    "hold_csr": 181.9348,
+    "hold_mng": 5501.9681,
+    "hold_tqm": 1615.4199,
+    "hold_lbv": 3688.7445,
+    "hold_msa": 750.381,
+    "hold_adh": 41.2027,
+    "hold_tgc": 856.0471
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_214",
+   "coefs": {
+    "u_214": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.0833,
+    "hold_atw": 759.0178,
+    "hold_bcp": 290.2083,
+    "hold_boa": 209.8959,
+    "hold_lhm": 1947.8228,
+    "hold_csr": 200.7321,
+    "hold_mng": 3651.8177,
+    "hold_tqm": 1537.1073,
+    "hold_lbv": 4364.6717,
+    "hold_msa": 734.7634,
+    "hold_adh": 38.4959,
+    "hold_tgc": 553.7436
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_215",
+   "coefs": {
+    "u_215": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.3669,
+    "hold_atw": 720.5043,
+    "hold_bcp": 299.3696,
+    "hold_boa": 232.3265,
+    "hold_lhm": 1898.7233,
+    "hold_csr": 200.2211,
+    "hold_mng": 4074.3156,
+    "hold_tqm": 1457.9579,
+    "hold_lbv": 4166.6739,
+    "hold_msa": 714.2418,
+    "hold_adh": 26.5734,
+    "hold_tgc": 715.1311
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_216",
+   "coefs": {
+    "u_216": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.9457,
+    "hold_atw": 729.977,
+    "hold_bcp": 308.4659,
+    "hold_boa": 214.1817,
+    "hold_lhm": 1953.1206,
+    "hold_csr": 202.5373,
+    "hold_mng": 4958.3884,
+    "hold_tqm": 1766.8103,
+    "hold_lbv": 3739.7941,
+    "hold_msa": 623.6407,
+    "hold_adh": 39.7491,
+    "hold_tgc": 684.26
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_217",
+   "coefs": {
+    "u_217": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.6982,
+    "hold_atw": 753.6772,
+    "hold_bcp": 316.8316,
+    "hold_boa": 231.6242,
+    "hold_lhm": 1334.416,
+    "hold_csr": 184.1005,
+    "hold_mng": 3702.5686,
+    "hold_tqm": 1595.8908,
+    "hold_lbv": 4697.5845,
+    "hold_msa": 798.6927,
+    "hold_adh": 39.6993,
+    "hold_tgc": 727.9335
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_218",
+   "coefs": {
+    "u_218": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.835,
+    "hold_atw": 640.3847,
+    "hold_bcp": 307.2845,
+    "hold_boa": 237.2966,
+    "hold_lhm": 1934.9618,
+    "hold_csr": 192.9911,
+    "hold_mng": 5189.932,
+    "hold_tqm": 1521.6826,
+    "hold_lbv": 4699.2529,
+    "hold_msa": 643.5191,
+    "hold_adh": 35.0014,
+    "hold_tgc": 717.3285
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_219",
+   "coefs": {
+    "u_219": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.9653,
+    "hold_atw": 717.6337,
+    "hold_bcp": 304.3065,
+    "hold_boa": 236.7667,
+    "hold_lhm": 1718.7544,
+    "hold_csr": 199.186,
+    "hold_mng": 5081.0728,
+    "hold_tqm": 1725.1373,
+    "hold_lbv": 4398.4074,
+    "hold_msa": 712.29,
+    "hold_adh": 47.0669,
+    "hold_tgc": 813.6464
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_220",
+   "coefs": {
+    "u_220": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.5615,
+    "hold_atw": 750.7811,
+    "hold_bcp": 324.6525,
+    "hold_boa": 240.6603,
+    "hold_lhm": 2044.8087,
+    "hold_csr": 204.9847,
+    "hold_mng": 3664.6852,
+    "hold_tqm": 1647.1999,
+    "hold_lbv": 4448.4531,
+    "hold_msa": 860.2579,
+    "hold_adh": 43.4354,
+    "hold_tgc": 665.8673
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_221",
+   "coefs": {
+    "u_221": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.0389,
+    "hold_atw": 658.9852,
+    "hold_bcp": 302.0383,
+    "hold_boa": 217.1301,
+    "hold_lhm": 2207.5056,
+    "hold_csr": 177.9625,
+    "hold_mng": 4675.229,
+    "hold_tqm": 1597.6307,
+    "hold_lbv": 4191.2054,
+    "hold_msa": 800.2541,
+    "hold_adh": 31.4866,
+    "hold_tgc": 742.7406
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_222",
+   "coefs": {
+    "u_222": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.671,
+    "hold_atw": 682.9512,
+    "hold_bcp": 293.5521,
+    "hold_boa": 254.8433,
+    "hold_lhm": 2014.2483,
+    "hold_csr": 192.7535,
+    "hold_mng": 4043.3478,
+    "hold_tqm": 1551.9565,
+    "hold_lbv": 4887.5903,
+    "hold_msa": 681.1872,
+    "hold_adh": 35.8729,
+    "hold_tgc": 590.3563
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_223",
+   "coefs": {
+    "u_223": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.8432,
+    "hold_atw": 729.3935,
+    "hold_bcp": 310.0408,
+    "hold_boa": 281.8332,
+    "hold_lhm": 2111.0577,
+    "hold_csr": 205.2958,
+    "hold_mng": 4834.0547,
+    "hold_tqm": 1875.4766,
+    "hold_lbv": 4332.285,
+    "hold_msa": 664.3215,
+    "hold_adh": 36.5386,
+    "hold_tgc": 677.68
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_224",
+   "coefs": {
+    "u_224": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.4448,
+    "hold_atw": 778.6985,
+    "hold_bcp": 316.4694,
+    "hold_boa": 261.5222,
+    "hold_lhm": 2115.4948,
+    "hold_csr": 190.2948,
+    "hold_mng": 5219.9516,
+    "hold_tqm": 1698.4512,
+    "hold_lbv": 4810.9273,
+    "hold_msa": 807.0221,
+    "hold_adh": 43.9997,
+    "hold_tgc": 850.1782
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_225",
+   "coefs": {
+    "u_225": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.2293,
+    "hold_atw": 783.1982,
+    "hold_bcp": 312.5656,
+    "hold_boa": 204.8234,
+    "hold_lhm": 1979.9041,
+    "hold_csr": 196.8851,
+    "hold_mng": 4211.543,
+    "hold_tqm": 1525.6306,
+    "hold_lbv": 5519.7063,
+    "hold_msa": 767.7423,
+    "hold_adh": 31.0783,
+    "hold_tgc": 716.8853
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_226",
+   "coefs": {
+    "u_226": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 81.9751,
+    "hold_atw": 538.3417,
+    "hold_bcp": 220.1905,
+    "hold_boa": 171.011,
+    "hold_lhm": 1583.3013,
+    "hold_csr": 169.99,
+    "hold_mng": 4259.626,
+    "hold_tqm": 1209.1276,
+    "hold_lbv": 3900.3499,
+    "hold_msa": 564.3966,
+    "hold_adh": 32.0702,
+    "hold_tgc": 398.5182
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_227",
+   "coefs": {
+    "u_227": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.0604,
+    "hold_atw": 684.1939,
+    "hold_bcp": 296.0158,
+    "hold_boa": 241.8217,
+    "hold_lhm": 1814.9187,
+    "hold_csr": 182.127,
+    "hold_mng": 3929.156,
+    "hold_tqm": 1435.4226,
+    "hold_lbv": 4640.2199,
+    "hold_msa": 586.7883,
+    "hold_adh": 35.9923,
+    "hold_tgc": 595.787
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_228",
+   "coefs": {
+    "u_228": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.4281,
+    "hold_atw": 696.9278,
+    "hold_bcp": 314.1683,
+    "hold_boa": 275.8548,
+    "hold_lhm": 1898.8985,
+    "hold_csr": 203.6648,
+    "hold_mng": 5542.777,
+    "hold_tqm": 1446.0358,
+    "hold_lbv": 4689.5651,
+    "hold_msa": 691.3068,
+    "hold_adh": 43.765,
+    "hold_tgc": 754.0232
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_229",
+   "coefs": {
+    "u_229": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 84.9189,
+    "hold_atw": 614.2077,
+    "hold_bcp": 285.4817,
+    "hold_boa": 226.3897,
+    "hold_lhm": 2104.6795,
+    "hold_csr": 167.1663,
+    "hold_mng": 4301.0096,
+    "hold_tqm": 1476.6388,
+    "hold_lbv": 3835.0666,
+    "hold_msa": 575.6289,
+    "hold_adh": 32.163,
+    "hold_tgc": 816.0871
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_230",
+   "coefs": {
+    "u_230": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 110.112,
+    "hold_atw": 699.9117,
+    "hold_bcp": 273.4124,
+    "hold_boa": 273.4013,
+    "hold_lhm": 2099.9779,
+    "hold_csr": 200.8652,
+    "hold_mng": 5595.9302,
+    "hold_tqm": 1636.7099,
+    "hold_lbv": 4837.3983,
+    "hold_msa": 789.9803,
+    "hold_adh": 30.5421,
+    "hold_tgc": 874.2462
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_231",
+   "coefs": {
+    "u_231": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.0668,
+    "hold_atw": 755.4531,
+    "hold_bcp": 288.5489,
+    "hold_boa": 218.9133,
+    "hold_lhm": 2125.3898,
+    "hold_csr": 196.2421,
+    "hold_mng": 4171.2623,
+    "hold_tqm": 1250.4504,
+    "hold_lbv": 4703.5286,
+    "hold_msa": 767.7092,
+    "hold_adh": 45.387,
+    "hold_tgc": 775.0541
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_232",
+   "coefs": {
+    "u_232": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 80.9188,
+    "hold_atw": 706.4446,
+    "hold_bcp": 268.5526,
+    "hold_boa": 196.816,
+    "hold_lhm": 1707.5561,
+    "hold_csr": 178.7068,
+    "hold_mng": 3509.781,
+    "hold_tqm": 1366.9141,
+    "hold_lbv": 3571.9772,
+    "hold_msa": 685.3942,
+    "hold_adh": 27.6846,
+    "hold_tgc": 419.5724
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_233",
+   "coefs": {
+    "u_233": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 100.647,
+    "hold_atw": 803.3777,
+    "hold_bcp": 310.9178,
+    "hold_boa": 260.1496,
+    "hold_lhm": 2179.6639,
+    "hold_csr": 220.6481,
+    "hold_mng": 4459.2848,
+    "hold_tqm": 1729.3738,
+    "hold_lbv": 5157.7139,
+    "hold_msa": 746.4442,
+    "hold_adh": 49.3426,
+    "hold_tgc": 797.5524
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_234",
+   "coefs": {
+    "u_234": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.4422,
+    "hold_atw": 691.1797,
+    "hold_bcp": 304.1157,
+    "hold_boa": 247.9743,
+    "hold_lhm": 1999.6735,
+    "hold_csr": 180.1844,
+    "hold_mng": 5165.4736,
+    "hold_tqm": 1575.4878,
+    "hold_lbv": 5255.9227,
+    "hold_msa": 756.5408,
+    "hold_adh": 39.5951,
+    "hold_tgc": 781.6479
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_235",
+   "coefs": {
+    "u_235": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.4936,
+    "hold_atw": 728.2592,
+    "hold_bcp": 248.4021,
+    "hold_boa": 204.2115,
+    "hold_lhm": 2052.0807,
+    "hold_csr": 171.6699,
+    "hold_mng": 5211.0558,
+    "hold_tqm": 1395.85,
+    "hold_lbv": 5039.388,
+    "hold_msa": 753.3456,
+    "hold_adh": 39.2841,
+    "hold_tgc": 743.0617
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_236",
+   "coefs": {
+    "u_236": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.0366,
+    "hold_atw": 726.65,
+    "hold_bcp": 322.0662,
+    "hold_boa": 263.5436,
+    "hold_lhm": 2218.1176,
+    "hold_csr": 202.4585,
+    "hold_mng": 6345.9539,
+    "hold_tqm": 1741.9474,
+    "hold_lbv": 4055.8834,
+    "hold_msa": 718.6856,
+    "hold_adh": 49.2236,
+    "hold_tgc": 798.1169
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_237",
+   "coefs": {
+    "u_237": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 109.8112,
+    "hold_atw": 799.8717,
+    "hold_bcp": 306.0954,
+    "hold_boa": 278.1839,
+    "hold_lhm": 2168.6084,
+    "hold_csr": 209.3791,
+    "hold_mng": 5967.5304,
+    "hold_tqm": 1534.4428,
+    "hold_lbv": 4458.9811,
+    "hold_msa": 772.8164,
+    "hold_adh": 41.9557,
+    "hold_tgc": 763.4321
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_238",
+   "coefs": {
+    "u_238": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 84.5467,
+    "hold_atw": 653.6823,
+    "hold_bcp": 287.3925,
+    "hold_boa": 192.2936,
+    "hold_lhm": 1721.9099,
+    "hold_csr": 209.6676,
+    "hold_mng": 4313.9021,
+    "hold_tqm": 1272.725,
+    "hold_lbv": 3505.4162,
+    "hold_msa": 814.0486,
+    "hold_adh": 39.7133,
+    "hold_tgc": 806.8508
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_239",
+   "coefs": {
+    "u_239": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.6161,
+    "hold_atw": 733.5625,
+    "hold_bcp": 267.5506,
+    "hold_boa": 215.3532,
+    "hold_lhm": 1889.0996,
+    "hold_csr": 203.9151,
+    "hold_mng": 4623.4835,
+    "hold_tqm": 1418.1433,
+    "hold_lbv": 5168.2437,
+    "hold_msa": 752.5741,
+    "hold_adh": 28.0876,
+    "hold_tgc": 876.105
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_240",
+   "coefs": {
+    "u_240": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.4525,
+    "hold_atw": 673.2679,
+    "hold_bcp": 286.2198,
+    "hold_boa": 221.2697,
+    "hold_lhm": 2145.2219,
+    "hold_csr": 171.1524,
+    "hold_mng": 4450.9831,
+    "hold_tqm": 1432.5141,
+    "hold_lbv": 4557.7678,
+    "hold_msa": 723.0268,
+    "hold_adh": 36.9524,
+    "hold_tgc": 635.3052
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_241",
+   "coefs": {
+    "u_241": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 81.2263,
+    "hold_atw": 664.2096,
+    "hold_bcp": 285.4147,
+    "hold_boa": 217.5103,
+    "hold_lhm": 1904.1049,
+    "hold_csr": 200.8903,
+    "hold_mng": 4503.7438,
+    "hold_tqm": 1624.7451,
+    "hold_lbv": 4830.8804,
+    "hold_msa": 667.5103,
+    "hold_adh": 33.309,
+    "hold_tgc": 601.7548
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_242",
+   "coefs": {
+    "u_242": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.8412,
+    "hold_atw": 626.361,
+    "hold_bcp": 287.4628,
+    "hold_boa": 171.3104,
+    "hold_lhm": 1796.8164,
+    "hold_csr": 171.111,
+    "hold_mng": 5155.6745,
+    "hold_tqm": 1575.4073,
+    "hold_lbv": 3860.9356,
+    "hold_msa": 654.4545,
+    "hold_adh": 30.8001,
+    "hold_tgc": 839.2853
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_243",
+   "coefs": {
+    "u_243": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.9796,
+    "hold_atw": 656.0931,
+    "hold_bcp": 288.6903,
+    "hold_boa": 257.9913,
+    "hold_lhm": 2308.4053,
+    "hold_csr": 178.0316,
+    "hold_mng": 5482.2161,
+    "hold_tqm": 1595.2806,
+    "hold_lbv": 4196.4328,
+    "hold_msa": 613.8451,
+    "hold_adh": 37.7175,
+    "hold_tgc": 693.4239
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_244",
+   "coefs": {
+    "u_244": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.7506,
+    "hold_atw": 577.8412,
+    "hold_bcp": 242.9939,
+    "hold_boa": 201.3344,
+    "hold_lhm": 1930.9147,
+    "hold_csr": 208.4883,
+    "hold_mng": 3247.1646,
+    "hold_tqm": 1208.097,
+    "hold_lbv": 4049.8774,
+    "hold_msa": 597.3446,
+    "hold_adh": 30.4214,
+    "hold_tgc": 700.5566
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_245",
+   "coefs": {
+    "u_245": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 85.4662,
+    "hold_atw": 624.5986,
+    "hold_bcp": 330.6377,
+    "hold_boa": 219.8853,
+    "hold_lhm": 2041.4209,
+    "hold_csr": 194.1143,
+    "hold_mng": 4040.5554,
+    "hold_tqm": 1416.9669,
+    "hold_lbv": 4540.7652,
+    "hold_msa": 792.3035,
+    "hold_adh": 44.4497,
+    "hold_tgc": 876.9933
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_246",
+   "coefs": {
+    "u_246": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.2851,
+    "hold_atw": 730.4619,
+    "hold_bcp": 292.3692,
+    "hold_boa": 283.2208,
+    "hold_lhm": 1992.0469,
+    "hold_csr": 207.9434,
+    "hold_mng": 5805.2103,
+    "hold_tqm": 1465.4482,
+    "hold_lbv": 4366.4854,
+    "hold_msa": 918.2921,
+    "hold_adh": 26.9648,
+    "hold_tgc": 661.7249
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_247",
+   "coefs": {
+    "u_247": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.8178,
+    "hold_atw": 659.9757,
+    "hold_bcp": 281.4207,
+    "hold_boa": 235.9798,
+    "hold_lhm": 2395.8246,
+    "hold_csr": 199.8656,
+    "hold_mng": 4825.3116,
+    "hold_tqm": 1499.9756,
+    "hold_lbv": 4639.3023,
+    "hold_msa": 809.1563,
+    "hold_adh": 35.8711,
+    "hold_tgc": 738.9712
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_248",
+   "coefs": {
+    "u_248": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.6772,
+    "hold_atw": 682.9481,
+    "hold_bcp": 280.3853,
+    "hold_boa": 211.9759,
+    "hold_lhm": 1996.4762,
+    "hold_csr": 212.1986,
+    "hold_mng": 4279.9473,
+    "hold_tqm": 1264.2718,
+    "hold_lbv": 4744.0345,
+    "hold_msa": 743.0216,
+    "hold_adh": 29.7046,
+    "hold_tgc": 649.1584
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_249",
+   "coefs": {
+    "u_249": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.3845,
+    "hold_atw": 726.5243,
+    "hold_bcp": 277.2196,
+    "hold_boa": 236.7761,
+    "hold_lhm": 2088.4831,
+    "hold_csr": 196.9551,
+    "hold_mng": 5450.2581,
+    "hold_tqm": 1542.9374,
+    "hold_lbv": 4702.4187,
+    "hold_msa": 724.4003,
+    "hold_adh": 42.8611,
+    "hold_tgc": 765.8945
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_250",
+   "coefs": {
+    "u_250": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 107.731,
+    "hold_atw": 687.0475,
+    "hold_bcp": 334.8671,
+    "hold_boa": 230.4894,
+    "hold_lhm": 2061.6395,
+    "hold_csr": 216.8098,
+    "hold_mng": 4722.9526,
+    "hold_tqm": 1677.2553,
+    "hold_lbv": 4349.3662,
+    "hold_msa": 720.7971,
+    "hold_adh": 36.369,
+    "hold_tgc": 798.7141
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_251",
+   "coefs": {
+    "u_251": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 118.9189,
+    "hold_atw": 732.1353,
+    "hold_bcp": 351.8429,
+    "hold_boa": 241.6426,
+    "hold_lhm": 1885.52,
+    "hold_csr": 190.4032,
+    "hold_mng": 4937.0755,
+    "hold_tqm": 1607.6013,
+    "hold_lbv": 3954.1201,
+    "hold_msa": 775.6014,
+    "hold_adh": 42.8817,
+    "hold_tgc": 977.2763
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_252",
+   "coefs": {
+    "u_252": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 103.9447,
+    "hold_atw": 654.15,
+    "hold_bcp": 278.9897,
+    "hold_boa": 238.2988,
+    "hold_lhm": 1732.422,
+    "hold_csr": 172.9259,
+    "hold_mng": 4258.1089,
+    "hold_tqm": 1569.0454,
+    "hold_lbv": 4420.5291,
+    "hold_msa": 756.2408,
+    "hold_adh": 32.7939,
+    "hold_tgc": 760.0871
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_253",
+   "coefs": {
+    "u_253": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.793,
+    "hold_atw": 734.4701,
+    "hold_bcp": 262.2201,
+    "hold_boa": 223.2804,
+    "hold_lhm": 2052.3853,
+    "hold_csr": 211.1614,
+    "hold_mng": 3294.4662,
+    "hold_tqm": 1404.5761,
+    "hold_lbv": 4646.6692,
+    "hold_msa": 653.1982,
+    "hold_adh": 39.5522,
+    "hold_tgc": 709.5066
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_254",
+   "coefs": {
+    "u_254": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 108.456,
+    "hold_atw": 878.8152,
+    "hold_bcp": 355.2027,
+    "hold_boa": 259.1744,
+    "hold_lhm": 2285.772,
+    "hold_csr": 229.6876,
+    "hold_mng": 5982.1793,
+    "hold_tqm": 1501.8264,
+    "hold_lbv": 4996.331,
+    "hold_msa": 900.8918,
+    "hold_adh": 48.6793,
+    "hold_tgc": 941.1902
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_255",
+   "coefs": {
+    "u_255": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.2607,
+    "hold_atw": 761.7701,
+    "hold_bcp": 323.6767,
+    "hold_boa": 271.0063,
+    "hold_lhm": 1991.0552,
+    "hold_csr": 203.0492,
+    "hold_mng": 3975.4704,
+    "hold_tqm": 1477.8866,
+    "hold_lbv": 4495.2603,
+    "hold_msa": 662.6941,
+    "hold_adh": 34.773,
+    "hold_tgc": 711.3375
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_256",
+   "coefs": {
+    "u_256": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.7036,
+    "hold_atw": 685.6708,
+    "hold_bcp": 309.4615,
+    "hold_boa": 248.6416,
+    "hold_lhm": 1773.5246,
+    "hold_csr": 195.2225,
+    "hold_mng": 4227.2096,
+    "hold_tqm": 1664.1204,
+    "hold_lbv": 4250.4033,
+    "hold_msa": 574.65,
+    "hold_adh": 35.8263,
+    "hold_tgc": 674.4953
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_257",
+   "coefs": {
+    "u_257": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 89.6417,
+    "hold_atw": 774.7727,
+    "hold_bcp": 319.2218,
+    "hold_boa": 250.6889,
+    "hold_lhm": 1747.3768,
+    "hold_csr": 196.0482,
+    "hold_mng": 4180.4516,
+    "hold_tqm": 1662.8984,
+    "hold_lbv": 4946.2994,
+    "hold_msa": 645.0001,
+    "hold_adh": 27.7097,
+    "hold_tgc": 936.3647
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_258",
+   "coefs": {
+    "u_258": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.1994,
+    "hold_atw": 644.819,
+    "hold_bcp": 281.9821,
+    "hold_boa": 246.1388,
+    "hold_lhm": 1946.0025,
+    "hold_csr": 184.9845,
+    "hold_mng": 5179.0989,
+    "hold_tqm": 1480.0198,
+    "hold_lbv": 4599.7372,
+    "hold_msa": 595.1129,
+    "hold_adh": 38.0744,
+    "hold_tgc": 643.0937
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_259",
+   "coefs": {
+    "u_259": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 79.3895,
+    "hold_atw": 666.445,
+    "hold_bcp": 252.5749,
+    "hold_boa": 208.3187,
+    "hold_lhm": 1490.8543,
+    "hold_csr": 194.9124,
+    "hold_mng": 3788.095,
+    "hold_tqm": 1510.8273,
+    "hold_lbv": 4087.9238,
+    "hold_msa": 495.1954,
+    "hold_adh": 33.6756,
+    "hold_tgc": 541.9462
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_260",
+   "coefs": {
+    "u_260": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.212,
+    "hold_atw": 700.3156,
+    "hold_bcp": 279.1339,
+    "hold_boa": 268.8108,
+    "hold_lhm": 2202.7027,
+    "hold_csr": 205.8671,
+    "hold_mng": 4837.0916,
+    "hold_tqm": 1524.4368,
+    "hold_lbv": 4271.8958,
+    "hold_msa": 834.0577,
+    "hold_adh": 34.1722,
+    "hold_tgc": 747.6654
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_261",
+   "coefs": {
+    "u_261": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.0954,
+    "hold_atw": 535.1829,
+    "hold_bcp": 251.1349,
+    "hold_boa": 218.267,
+    "hold_lhm": 2081.7172,
+    "hold_csr": 191.2984,
+    "hold_mng": 3145.0107,
+    "hold_tqm": 1639.4643,
+    "hold_lbv": 4051.0983,
+    "hold_msa": 650.3433,
+    "hold_adh": 39.202,
+    "hold_tgc": 555.7482
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_262",
+   "coefs": {
+    "u_262": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 109.8387,
+    "hold_atw": 801.426,
+    "hold_bcp": 306.1919,
+    "hold_boa": 261.1915,
+    "hold_lhm": 2439.2345,
+    "hold_csr": 194.3413,
+    "hold_mng": 4425.0676,
+    "hold_tqm": 1554.4551,
+    "hold_lbv": 4556.3341,
+    "hold_msa": 713.207,
+    "hold_adh": 22.0522,
+    "hold_tgc": 486.9203
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_263",
+   "coefs": {
+    "u_263": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 80.7779,
+    "hold_atw": 677.3455,
+    "hold_bcp": 246.0401,
+    "hold_boa": 184.8596,
+    "hold_lhm": 1918.5297,
+    "hold_csr": 189.7398,
+    "hold_mng": 2898.4868,
+    "hold_tqm": 1316.8028,
+    "hold_lbv": 3608.8924,
+    "hold_msa": 701.8137,
+    "hold_adh": 18.0589,
+    "hold_tgc": 699.6445
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_264",
+   "coefs": {
+    "u_264": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.2791,
+    "hold_atw": 638.5443,
+    "hold_bcp": 330.0897,
+    "hold_boa": 222.808,
+    "hold_lhm": 1835.8087,
+    "hold_csr": 195.9104,
+    "hold_mng": 4684.7303,
+    "hold_tqm": 1592.1133,
+    "hold_lbv": 3898.277,
+    "hold_msa": 793.9525,
+    "hold_adh": 26.0817,
+    "hold_tgc": 613.5965
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_265",
+   "coefs": {
+    "u_265": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 102.405,
+    "hold_atw": 785.3946,
+    "hold_bcp": 324.9213,
+    "hold_boa": 233.8348,
+    "hold_lhm": 2004.0907,
+    "hold_csr": 215.5506,
+    "hold_mng": 5449.1297,
+    "hold_tqm": 1545.5866,
+    "hold_lbv": 4827.2478,
+    "hold_msa": 759.6891,
+    "hold_adh": 37.9648,
+    "hold_tgc": 749.733
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_266",
+   "coefs": {
+    "u_266": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.6736,
+    "hold_atw": 651.0833,
+    "hold_bcp": 266.7446,
+    "hold_boa": 213.3893,
+    "hold_lhm": 1278.9024,
+    "hold_csr": 169.7119,
+    "hold_mng": 4285.6768,
+    "hold_tqm": 1339.9019,
+    "hold_lbv": 4903.8961,
+    "hold_msa": 773.4498,
+    "hold_adh": 32.8416,
+    "hold_tgc": 625.2043
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_267",
+   "coefs": {
+    "u_267": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 105.7891,
+    "hold_atw": 735.3002,
+    "hold_bcp": 320.3841,
+    "hold_boa": 252.3921,
+    "hold_lhm": 1943.7257,
+    "hold_csr": 204.1823,
+    "hold_mng": 6213.344,
+    "hold_tqm": 1386.9669,
+    "hold_lbv": 4814.6722,
+    "hold_msa": 777.2156,
+    "hold_adh": 37.1216,
+    "hold_tgc": 650.7716
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_268",
+   "coefs": {
+    "u_268": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.5183,
+    "hold_atw": 635.7189,
+    "hold_bcp": 327.6944,
+    "hold_boa": 259.3194,
+    "hold_lhm": 1948.3529,
+    "hold_csr": 221.0967,
+    "hold_mng": 4964.4672,
+    "hold_tqm": 1552.2866,
+    "hold_lbv": 5238.8353,
+    "hold_msa": 714.3667,
+    "hold_adh": 35.1319,
+    "hold_tgc": 606.1504
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_269",
+   "coefs": {
+    "u_269": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.5251,
+    "hold_atw": 673.2294,
+    "hold_bcp": 304.0443,
+    "hold_boa": 221.8509,
+    "hold_lhm": 2154.7597,
+    "hold_csr": 185.7783,
+    "hold_mng": 5027.3173,
+    "hold_tqm": 1517.0414,
+    "hold_lbv": 4519.3639,
+    "hold_msa": 751.214,
+    "hold_adh": 39.9954,
+    "hold_tgc": 727.762
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_270",
+   "coefs": {
+    "u_270": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 88.0083,
+    "hold_atw": 753.4692,
+    "hold_bcp": 283.6428,
+    "hold_boa": 243.8099,
+    "hold_lhm": 2160.6495,
+    "hold_csr": 196.1138,
+    "hold_mng": 4950.6714,
+    "hold_tqm": 1560.9183,
+    "hold_lbv": 4595.438,
+    "hold_msa": 637.5819,
+    "hold_adh": 34.9217,
+    "hold_tgc": 978.8002
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_271",
+   "coefs": {
+    "u_271": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.7411,
+    "hold_atw": 732.1887,
+    "hold_bcp": 309.2178,
+    "hold_boa": 233.7297,
+    "hold_lhm": 2132.3226,
+    "hold_csr": 207.7475,
+    "hold_mng": 4644.4897,
+    "hold_tqm": 1502.9942,
+    "hold_lbv": 4042.1417,
+    "hold_msa": 676.1193,
+    "hold_adh": 29.4813,
+    "hold_tgc": 806.1772
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_272",
+   "coefs": {
+    "u_272": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 93.6088,
+    "hold_atw": 696.0635,
+    "hold_bcp": 297.6996,
+    "hold_boa": 200.5024,
+    "hold_lhm": 1883.4934,
+    "hold_csr": 194.7462,
+    "hold_mng": 4814.0808,
+    "hold_tqm": 1607.5326,
+    "hold_lbv": 3995.0085,
+    "hold_msa": 641.7104,
+    "hold_adh": 24.1267,
+    "hold_tgc": 712.328
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_273",
+   "coefs": {
+    "u_273": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.3656,
+    "hold_atw": 727.0907,
+    "hold_bcp": 293.5774,
+    "hold_boa": 219.1287,
+    "hold_lhm": 2147.8447,
+    "hold_csr": 204.4267,
+    "hold_mng": 5524.2575,
+    "hold_tqm": 1503.1745,
+    "hold_lbv": 5347.9881,
+    "hold_msa": 786.8734,
+    "hold_adh": 49.6787,
+    "hold_tgc": 591.6253
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_274",
+   "coefs": {
+    "u_274": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 90.3835,
+    "hold_atw": 818.2152,
+    "hold_bcp": 284.9966,
+    "hold_boa": 238.7846,
+    "hold_lhm": 2265.8503,
+    "hold_csr": 173.2998,
+    "hold_mng": 3840.3862,
+    "hold_tqm": 1452.0206,
+    "hold_lbv": 4792.027,
+    "hold_msa": 700.1781,
+    "hold_adh": 22.4708,
+    "hold_tgc": 723.7977
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_275",
+   "coefs": {
+    "u_275": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.7294,
+    "hold_atw": 663.7497,
+    "hold_bcp": 310.8757,
+    "hold_boa": 199.8836,
+    "hold_lhm": 1778.9074,
+    "hold_csr": 197.845,
+    "hold_mng": 5274.3941,
+    "hold_tqm": 1665.9024,
+    "hold_lbv": 4874.2096,
+    "hold_msa": 697.7484,
+    "hold_adh": 34.0826,
+    "hold_tgc": 588.7014
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_276",
+   "coefs": {
+    "u_276": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.1336,
+    "hold_atw": 723.6404,
+    "hold_bcp": 301.0322,
+    "hold_boa": 238.83,
+    "hold_lhm": 1924.9648,
+    "hold_csr": 178.5762,
+    "hold_mng": 5041.4576,
+    "hold_tqm": 1714.4913,
+    "hold_lbv": 4951.8467,
+    "hold_msa": 802.5077,
+    "hold_adh": 44.9923,
+    "hold_tgc": 797.4356
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_277",
+   "coefs": {
+    "u_277": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.7655,
+    "hold_atw": 592.6158,
+    "hold_bcp": 264.4246,
+    "hold_boa": 225.4641,
+    "hold_lhm": 1679.734,
+    "hold_csr": 177.1379,
+    "hold_mng": 5070.4279,
+    "hold_tqm": 1524.2564,
+    "hold_lbv": 4435.3526,
+    "hold_msa": 798.179,
+    "hold_adh": 36.7486,
+    "hold_tgc": 658.8183
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_278",
+   "coefs": {
+    "u_278": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 109.1068,
+    "hold_atw": 818.397,
+    "hold_bcp": 352.9984,
+    "hold_boa": 278.7296,
+    "hold_lhm": 2663.0582,
+    "hold_csr": 229.7011,
+    "hold_mng": 6252.962,
+    "hold_tqm": 1576.7106,
+    "hold_lbv": 5394.5803,
+    "hold_msa": 965.2086,
+    "hold_adh": 42.5243,
+    "hold_tgc": 920.1605
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_279",
+   "coefs": {
+    "u_279": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.1242,
+    "hold_atw": 739.5279,
+    "hold_bcp": 272.4358,
+    "hold_boa": 208.1733,
+    "hold_lhm": 2161.3053,
+    "hold_csr": 184.8283,
+    "hold_mng": 3618.5169,
+    "hold_tqm": 1414.0321,
+    "hold_lbv": 4516.1678,
+    "hold_msa": 791.4366,
+    "hold_adh": 34.1625,
+    "hold_tgc": 677.1235
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_280",
+   "coefs": {
+    "u_280": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 82.2346,
+    "hold_atw": 645.579,
+    "hold_bcp": 294.3388,
+    "hold_boa": 203.4422,
+    "hold_lhm": 2079.5287,
+    "hold_csr": 200.4758,
+    "hold_mng": 3713.1157,
+    "hold_tqm": 1574.2878,
+    "hold_lbv": 4802.1821,
+    "hold_msa": 666.9822,
+    "hold_adh": 39.7147,
+    "hold_tgc": 636.6789
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_281",
+   "coefs": {
+    "u_281": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 83.9167,
+    "hold_atw": 682.6583,
+    "hold_bcp": 280.2453,
+    "hold_boa": 253.0009,
+    "hold_lhm": 1672.2438,
+    "hold_csr": 226.4661,
+    "hold_mng": 5515.2106,
+    "hold_tqm": 1456.3849,
+    "hold_lbv": 4555.7985,
+    "hold_msa": 643.9031,
+    "hold_adh": 39.8433,
+    "hold_tgc": 513.0021
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_282",
+   "coefs": {
+    "u_282": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 100.1984,
+    "hold_atw": 634.0789,
+    "hold_bcp": 291.0345,
+    "hold_boa": 187.4446,
+    "hold_lhm": 1861.3829,
+    "hold_csr": 191.2357,
+    "hold_mng": 4284.288,
+    "hold_tqm": 1611.7451,
+    "hold_lbv": 4451.4306,
+    "hold_msa": 667.9888,
+    "hold_adh": 25.7313,
+    "hold_tgc": 688.4488
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_283",
+   "coefs": {
+    "u_283": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 79.8605,
+    "hold_atw": 642.1029,
+    "hold_bcp": 302.422,
+    "hold_boa": 256.9324,
+    "hold_lhm": 1908.3125,
+    "hold_csr": 199.5065,
+    "hold_mng": 3556.4929,
+    "hold_tqm": 1329.8345,
+    "hold_lbv": 4569.8527,
+    "hold_msa": 676.1903,
+    "hold_adh": 39.1677,
+    "hold_tgc": 560.8557
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_284",
+   "coefs": {
+    "u_284": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.8547,
+    "hold_atw": 718.7896,
+    "hold_bcp": 277.6703,
+    "hold_boa": 254.9758,
+    "hold_lhm": 2070.2205,
+    "hold_csr": 186.2132,
+    "hold_mng": 5098.7838,
+    "hold_tqm": 1656.7893,
+    "hold_lbv": 4390.7764,
+    "hold_msa": 710.98,
+    "hold_adh": 39.3255,
+    "hold_tgc": 635.5351
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_285",
+   "coefs": {
+    "u_285": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.9765,
+    "hold_atw": 655.4928,
+    "hold_bcp": 292.98,
+    "hold_boa": 218.8919,
+    "hold_lhm": 1893.4689,
+    "hold_csr": 179.7378,
+    "hold_mng": 4189.4878,
+    "hold_tqm": 1406.0397,
+    "hold_lbv": 4325.6491,
+    "hold_msa": 818.3026,
+    "hold_adh": 40.5281,
+    "hold_tgc": 653.4838
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_286",
+   "coefs": {
+    "u_286": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 87.0946,
+    "hold_atw": 617.6362,
+    "hold_bcp": 287.1891,
+    "hold_boa": 191.55,
+    "hold_lhm": 1927.7037,
+    "hold_csr": 167.3451,
+    "hold_mng": 2892.1917,
+    "hold_tqm": 1586.6605,
+    "hold_lbv": 3804.8761,
+    "hold_msa": 629.7961,
+    "hold_adh": 39.5317,
+    "hold_tgc": 567.3235
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_287",
+   "coefs": {
+    "u_287": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.6284,
+    "hold_atw": 746.5458,
+    "hold_bcp": 307.3537,
+    "hold_boa": 256.05,
+    "hold_lhm": 1938.5949,
+    "hold_csr": 187.3687,
+    "hold_mng": 3164.1471,
+    "hold_tqm": 1530.3379,
+    "hold_lbv": 5095.6323,
+    "hold_msa": 652.0356,
+    "hold_adh": 34.3404,
+    "hold_tgc": 749.6179
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_288",
+   "coefs": {
+    "u_288": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 100.996,
+    "hold_atw": 785.7019,
+    "hold_bcp": 334.7123,
+    "hold_boa": 283.0035,
+    "hold_lhm": 2259.1328,
+    "hold_csr": 187.6324,
+    "hold_mng": 3962.7699,
+    "hold_tqm": 1736.7107,
+    "hold_lbv": 3900.5313,
+    "hold_msa": 814.2518,
+    "hold_adh": 30.7662,
+    "hold_tgc": 874.0475
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_289",
+   "coefs": {
+    "u_289": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 104.2048,
+    "hold_atw": 759.8569,
+    "hold_bcp": 316.1019,
+    "hold_boa": 244.3086,
+    "hold_lhm": 2216.7414,
+    "hold_csr": 198.2923,
+    "hold_mng": 5441.7248,
+    "hold_tqm": 1572.8935,
+    "hold_lbv": 4917.4759,
+    "hold_msa": 951.2815,
+    "hold_adh": 43.718,
+    "hold_tgc": 834.5957
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_290",
+   "coefs": {
+    "u_290": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.5658,
+    "hold_atw": 664.2229,
+    "hold_bcp": 277.6338,
+    "hold_boa": 228.7467,
+    "hold_lhm": 1935.1925,
+    "hold_csr": 190.0288,
+    "hold_mng": 4601.333,
+    "hold_tqm": 1349.9477,
+    "hold_lbv": 5681.9027,
+    "hold_msa": 723.9136,
+    "hold_adh": 46.3332,
+    "hold_tgc": 732.35
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_291",
+   "coefs": {
+    "u_291": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 78.9206,
+    "hold_atw": 670.3815,
+    "hold_bcp": 295.0121,
+    "hold_boa": 237.7427,
+    "hold_lhm": 1860.2169,
+    "hold_csr": 171.4824,
+    "hold_mng": 4109.9338,
+    "hold_tqm": 1314.0663,
+    "hold_lbv": 4181.2277,
+    "hold_msa": 762.9802,
+    "hold_adh": 36.637,
+    "hold_tgc": 660.2071
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_292",
+   "coefs": {
+    "u_292": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 95.4992,
+    "hold_atw": 703.4541,
+    "hold_bcp": 276.9121,
+    "hold_boa": 241.4443,
+    "hold_lhm": 1917.8082,
+    "hold_csr": 174.7044,
+    "hold_mng": 4853.6707,
+    "hold_tqm": 1455.5632,
+    "hold_lbv": 4082.9486,
+    "hold_msa": 687.3448,
+    "hold_adh": 37.3757,
+    "hold_tgc": 800.4626
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_293",
+   "coefs": {
+    "u_293": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 91.6821,
+    "hold_atw": 762.3134,
+    "hold_bcp": 260.0441,
+    "hold_boa": 274.5743,
+    "hold_lhm": 2159.6291,
+    "hold_csr": 177.0746,
+    "hold_mng": 5137.3351,
+    "hold_tqm": 1418.1257,
+    "hold_lbv": 4645.2542,
+    "hold_msa": 693.3193,
+    "hold_adh": 50.9446,
+    "hold_tgc": 550.9692
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_294",
+   "coefs": {
+    "u_294": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 94.628,
+    "hold_atw": 842.8166,
+    "hold_bcp": 322.7542,
+    "hold_boa": 231.0961,
+    "hold_lhm": 1989.3053,
+    "hold_csr": 202.5862,
+    "hold_mng": 3387.1137,
+    "hold_tqm": 1708.6994,
+    "hold_lbv": 5293.4489,
+    "hold_msa": 687.5774,
+    "hold_adh": 31.0575,
+    "hold_tgc": 774.8194
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_295",
+   "coefs": {
+    "u_295": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 98.9297,
+    "hold_atw": 754.2019,
+    "hold_bcp": 286.7971,
+    "hold_boa": 248.2537,
+    "hold_lhm": 2068.4847,
+    "hold_csr": 195.8381,
+    "hold_mng": 4530.7872,
+    "hold_tqm": 1711.9523,
+    "hold_lbv": 4580.0251,
+    "hold_msa": 720.6491,
+    "hold_adh": 42.023,
+    "hold_tgc": 638.9919
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_296",
+   "coefs": {
+    "u_296": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 96.7223,
+    "hold_atw": 665.8607,
+    "hold_bcp": 275.5944,
+    "hold_boa": 199.2867,
+    "hold_lhm": 1832.7091,
+    "hold_csr": 199.879,
+    "hold_mng": 3793.3743,
+    "hold_tqm": 1500.9122,
+    "hold_lbv": 4670.4486,
+    "hold_msa": 820.8554,
+    "hold_adh": 29.8069,
+    "hold_tgc": 550.489
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_297",
+   "coefs": {
+    "u_297": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 106.097,
+    "hold_atw": 736.3232,
+    "hold_bcp": 284.4891,
+    "hold_boa": 285.259,
+    "hold_lhm": 1817.4794,
+    "hold_csr": 213.5296,
+    "hold_mng": 4110.4442,
+    "hold_tqm": 1459.4171,
+    "hold_lbv": 4842.7372,
+    "hold_msa": 670.9676,
+    "hold_adh": 38.7931,
+    "hold_tgc": 761.4693
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_298",
+   "coefs": {
+    "u_298": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 92.0085,
+    "hold_atw": 658.61,
+    "hold_bcp": 267.6624,
+    "hold_boa": 218.338,
+    "hold_lhm": 2127.9412,
+    "hold_csr": 186.9156,
+    "hold_mng": 4205.2247,
+    "hold_tqm": 1498.0184,
+    "hold_lbv": 4371.589,
+    "hold_msa": 837.2697,
+    "hold_adh": 35.741,
+    "hold_tgc": 666.6536
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "tail_299",
+   "coefs": {
+    "u_299": 1,
+    "var": 1,
+    "cash_end": 1.00625,
+    "hold_iam": 97.8665,
+    "hold_atw": 619.9654,
+    "hold_bcp": 256.8843,
+    "hold_boa": 179.4924,
+    "hold_lhm": 1698.2912,
+    "hold_csr": 193.8668,
+    "hold_mng": 4209.7575,
+    "hold_tqm": 1369.8605,
+    "hold_lbv": 5796.3513,
+    "hold_msa": 589.5143,
+    "hold_adh": 41.7098,
+    "hold_tgc": 716.4693
+   },
+   "sense": ">=",
+   "rhs": 104200.0
+  },
+  {
+   "name": "cvar_limit",
+   "coefs": {
+    "var": 1,
+    "u_0": 0.066667,
+    "u_1": 0.066667,
+    "u_2": 0.066667,
+    "u_3": 0.066667,
+    "u_4": 0.066667,
+    "u_5": 0.066667,
+    "u_6": 0.066667,
+    "u_7": 0.066667,
+    "u_8": 0.066667,
+    "u_9": 0.066667,
+    "u_10": 0.066667,
+    "u_11": 0.066667,
+    "u_12": 0.066667,
+    "u_13": 0.066667,
+    "u_14": 0.066667,
+    "u_15": 0.066667,
+    "u_16": 0.066667,
+    "u_17": 0.066667,
+    "u_18": 0.066667,
+    "u_19": 0.066667,
+    "u_20": 0.066667,
+    "u_21": 0.066667,
+    "u_22": 0.066667,
+    "u_23": 0.066667,
+    "u_24": 0.066667,
+    "u_25": 0.066667,
+    "u_26": 0.066667,
+    "u_27": 0.066667,
+    "u_28": 0.066667,
+    "u_29": 0.066667,
+    "u_30": 0.066667,
+    "u_31": 0.066667,
+    "u_32": 0.066667,
+    "u_33": 0.066667,
+    "u_34": 0.066667,
+    "u_35": 0.066667,
+    "u_36": 0.066667,
+    "u_37": 0.066667,
+    "u_38": 0.066667,
+    "u_39": 0.066667,
+    "u_40": 0.066667,
+    "u_41": 0.066667,
+    "u_42": 0.066667,
+    "u_43": 0.066667,
+    "u_44": 0.066667,
+    "u_45": 0.066667,
+    "u_46": 0.066667,
+    "u_47": 0.066667,
+    "u_48": 0.066667,
+    "u_49": 0.066667,
+    "u_50": 0.066667,
+    "u_51": 0.066667,
+    "u_52": 0.066667,
+    "u_53": 0.066667,
+    "u_54": 0.066667,
+    "u_55": 0.066667,
+    "u_56": 0.066667,
+    "u_57": 0.066667,
+    "u_58": 0.066667,
+    "u_59": 0.066667,
+    "u_60": 0.066667,
+    "u_61": 0.066667,
+    "u_62": 0.066667,
+    "u_63": 0.066667,
+    "u_64": 0.066667,
+    "u_65": 0.066667,
+    "u_66": 0.066667,
+    "u_67": 0.066667,
+    "u_68": 0.066667,
+    "u_69": 0.066667,
+    "u_70": 0.066667,
+    "u_71": 0.066667,
+    "u_72": 0.066667,
+    "u_73": 0.066667,
+    "u_74": 0.066667,
+    "u_75": 0.066667,
+    "u_76": 0.066667,
+    "u_77": 0.066667,
+    "u_78": 0.066667,
+    "u_79": 0.066667,
+    "u_80": 0.066667,
+    "u_81": 0.066667,
+    "u_82": 0.066667,
+    "u_83": 0.066667,
+    "u_84": 0.066667,
+    "u_85": 0.066667,
+    "u_86": 0.066667,
+    "u_87": 0.066667,
+    "u_88": 0.066667,
+    "u_89": 0.066667,
+    "u_90": 0.066667,
+    "u_91": 0.066667,
+    "u_92": 0.066667,
+    "u_93": 0.066667,
+    "u_94": 0.066667,
+    "u_95": 0.066667,
+    "u_96": 0.066667,
+    "u_97": 0.066667,
+    "u_98": 0.066667,
+    "u_99": 0.066667,
+    "u_100": 0.066667,
+    "u_101": 0.066667,
+    "u_102": 0.066667,
+    "u_103": 0.066667,
+    "u_104": 0.066667,
+    "u_105": 0.066667,
+    "u_106": 0.066667,
+    "u_107": 0.066667,
+    "u_108": 0.066667,
+    "u_109": 0.066667,
+    "u_110": 0.066667,
+    "u_111": 0.066667,
+    "u_112": 0.066667,
+    "u_113": 0.066667,
+    "u_114": 0.066667,
+    "u_115": 0.066667,
+    "u_116": 0.066667,
+    "u_117": 0.066667,
+    "u_118": 0.066667,
+    "u_119": 0.066667,
+    "u_120": 0.066667,
+    "u_121": 0.066667,
+    "u_122": 0.066667,
+    "u_123": 0.066667,
+    "u_124": 0.066667,
+    "u_125": 0.066667,
+    "u_126": 0.066667,
+    "u_127": 0.066667,
+    "u_128": 0.066667,
+    "u_129": 0.066667,
+    "u_130": 0.066667,
+    "u_131": 0.066667,
+    "u_132": 0.066667,
+    "u_133": 0.066667,
+    "u_134": 0.066667,
+    "u_135": 0.066667,
+    "u_136": 0.066667,
+    "u_137": 0.066667,
+    "u_138": 0.066667,
+    "u_139": 0.066667,
+    "u_140": 0.066667,
+    "u_141": 0.066667,
+    "u_142": 0.066667,
+    "u_143": 0.066667,
+    "u_144": 0.066667,
+    "u_145": 0.066667,
+    "u_146": 0.066667,
+    "u_147": 0.066667,
+    "u_148": 0.066667,
+    "u_149": 0.066667,
+    "u_150": 0.066667,
+    "u_151": 0.066667,
+    "u_152": 0.066667,
+    "u_153": 0.066667,
+    "u_154": 0.066667,
+    "u_155": 0.066667,
+    "u_156": 0.066667,
+    "u_157": 0.066667,
+    "u_158": 0.066667,
+    "u_159": 0.066667,
+    "u_160": 0.066667,
+    "u_161": 0.066667,
+    "u_162": 0.066667,
+    "u_163": 0.066667,
+    "u_164": 0.066667,
+    "u_165": 0.066667,
+    "u_166": 0.066667,
+    "u_167": 0.066667,
+    "u_168": 0.066667,
+    "u_169": 0.066667,
+    "u_170": 0.066667,
+    "u_171": 0.066667,
+    "u_172": 0.066667,
+    "u_173": 0.066667,
+    "u_174": 0.066667,
+    "u_175": 0.066667,
+    "u_176": 0.066667,
+    "u_177": 0.066667,
+    "u_178": 0.066667,
+    "u_179": 0.066667,
+    "u_180": 0.066667,
+    "u_181": 0.066667,
+    "u_182": 0.066667,
+    "u_183": 0.066667,
+    "u_184": 0.066667,
+    "u_185": 0.066667,
+    "u_186": 0.066667,
+    "u_187": 0.066667,
+    "u_188": 0.066667,
+    "u_189": 0.066667,
+    "u_190": 0.066667,
+    "u_191": 0.066667,
+    "u_192": 0.066667,
+    "u_193": 0.066667,
+    "u_194": 0.066667,
+    "u_195": 0.066667,
+    "u_196": 0.066667,
+    "u_197": 0.066667,
+    "u_198": 0.066667,
+    "u_199": 0.066667,
+    "u_200": 0.066667,
+    "u_201": 0.066667,
+    "u_202": 0.066667,
+    "u_203": 0.066667,
+    "u_204": 0.066667,
+    "u_205": 0.066667,
+    "u_206": 0.066667,
+    "u_207": 0.066667,
+    "u_208": 0.066667,
+    "u_209": 0.066667,
+    "u_210": 0.066667,
+    "u_211": 0.066667,
+    "u_212": 0.066667,
+    "u_213": 0.066667,
+    "u_214": 0.066667,
+    "u_215": 0.066667,
+    "u_216": 0.066667,
+    "u_217": 0.066667,
+    "u_218": 0.066667,
+    "u_219": 0.066667,
+    "u_220": 0.066667,
+    "u_221": 0.066667,
+    "u_222": 0.066667,
+    "u_223": 0.066667,
+    "u_224": 0.066667,
+    "u_225": 0.066667,
+    "u_226": 0.066667,
+    "u_227": 0.066667,
+    "u_228": 0.066667,
+    "u_229": 0.066667,
+    "u_230": 0.066667,
+    "u_231": 0.066667,
+    "u_232": 0.066667,
+    "u_233": 0.066667,
+    "u_234": 0.066667,
+    "u_235": 0.066667,
+    "u_236": 0.066667,
+    "u_237": 0.066667,
+    "u_238": 0.066667,
+    "u_239": 0.066667,
+    "u_240": 0.066667,
+    "u_241": 0.066667,
+    "u_242": 0.066667,
+    "u_243": 0.066667,
+    "u_244": 0.066667,
+    "u_245": 0.066667,
+    "u_246": 0.066667,
+    "u_247": 0.066667,
+    "u_248": 0.066667,
+    "u_249": 0.066667,
+    "u_250": 0.066667,
+    "u_251": 0.066667,
+    "u_252": 0.066667,
+    "u_253": 0.066667,
+    "u_254": 0.066667,
+    "u_255": 0.066667,
+    "u_256": 0.066667,
+    "u_257": 0.066667,
+    "u_258": 0.066667,
+    "u_259": 0.066667,
+    "u_260": 0.066667,
+    "u_261": 0.066667,
+    "u_262": 0.066667,
+    "u_263": 0.066667,
+    "u_264": 0.066667,
+    "u_265": 0.066667,
+    "u_266": 0.066667,
+    "u_267": 0.066667,
+    "u_268": 0.066667,
+    "u_269": 0.066667,
+    "u_270": 0.066667,
+    "u_271": 0.066667,
+    "u_272": 0.066667,
+    "u_273": 0.066667,
+    "u_274": 0.066667,
+    "u_275": 0.066667,
+    "u_276": 0.066667,
+    "u_277": 0.066667,
+    "u_278": 0.066667,
+    "u_279": 0.066667,
+    "u_280": 0.066667,
+    "u_281": 0.066667,
+    "u_282": 0.066667,
+    "u_283": 0.066667,
+    "u_284": 0.066667,
+    "u_285": 0.066667,
+    "u_286": 0.066667,
+    "u_287": 0.066667,
+    "u_288": 0.066667,
+    "u_289": 0.066667,
+    "u_290": 0.066667,
+    "u_291": 0.066667,
+    "u_292": 0.066667,
+    "u_293": 0.066667,
+    "u_294": 0.066667,
+    "u_295": 0.066667,
+    "u_296": 0.066667,
+    "u_297": 0.066667,
+    "u_298": 0.066667,
+    "u_299": 0.066667
+   },
+   "sense": "<=",
+   "rhs": 10420.0
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "title": "Arbitrage de change triangulaire depuis le dirham (programmation linéaire)",
+ "notes": [
+  "x_from_to = amount of the source currency converted. Maximise the MAD profit of the round trip with up to 1,000,000 MAD, after a 4 bp bid/ask spread on every quote.",
+  "Each conversion is capped at the equivalent of the capital (market depth). Objective 0 means no arbitrage. Real quotes move in milliseconds: this shows the method, not a strategy. Illustrative data and a decision-support example, not investment advice."
+ ],
+ "quotes": [
+  {
+   "from": "EUR",
+   "to": "MAD",
+   "rate": 10.79568
+  },
+  {
+   "from": "MAD",
+   "to": "EUR",
+   "rate": 0.092556
+  },
+  {
+   "from": "USD",
+   "to": "MAD",
+   "rate": 9.94602
+  },
+  {
+   "from": "MAD",
+   "to": "USD",
+   "rate": 0.100462
+  },
+  {
+   "from": "GBP",
+   "to": "MAD",
+   "rate": 12.59496
+  },
+  {
+   "from": "MAD",
+   "to": "GBP",
+   "rate": 0.079333
+  },
+  {
+   "from": "EUR",
+   "to": "USD",
+   "rate": 1.088564
+  },
+  {
+   "from": "USD",
+   "to": "EUR",
+   "rate": 0.917906
+  },
+  {
+   "from": "GBP",
+   "to": "USD",
+   "rate": 1.265494
+  },
+  {
+   "from": "USD",
+   "to": "GBP",
+   "rate": 0.789573
+  },
+  {
+   "from": "EUR",
+   "to": "GBP",
+   "rate": 0.856657
+  },
+  {
+   "from": "GBP",
+   "to": "EUR",
+   "rate": 1.166394
+  }
+ ],
+ "sense": "max",
+ "variables": [
+  {
+   "name": "eur_to_mad",
+   "low": 0,
+   "up": 92592.59
+  },
+  {
+   "name": "mad_to_eur",
+   "low": 0,
+   "up": 1000000.0
+  },
+  {
+   "name": "usd_to_mad",
+   "low": 0,
+   "up": 100502.51
+  },
+  {
+   "name": "mad_to_usd",
+   "low": 0,
+   "up": 1000000.0
+  },
+  {
+   "name": "gbp_to_mad",
+   "low": 0,
+   "up": 79365.08
+  },
+  {
+   "name": "mad_to_gbp",
+   "low": 0,
+   "up": 1000000.0
+  },
+  {
+   "name": "eur_to_usd",
+   "low": 0,
+   "up": 92592.59
+  },
+  {
+   "name": "usd_to_eur",
+   "low": 0,
+   "up": 100502.51
+  },
+  {
+   "name": "gbp_to_usd",
+   "low": 0,
+   "up": 79365.08
+  },
+  {
+   "name": "usd_to_gbp",
+   "low": 0,
+   "up": 100502.51
+  },
+  {
+   "name": "eur_to_gbp",
+   "low": 0,
+   "up": 92592.59
+  },
+  {
+   "name": "gbp_to_eur",
+   "low": 0,
+   "up": 79365.08
+  }
+ ],
+ "objective": {
+  "eur_to_mad": 10.79568,
+  "usd_to_mad": 9.94602,
+  "gbp_to_mad": 12.59496,
+  "mad_to_eur": -1,
+  "mad_to_usd": -1,
+  "mad_to_gbp": -1
+ },
+ "constraints": [
+  {
+   "name": "start_capital",
+   "coefs": {
+    "mad_to_eur": 1,
+    "mad_to_usd": 1,
+    "mad_to_gbp": 1
+   },
+   "sense": "<=",
+   "rhs": 1000000
+  },
+  {
+   "name": "no_short_eur",
+   "coefs": {
+    "mad_to_eur": 0.092556,
+    "usd_to_eur": 0.917906,
+    "gbp_to_eur": 1.166394,
+    "eur_to_mad": -1,
+    "eur_to_usd": -1,
+    "eur_to_gbp": -1
+   },
+   "sense": ">=",
+   "rhs": 0
+  },
+  {
+   "name": "no_short_usd",
+   "coefs": {
+    "mad_to_usd": 0.100462,
+    "eur_to_usd": 1.088564,
+    "gbp_to_usd": 1.265494,
+    "usd_to_mad": -1,
+    "usd_to_eur": -1,
+    "usd_to_gbp": -1
+   },
+   "sense": ">=",
+   "rhs": 0
+  },
+  {
+   "name": "no_short_gbp",
+   "coefs": {
+    "mad_to_gbp": 0.079333,
+    "usd_to_gbp": 0.789573,
+    "eur_to_gbp": 0.856657,
+    "gbp_to_mad": -1,
+    "gbp_to_usd": -1,
+    "gbp_to_eur": -1
+   },
+   "sense": ">=",
+   "rhs": 0
+  }
+ ]
+}

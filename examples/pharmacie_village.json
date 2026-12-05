@@ -1,0 +1,754 @@
+{
+  "title": "Pharmacie de village : stock journalier optimal (rentabilité)",
+  "notes": [
+    "Daily replenishment: stock_x = pieces to hold today, sold_x = expected sales (<= daily demand).",
+    "Objective = pharmacist margin on sales - daily holding cost (25%/year of purchase cost).",
+    "Margin assumption: 30% of PPV for drugs, 15% for infant milk.",
+    "Prices marked ESTIMATE are not in BO 6994 and must be replaced with real supplier prices.",
+    "Min stock 1 for Pulmofluide, Bronchathiol, Akindex, infant milk and flu/cough products; min 2 for migraine/fever products.",
+    "Storage capacity 500 pieces; daily purchase budget 1000 DH."
+  ],
+  "catalogue": [
+    {
+      "key": "auclavin_1g_12s",
+      "product": "AUCLAVIN 1g/125mg 12 sachets",
+      "ppv_dh": 81.7,
+      "price_source": "BO6994 annex 3",
+      "group": "anti-infective",
+      "unit_margin_dh": 24.51,
+      "purchase_cost_dh": 57.19,
+      "daily_demand": 1.5,
+      "min_stock": 0
+    },
+    {
+      "key": "auclavin_500_12s",
+      "product": "AUCLAVIN 500mg/62,5mg 12 sachets",
+      "ppv_dh": 53.0,
+      "price_source": "BO6994 annex 3",
+      "group": "anti-infective",
+      "unit_margin_dh": 15.9,
+      "purchase_cost_dh": 37.1,
+      "daily_demand": 1.0,
+      "min_stock": 0
+    },
+    {
+      "key": "nasonex_120",
+      "product": "NASONEX 50µg spray 120 doses",
+      "ppv_dh": 131.7,
+      "price_source": "BO6994 annex 3",
+      "group": "ENT / rhinitis",
+      "unit_margin_dh": 39.51,
+      "purchase_cost_dh": 92.19,
+      "daily_demand": 0.3,
+      "min_stock": 0
+    },
+    {
+      "key": "tabunex_120",
+      "product": "TABUNEX 0,05% spray 120 doses",
+      "ppv_dh": 102.1,
+      "price_source": "BO6994 annex 3",
+      "group": "ENT / rhinitis",
+      "unit_margin_dh": 30.63,
+      "purchase_cost_dh": 71.47,
+      "daily_demand": 0.3,
+      "min_stock": 0
+    },
+    {
+      "key": "losartan_100_28",
+      "product": "LOSARTAN PHARMA 5 100mg x28",
+      "ppv_dh": 138.1,
+      "price_source": "BO6994 annex 3",
+      "group": "chronic",
+      "unit_margin_dh": 41.43,
+      "purchase_cost_dh": 96.67,
+      "daily_demand": 0.5,
+      "min_stock": 0
+    },
+    {
+      "key": "tegretol_lp200_50",
+      "product": "TEGRETOL LP 200mg x50",
+      "ppv_dh": 77.4,
+      "price_source": "BO6994 annex 3",
+      "group": "chronic",
+      "unit_margin_dh": 23.22,
+      "purchase_cost_dh": 54.18,
+      "daily_demand": 0.2,
+      "min_stock": 0
+    },
+    {
+      "key": "zenaspan_10",
+      "product": "ZENASPAN 62,233-80mg x10",
+      "ppv_dh": 8.9,
+      "price_source": "BO6994 annex 2",
+      "group": "digestive",
+      "unit_margin_dh": 2.67,
+      "purchase_cost_dh": 6.23,
+      "daily_demand": 2.0,
+      "min_stock": 0
+    },
+    {
+      "key": "zenaspan_30",
+      "product": "ZENASPAN 62,233-80mg x30",
+      "ppv_dh": 23.4,
+      "price_source": "BO6994 annex 2",
+      "group": "digestive",
+      "unit_margin_dh": 7.02,
+      "purchase_cost_dh": 16.38,
+      "daily_demand": 1.0,
+      "min_stock": 0
+    },
+    {
+      "key": "elychor_21",
+      "product": "ELYCHOR 0,03mg/2mg x21",
+      "ppv_dh": 46.0,
+      "price_source": "BO6994 annex 2",
+      "group": "contraception",
+      "unit_margin_dh": 13.8,
+      "purchase_cost_dh": 32.2,
+      "daily_demand": 0.5,
+      "min_stock": 0
+    },
+    {
+      "key": "posiformin_5g",
+      "product": "POSIFORMIN 2% ophthalmic ointment 5g",
+      "ppv_dh": 129.2,
+      "price_source": "BO6994 annex 2",
+      "group": "ophthalmology",
+      "unit_margin_dh": 38.76,
+      "purchase_cost_dh": 90.44,
+      "daily_demand": 0.2,
+      "min_stock": 0
+    },
+    {
+      "key": "besivance_5ml",
+      "product": "BESIVANCE 0,6% eye drops 5ml",
+      "ppv_dh": 114.4,
+      "price_source": "BO6994 annex 1",
+      "group": "ophthalmology",
+      "unit_margin_dh": 34.32,
+      "purchase_cost_dh": 80.08,
+      "daily_demand": 0.1,
+      "min_stock": 0
+    },
+    {
+      "key": "pulmofluide_adulte",
+      "product": "PULMOFLUIDE adulte sirop",
+      "ppv_dh": 30.0,
+      "price_source": "ESTIMATE",
+      "group": "flu / cough",
+      "unit_margin_dh": 9.0,
+      "purchase_cost_dh": 21.0,
+      "daily_demand": 2.0,
+      "min_stock": 1
+    },
+    {
+      "key": "bronchathiol_adulte",
+      "product": "BRONCHATHIOL adulte sirop",
+      "ppv_dh": 25.0,
+      "price_source": "ESTIMATE",
+      "group": "flu / cough",
+      "unit_margin_dh": 7.5,
+      "purchase_cost_dh": 17.5,
+      "daily_demand": 2.0,
+      "min_stock": 1
+    },
+    {
+      "key": "akindex_adulte",
+      "product": "AKINDEX adulte sirop",
+      "ppv_dh": 30.0,
+      "price_source": "ESTIMATE",
+      "group": "flu / cough",
+      "unit_margin_dh": 9.0,
+      "purchase_cost_dh": 21.0,
+      "daily_demand": 1.0,
+      "min_stock": 1
+    },
+    {
+      "key": "lait_poudre_1age",
+      "product": "Lait en poudre enfant 1er âge",
+      "ppv_dh": 110.0,
+      "price_source": "ESTIMATE",
+      "group": "infant milk",
+      "unit_margin_dh": 16.5,
+      "purchase_cost_dh": 93.5,
+      "daily_demand": 2.0,
+      "min_stock": 1
+    },
+    {
+      "key": "antigrippal_cp",
+      "product": "Antigrippal comprimés (paracétamol + décongestionnant)",
+      "ppv_dh": 30.0,
+      "price_source": "ESTIMATE",
+      "group": "flu / cough",
+      "unit_margin_dh": 9.0,
+      "purchase_cost_dh": 21.0,
+      "daily_demand": 3.0,
+      "min_stock": 1
+    },
+    {
+      "key": "antitussif_enfant",
+      "product": "Sirop antitussif enfant",
+      "ppv_dh": 25.0,
+      "price_source": "ESTIMATE",
+      "group": "flu / cough",
+      "unit_margin_dh": 7.5,
+      "purchase_cost_dh": 17.5,
+      "daily_demand": 1.5,
+      "min_stock": 1
+    },
+    {
+      "key": "paracetamol_1g_8",
+      "product": "Paracétamol 1g x8",
+      "ppv_dh": 15.0,
+      "price_source": "ESTIMATE",
+      "group": "migraine / fever",
+      "unit_margin_dh": 4.5,
+      "purchase_cost_dh": 10.5,
+      "daily_demand": 8.0,
+      "min_stock": 2
+    },
+    {
+      "key": "paracetamol_sirop",
+      "product": "Paracétamol sirop enfant",
+      "ppv_dh": 15.0,
+      "price_source": "ESTIMATE",
+      "group": "migraine / fever",
+      "unit_margin_dh": 4.5,
+      "purchase_cost_dh": 10.5,
+      "daily_demand": 3.0,
+      "min_stock": 2
+    },
+    {
+      "key": "ibuprofene_400_20",
+      "product": "Ibuprofène 400mg x20",
+      "ppv_dh": 20.0,
+      "price_source": "ESTIMATE",
+      "group": "migraine / fever",
+      "unit_margin_dh": 6.0,
+      "purchase_cost_dh": 14.0,
+      "daily_demand": 3.0,
+      "min_stock": 2
+    }
+  ],
+  "sense": "max",
+  "variables": [
+    {
+      "name": "stock_auclavin_1g_12s",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_auclavin_1g_12s",
+      "low": 0,
+      "up": 1.5,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_auclavin_500_12s",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_auclavin_500_12s",
+      "low": 0,
+      "up": 1.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_nasonex_120",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_nasonex_120",
+      "low": 0,
+      "up": 0.3,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_tabunex_120",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_tabunex_120",
+      "low": 0,
+      "up": 0.3,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_losartan_100_28",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_losartan_100_28",
+      "low": 0,
+      "up": 0.5,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_tegretol_lp200_50",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_tegretol_lp200_50",
+      "low": 0,
+      "up": 0.2,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_zenaspan_10",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_zenaspan_10",
+      "low": 0,
+      "up": 2.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_zenaspan_30",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_zenaspan_30",
+      "low": 0,
+      "up": 1.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_elychor_21",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_elychor_21",
+      "low": 0,
+      "up": 0.5,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_posiformin_5g",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_posiformin_5g",
+      "low": 0,
+      "up": 0.2,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_besivance_5ml",
+      "low": 0,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_besivance_5ml",
+      "low": 0,
+      "up": 0.1,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_pulmofluide_adulte",
+      "low": 1,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_pulmofluide_adulte",
+      "low": 0,
+      "up": 2.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_bronchathiol_adulte",
+      "low": 1,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_bronchathiol_adulte",
+      "low": 0,
+      "up": 2.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_akindex_adulte",
+      "low": 1,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_akindex_adulte",
+      "low": 0,
+      "up": 1.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_lait_poudre_1age",
+      "low": 1,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_lait_poudre_1age",
+      "low": 0,
+      "up": 2.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_antigrippal_cp",
+      "low": 1,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_antigrippal_cp",
+      "low": 0,
+      "up": 3.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_antitussif_enfant",
+      "low": 1,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_antitussif_enfant",
+      "low": 0,
+      "up": 1.5,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_paracetamol_1g_8",
+      "low": 2,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_paracetamol_1g_8",
+      "low": 0,
+      "up": 8.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_paracetamol_sirop",
+      "low": 2,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_paracetamol_sirop",
+      "low": 0,
+      "up": 3.0,
+      "type": "continuous"
+    },
+    {
+      "name": "stock_ibuprofene_400_20",
+      "low": 2,
+      "up": null,
+      "type": "integer"
+    },
+    {
+      "name": "sold_ibuprofene_400_20",
+      "low": 0,
+      "up": 3.0,
+      "type": "continuous"
+    }
+  ],
+  "objective": {
+    "sold_auclavin_1g_12s": 24.5492,
+    "stock_auclavin_1g_12s": -0.0392,
+    "sold_auclavin_500_12s": 15.9254,
+    "stock_auclavin_500_12s": -0.0254,
+    "sold_nasonex_120": 39.5731,
+    "stock_nasonex_120": -0.0631,
+    "sold_tabunex_120": 30.679,
+    "stock_tabunex_120": -0.049,
+    "sold_losartan_100_28": 41.4962,
+    "stock_losartan_100_28": -0.0662,
+    "sold_tegretol_lp200_50": 23.2571,
+    "stock_tegretol_lp200_50": -0.0371,
+    "sold_zenaspan_10": 2.6743,
+    "stock_zenaspan_10": -0.0043,
+    "sold_zenaspan_30": 7.0312,
+    "stock_zenaspan_30": -0.0112,
+    "sold_elychor_21": 13.8221,
+    "stock_elychor_21": -0.0221,
+    "sold_posiformin_5g": 38.8219,
+    "stock_posiformin_5g": -0.0619,
+    "sold_besivance_5ml": 34.3748,
+    "stock_besivance_5ml": -0.0548,
+    "sold_pulmofluide_adulte": 9.0144,
+    "stock_pulmofluide_adulte": -0.0144,
+    "sold_bronchathiol_adulte": 7.512,
+    "stock_bronchathiol_adulte": -0.012,
+    "sold_akindex_adulte": 9.0144,
+    "stock_akindex_adulte": -0.0144,
+    "sold_lait_poudre_1age": 16.564,
+    "stock_lait_poudre_1age": -0.064,
+    "sold_antigrippal_cp": 9.0144,
+    "stock_antigrippal_cp": -0.0144,
+    "sold_antitussif_enfant": 7.512,
+    "stock_antitussif_enfant": -0.012,
+    "sold_paracetamol_1g_8": 4.5072,
+    "stock_paracetamol_1g_8": -0.0072,
+    "sold_paracetamol_sirop": 4.5072,
+    "stock_paracetamol_sirop": -0.0072,
+    "sold_ibuprofene_400_20": 6.0096,
+    "stock_ibuprofene_400_20": -0.0096
+  },
+  "constraints": [
+    {
+      "name": "sell_from_stock_auclavin_1g_12s",
+      "coefs": {
+        "sold_auclavin_1g_12s": 1,
+        "stock_auclavin_1g_12s": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_auclavin_500_12s",
+      "coefs": {
+        "sold_auclavin_500_12s": 1,
+        "stock_auclavin_500_12s": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_nasonex_120",
+      "coefs": {
+        "sold_nasonex_120": 1,
+        "stock_nasonex_120": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_tabunex_120",
+      "coefs": {
+        "sold_tabunex_120": 1,
+        "stock_tabunex_120": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_losartan_100_28",
+      "coefs": {
+        "sold_losartan_100_28": 1,
+        "stock_losartan_100_28": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_tegretol_lp200_50",
+      "coefs": {
+        "sold_tegretol_lp200_50": 1,
+        "stock_tegretol_lp200_50": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_zenaspan_10",
+      "coefs": {
+        "sold_zenaspan_10": 1,
+        "stock_zenaspan_10": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_zenaspan_30",
+      "coefs": {
+        "sold_zenaspan_30": 1,
+        "stock_zenaspan_30": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_elychor_21",
+      "coefs": {
+        "sold_elychor_21": 1,
+        "stock_elychor_21": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_posiformin_5g",
+      "coefs": {
+        "sold_posiformin_5g": 1,
+        "stock_posiformin_5g": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_besivance_5ml",
+      "coefs": {
+        "sold_besivance_5ml": 1,
+        "stock_besivance_5ml": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_pulmofluide_adulte",
+      "coefs": {
+        "sold_pulmofluide_adulte": 1,
+        "stock_pulmofluide_adulte": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_bronchathiol_adulte",
+      "coefs": {
+        "sold_bronchathiol_adulte": 1,
+        "stock_bronchathiol_adulte": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_akindex_adulte",
+      "coefs": {
+        "sold_akindex_adulte": 1,
+        "stock_akindex_adulte": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_lait_poudre_1age",
+      "coefs": {
+        "sold_lait_poudre_1age": 1,
+        "stock_lait_poudre_1age": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_antigrippal_cp",
+      "coefs": {
+        "sold_antigrippal_cp": 1,
+        "stock_antigrippal_cp": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_antitussif_enfant",
+      "coefs": {
+        "sold_antitussif_enfant": 1,
+        "stock_antitussif_enfant": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_paracetamol_1g_8",
+      "coefs": {
+        "sold_paracetamol_1g_8": 1,
+        "stock_paracetamol_1g_8": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_paracetamol_sirop",
+      "coefs": {
+        "sold_paracetamol_sirop": 1,
+        "stock_paracetamol_sirop": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "sell_from_stock_ibuprofene_400_20",
+      "coefs": {
+        "sold_ibuprofene_400_20": 1,
+        "stock_ibuprofene_400_20": -1
+      },
+      "sense": "<=",
+      "rhs": 0
+    },
+    {
+      "name": "storage_capacity",
+      "coefs": {
+        "stock_auclavin_1g_12s": 1,
+        "stock_auclavin_500_12s": 1,
+        "stock_nasonex_120": 1,
+        "stock_tabunex_120": 1,
+        "stock_losartan_100_28": 1,
+        "stock_tegretol_lp200_50": 1,
+        "stock_zenaspan_10": 1,
+        "stock_zenaspan_30": 1,
+        "stock_elychor_21": 1,
+        "stock_posiformin_5g": 1,
+        "stock_besivance_5ml": 1,
+        "stock_pulmofluide_adulte": 1,
+        "stock_bronchathiol_adulte": 1,
+        "stock_akindex_adulte": 1,
+        "stock_lait_poudre_1age": 1,
+        "stock_antigrippal_cp": 1,
+        "stock_antitussif_enfant": 1,
+        "stock_paracetamol_1g_8": 1,
+        "stock_paracetamol_sirop": 1,
+        "stock_ibuprofene_400_20": 1
+      },
+      "sense": "<=",
+      "rhs": 500
+    },
+    {
+      "name": "daily_purchase_budget",
+      "coefs": {
+        "stock_auclavin_1g_12s": 57.19,
+        "stock_auclavin_500_12s": 37.1,
+        "stock_nasonex_120": 92.19,
+        "stock_tabunex_120": 71.47,
+        "stock_losartan_100_28": 96.67,
+        "stock_tegretol_lp200_50": 54.18,
+        "stock_zenaspan_10": 6.23,
+        "stock_zenaspan_30": 16.38,
+        "stock_elychor_21": 32.2,
+        "stock_posiformin_5g": 90.44,
+        "stock_besivance_5ml": 80.08,
+        "stock_pulmofluide_adulte": 21.0,
+        "stock_bronchathiol_adulte": 17.5,
+        "stock_akindex_adulte": 21.0,
+        "stock_lait_poudre_1age": 93.5,
+        "stock_antigrippal_cp": 21.0,
+        "stock_antitussif_enfant": 17.5,
+        "stock_paracetamol_1g_8": 10.5,
+        "stock_paracetamol_sirop": 10.5,
+        "stock_ibuprofene_400_20": 14.0
+      },
+      "sense": "<=",
+      "rhs": 1000.0
+    }
+  ]
+}

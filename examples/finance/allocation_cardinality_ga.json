@@ -1,0 +1,205 @@
+{
+ "title": "Allocation avec au plus K actions (cardinalité) : métaheuristique",
+ "notes": [
+  "z_x = 1 if stock x is held, a_x = raw size; weight w_x = a_x z_x / sum(a z). Hold 3 to 4 stocks, max 40% each. Minimise variance - 3.0 x return (mean-variance utility).",
+  "The 'at most K assets' rule makes the problem non-convex, so a genetic algorithm is used. Report weights as a_x z_x / sum(a z). Illustrative data and a decision-support example, not investment advice."
+ ],
+ "assets": [
+  {
+   "ticker": "IAM",
+   "name": "Itissalat Al-Maghrib (Maroc Telecom)",
+   "expected_return": 0.06,
+   "volatility": 0.18
+  },
+  {
+   "ticker": "ATW",
+   "name": "Attijariwafa Bank",
+   "expected_return": 0.1,
+   "volatility": 0.2
+  },
+  {
+   "ticker": "BCP",
+   "name": "Banque Centrale Populaire",
+   "expected_return": 0.09,
+   "volatility": 0.19
+  },
+  {
+   "ticker": "BOA",
+   "name": "Bank of Africa",
+   "expected_return": 0.09,
+   "volatility": 0.22
+  },
+  {
+   "ticker": "LHM",
+   "name": "LafargeHolcim Maroc",
+   "expected_return": 0.09,
+   "volatility": 0.22
+  },
+  {
+   "ticker": "CSR",
+   "name": "Cosumar",
+   "expected_return": 0.07,
+   "volatility": 0.17
+  },
+  {
+   "ticker": "MNG",
+   "name": "Managem",
+   "expected_return": 0.14,
+   "volatility": 0.35
+  },
+  {
+   "ticker": "TQM",
+   "name": "Taqa Morocco",
+   "expected_return": 0.08,
+   "volatility": 0.2
+  }
+ ],
+ "sense": "min",
+ "objective": "(0.032400*a_iam*z_iam*a_iam*z_iam + 0.034496*a_iam*z_iam*a_atw*z_atw + 0.031360*a_iam*z_iam*a_bcp*z_bcp + 0.034496*a_iam*z_iam*a_boa*z_boa + 0.028224*a_iam*z_iam*a_lhm*z_lhm + 0.021952*a_iam*z_iam*a_csr*z_csr + 0.040768*a_iam*z_iam*a_mng*z_mng + 0.025088*a_iam*z_iam*a_tqm*z_tqm + 0.040000*a_atw*z_atw*a_atw*z_atw + 0.043120*a_atw*z_atw*a_bcp*z_bcp + 0.047432*a_atw*z_atw*a_boa*z_boa + 0.038808*a_atw*z_atw*a_lhm*z_lhm + 0.030184*a_atw*z_atw*a_csr*z_csr + 0.056056*a_atw*z_atw*a_mng*z_mng + 0.034496*a_atw*z_atw*a_tqm*z_tqm + 0.036100*a_bcp*z_bcp*a_bcp*z_bcp + 0.043120*a_bcp*z_bcp*a_boa*z_boa + 0.035280*a_bcp*z_bcp*a_lhm*z_lhm + 0.027440*a_bcp*z_bcp*a_csr*z_csr + 0.050960*a_bcp*z_bcp*a_mng*z_mng + 0.031360*a_bcp*z_bcp*a_tqm*z_tqm + 0.048400*a_boa*z_boa*a_boa*z_boa + 0.038808*a_boa*z_boa*a_lhm*z_lhm + 0.030184*a_boa*z_boa*a_csr*z_csr + 0.056056*a_boa*z_boa*a_mng*z_mng + 0.034496*a_boa*z_boa*a_tqm*z_tqm + 0.048400*a_lhm*z_lhm*a_lhm*z_lhm + 0.024696*a_lhm*z_lhm*a_csr*z_csr + 0.045864*a_lhm*z_lhm*a_mng*z_mng + 0.028224*a_lhm*z_lhm*a_tqm*z_tqm + 0.028900*a_csr*z_csr*a_csr*z_csr + 0.035672*a_csr*z_csr*a_mng*z_mng + 0.021952*a_csr*z_csr*a_tqm*z_tqm + 0.122500*a_mng*z_mng*a_mng*z_mng + 0.040768*a_mng*z_mng*a_tqm*z_tqm + 0.040000*a_tqm*z_tqm*a_tqm*z_tqm) / (a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)**2 - 3.0*(0.06*a_iam*z_iam + 0.1*a_atw*z_atw + 0.09*a_bcp*z_bcp + 0.09*a_boa*z_boa + 0.09*a_lhm*z_lhm + 0.07*a_csr*z_csr + 0.14*a_mng*z_mng + 0.08*a_tqm*z_tqm) / (a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+ "variables": [
+  {
+   "name": "a_iam",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_iam",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_atw",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_atw",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_bcp",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_bcp",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_boa",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_boa",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_lhm",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_lhm",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_csr",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_csr",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_mng",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_mng",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  },
+  {
+   "name": "a_tqm",
+   "low": 0.05,
+   "up": 1
+  },
+  {
+   "name": "z_tqm",
+   "low": 0,
+   "up": 1,
+   "type": "integer"
+  }
+ ],
+ "constraints": [
+  {
+   "expr": "z_iam + z_atw + z_bcp + z_boa + z_lhm + z_csr + z_mng + z_tqm",
+   "sense": "<=",
+   "rhs": 4
+  },
+  {
+   "expr": "z_iam + z_atw + z_bcp + z_boa + z_lhm + z_csr + z_mng + z_tqm",
+   "sense": ">=",
+   "rhs": 3
+  },
+  {
+   "expr": "a_iam*z_iam - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_atw*z_atw - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_bcp*z_bcp - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_boa*z_boa - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_lhm*z_lhm - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_csr*z_csr - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_mng*z_mng - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  },
+  {
+   "expr": "a_tqm*z_tqm - 0.4*(a_iam*z_iam + a_atw*z_atw + a_bcp*z_bcp + a_boa*z_boa + a_lhm*z_lhm + a_csr*z_csr + a_mng*z_mng + a_tqm*z_tqm)",
+   "sense": "<=",
+   "rhs": 0
+  }
+ ],
+ "population": 200,
+ "generations": 400,
+ "mutation_rate": 0.2,
+ "seed": 1
+}

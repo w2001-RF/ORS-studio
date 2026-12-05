@@ -1,0 +1,172 @@
+{
+ "title": "Exécution d'ordre : vendre 10000 actions ATW dans la journée (slippage minimal)",
+ "notes": [
+  "x_k = shares sold in half-hour slot k (Casablanca continuous session 09:30-15:30). Expected volume 60000 shares/day, U-shaped intraday profile.",
+  "Cost = temporary impact price*eta*x_k^2/V_k (eta 0.05) + risk aversion 2.5e-05 x variance of the unsold position (Almgren-Chriss). Each slot <= 25% of its volume (VWAP-style participation cap).",
+  "Discrete-time optimal control solved as a QP; TWAP = equal slices, VWAP = slices proportional to volume. Illustrative data and a decision-support example, not investment advice."
+ ],
+ "stock": {
+  "ticker": "ATW",
+  "name": "Attijariwafa Bank",
+  "price_dh": 690.0,
+  "volatility_year": 0.2
+ },
+ "slots": [
+  {
+   "var": "x1",
+   "start": "09:30",
+   "expected_volume": 8308,
+   "vwap_slice": 1385
+  },
+  {
+   "var": "x2",
+   "start": "10:00",
+   "expected_volume": 5538,
+   "vwap_slice": 923
+  },
+  {
+   "var": "x3",
+   "start": "10:30",
+   "expected_volume": 4615,
+   "vwap_slice": 769
+  },
+  {
+   "var": "x4",
+   "start": "11:00",
+   "expected_volume": 3692,
+   "vwap_slice": 615
+  },
+  {
+   "var": "x5",
+   "start": "11:30",
+   "expected_volume": 3231,
+   "vwap_slice": 539
+  },
+  {
+   "var": "x6",
+   "start": "12:00",
+   "expected_volume": 2769,
+   "vwap_slice": 462
+  },
+  {
+   "var": "x7",
+   "start": "12:30",
+   "expected_volume": 2769,
+   "vwap_slice": 462
+  },
+  {
+   "var": "x8",
+   "start": "13:00",
+   "expected_volume": 3231,
+   "vwap_slice": 539
+  },
+  {
+   "var": "x9",
+   "start": "13:30",
+   "expected_volume": 3692,
+   "vwap_slice": 615
+  },
+  {
+   "var": "x10",
+   "start": "14:00",
+   "expected_volume": 4615,
+   "vwap_slice": 769
+  },
+  {
+   "var": "x11",
+   "start": "14:30",
+   "expected_volume": 6000,
+   "vwap_slice": 1000
+  },
+  {
+   "var": "x12",
+   "start": "15:00",
+   "expected_volume": 11538,
+   "vwap_slice": 1923
+  }
+ ],
+ "sense": "min",
+ "objective": "0.004153*x1**2 + 0.006230*x2**2 + 0.007476*x3**2 + 0.009345*x4**2 + 0.010678*x5**2 + 0.012459*x6**2 + 0.012459*x7**2 + 0.010678*x8**2 + 0.009345*x9**2 + 0.007476*x10**2 + 0.005750*x11**2 + 0.002990*x12**2 + 0.00015744*((10000 - x1)**2 + (10000 - x1 - x2)**2 + (10000 - x1 - x2 - x3)**2 + (10000 - x1 - x2 - x3 - x4)**2 + (10000 - x1 - x2 - x3 - x4 - x5)**2 + (10000 - x1 - x2 - x3 - x4 - x5 - x6)**2 + (10000 - x1 - x2 - x3 - x4 - x5 - x6 - x7)**2 + (10000 - x1 - x2 - x3 - x4 - x5 - x6 - x7 - x8)**2 + (10000 - x1 - x2 - x3 - x4 - x5 - x6 - x7 - x8 - x9)**2 + (10000 - x1 - x2 - x3 - x4 - x5 - x6 - x7 - x8 - x9 - x10)**2 + (10000 - x1 - x2 - x3 - x4 - x5 - x6 - x7 - x8 - x9 - x10 - x11)**2)",
+ "variables": [
+  {
+   "name": "x1",
+   "low": 0,
+   "up": 2077.0,
+   "init": 1384.7
+  },
+  {
+   "name": "x2",
+   "low": 0,
+   "up": 1384.5,
+   "init": 923.0
+  },
+  {
+   "name": "x3",
+   "low": 0,
+   "up": 1153.75,
+   "init": 769.2
+  },
+  {
+   "name": "x4",
+   "low": 0,
+   "up": 923.0,
+   "init": 615.4
+  },
+  {
+   "name": "x5",
+   "low": 0,
+   "up": 807.75,
+   "init": 538.5
+  },
+  {
+   "name": "x6",
+   "low": 0,
+   "up": 692.25,
+   "init": 461.5
+  },
+  {
+   "name": "x7",
+   "low": 0,
+   "up": 692.25,
+   "init": 461.5
+  },
+  {
+   "name": "x8",
+   "low": 0,
+   "up": 807.75,
+   "init": 538.5
+  },
+  {
+   "name": "x9",
+   "low": 0,
+   "up": 923.0,
+   "init": 615.4
+  },
+  {
+   "name": "x10",
+   "low": 0,
+   "up": 1153.75,
+   "init": 769.2
+  },
+  {
+   "name": "x11",
+   "low": 0,
+   "up": 1500.0,
+   "init": 1000.0
+  },
+  {
+   "name": "x12",
+   "low": 0,
+   "up": 2884.5,
+   "init": 1923.1
+  }
+ ],
+ "constraints": [
+  {
+   "expr": "x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x10 + x11 + x12",
+   "sense": "=",
+   "rhs": 10000
+  }
+ ],
+ "multistart": 4
+}
