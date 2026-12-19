@@ -4,6 +4,9 @@
 Describe an optimisation problem in plain language and OR Studio picks the algorithm, writes the mathematical
 model, solves it with an exact or heuristic solver, and explains the result.
 
+**Live app:** [ors-studio.streamlit.app](https://ors-studio.streamlit.app/), hosted on Streamlit Community Cloud.
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ors-studio.streamlit.app/)
 [![CI](https://github.com/w2001-RF/ORS-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/w2001-RF/ORS-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
