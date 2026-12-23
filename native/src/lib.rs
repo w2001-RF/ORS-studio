@@ -23,6 +23,23 @@ fn tour_length(dist: &[Vec<f64>], tour: &[usize]) -> f64 {
     (0..tour.len()).map(|i| dist[tour[i]][tour[(i + 1) % tour.len()]]).sum()
 }
 
+fn is_symmetric(dist: &[Vec<f64>]) -> bool {
+    (0..dist.len()).all(|i| (0..i).all(|j| dist[i][j] == dist[j][i]))
+}
+
+/// Change in tour length when `t[i..=k]` is reversed. On an asymmetric matrix the arcs inside the
+/// segment change direction too, so their cost difference is added (O(k - i) instead of O(1)).
+fn reversal_delta(d: &[Vec<f64>], t: &[usize], i: usize, k: usize, symmetric: bool) -> f64 {
+    let (a, b, c, e) = (t[i - 1], t[i], t[k], t[(k + 1) % t.len()]);
+    let mut delta = d[a][c] + d[b][e] - d[a][b] - d[c][e];
+    if !symmetric {
+        delta += (i..k)
+            .map(|j| d[t[j + 1]][t[j]] - d[t[j]][t[j + 1]])
+            .sum::<f64>();
+    }
+    delta
+}
+
 /// SplitMix64: small, fast, reproducible PRNG (no external crates needed).
 struct Rng(u64);
 
@@ -155,6 +172,7 @@ fn tsp_heuristic<'py>(
         tour.push(nxt);
     }
     let nn_len = tour_length(&dist, &tour);
+    let symmetric = is_symmetric(&dist);
     let mut cur = nn_len;
     // 2-opt, one pass per GIL release
     loop {
@@ -166,8 +184,7 @@ fn tsp_heuristic<'py>(
             let (mut improved, mut gain) = (false, 0.0);
             for i in 1..n - 1 {
                 for k in i + 1..n {
-                    let (a, b, c, e) = (t[i - 1], t[i], t[k], t[(k + 1) % n]);
-                    let delta = d[a][c] + d[b][e] - d[a][b] - d[c][e];
+                    let delta = reversal_delta(d, t, i, k, symmetric);
                     if delta < -1e-10 {
                         t[i..=k].reverse();
                         gain += delta;
@@ -203,8 +220,7 @@ fn tsp_heuristic<'py>(
                     k = 1 + r.below(n - 1);
                 }
                 let (i, k) = if i < k { (i, k) } else { (k, i) };
-                let (a, b, c, e) = (t[i - 1], t[i], t[k], t[(k + 1) % n]);
-                let delta = d[a][c] + d[b][e] - d[a][b] - d[c][e];
+                let delta = reversal_delta(d, t, i, k, symmetric);
                 if delta < 0.0 || r.unit() < (-delta / temp).exp() {
                     t[i..=k].reverse();
                     cur += delta;

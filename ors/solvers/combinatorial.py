@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import random
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, InvalidOperation
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment, linprog
@@ -18,27 +19,60 @@ class Knapsack(Solver):
     category = "Combinatorial Optimization"
     description = "Exact DP over capacity. Bounded quantities handled by binary splitting. Weights are scaled to integers."
     when_to_use = "Select items/projects under one budget or capacity to maximise value: capital budgeting, cargo loading."
-    input_doc = ('{ "capacity": number, "items": [{"name": str, "value": number, "weight": number, '
-                 '"quantity": int (optional, default 1)}], "precision": decimals for weights (default 0) }')
+    input_doc = ('{ "capacity": number, "items": [{"name": str, "value": number, "weight": number >= 0, '
+                 '"quantity": int (optional, default 1)}], "precision": int (optional) number of decimals used to '
+                 'scale weights to integers; default: inferred from the data, giving an exact optimum. A smaller '
+                 'value rounds weights up and the capacity down: the result stays feasible but is marked "feasible" }')
     example = {"capacity": 50, "items": [
         {"name": "A", "value": 60, "weight": 10}, {"name": "B", "value": 100, "weight": 20},
         {"name": "C", "value": 120, "weight": 30}, {"name": "D", "value": 40, "weight": 15, "quantity": 2}]}
+    MAX_CELLS = 5_000_000
+
+    @staticmethod
+    def _decimal(value, field: str) -> Decimal:
+        try:
+            d = Decimal(str(value))
+        except (InvalidOperation, ValueError) as e:
+            raise ValueError(f"{field} must be a number, got {value!r}") from e
+        if not d.is_finite():
+            raise ValueError(f"{field} must be a finite number, got {value!r}")
+        return d
+
+    @staticmethod
+    def _places(d: Decimal) -> int:
+        return max(0, -d.normalize().as_tuple().exponent)
 
     def validate(self, data):
         super().validate(data)
         require(data, "capacity", "items")
+        self._decimal(data["capacity"], "capacity")
         for it in data["items"]:
             require(it, "name", "value", "weight")
+            if self._decimal(it["weight"], f"weight of item {it['name']!r}") < 0:
+                raise ValueError(f"weight of item {it['name']!r} must be >= 0, got {it['weight']}")
+        if "precision" in data and (not isinstance(data["precision"], int) or data["precision"] < 0):
+            raise ValueError(f"precision must be a non-negative integer, got {data['precision']!r}")
 
     def solve(self, data, progress: Progress) -> SolverResult:
-        scale = 10 ** int(data.get("precision", 0))
-        cap = int(round(float(data["capacity"]) * scale))
-        if cap > 5_000_000:
-            raise ValueError("capacity*10^precision too large for DP (>5e6); use integer_programming")
+        capacity = self._decimal(data["capacity"], "capacity")
+        weights = [self._decimal(it["weight"], "weight") for it in data["items"]]
+        if "precision" in data:
+            places = int(data["precision"])
+        else:
+            places = max(self._places(d) for d in [capacity, *weights])
+        scale = Decimal(10) ** places
+        cap_exact, w_exact = capacity * scale, [w * scale for w in weights]
+        cap = int(cap_exact.to_integral_value(ROUND_FLOOR))
+        scaled = [int(w.to_integral_value(ROUND_CEILING)) for w in w_exact]
+        rounded = cap != cap_exact or any(w != e for w, e in zip(scaled, w_exact))
+        if cap > self.MAX_CELLS:
+            raise ValueError(f"capacity*10^precision = {cap} is too large for the DP (>5e6) at precision {places}; "
+                             "pass a smaller 'precision' (weights are then rounded up and the result is marked "
+                             "feasible) or use integer_programming")
         pieces = []  # (item_index, multiplicity, value, weight)
         for i, it in enumerate(data["items"]):
             q, k = int(it.get("quantity", 1)), 1
-            w, v = int(round(float(it["weight"]) * scale)), float(it["value"])
+            w, v = scaled[i], float(it["value"])
             while q > 0:
                 take = min(k, q)
                 pieces.append((i, take, v * take, w * take)); q -= take; k *= 2
@@ -58,8 +92,12 @@ class Knapsack(Solver):
             if keep[p, c]:
                 i, mult, _, w = pieces[p]; counts[i] += mult; c -= w
         chosen = {data["items"][i]["name"]: n for i, n in enumerate(counts) if n}
-        used = sum(float(data["items"][i]["weight"]) * n for i, n in enumerate(counts))
-        return SolverResult("optimal", float(best[cap]), {"selected": chosen},
+        used = float(sum((w * n for w, n in zip(weights, counts)), Decimal(0)))
+        status = "feasible" if rounded else "optimal"
+        if rounded:
+            progress.log(f"precision {places} rounds weights up and capacity down: the result is feasible, "
+                         "possibly not optimal")
+        return SolverResult(status, float(best[cap]), {"selected": chosen},
                             {"capacity_used": used, "capacity": float(data["capacity"])},
                             f"Value {best[cap]:g} using {used:g}/{data['capacity']} capacity: {chosen}")
 
@@ -92,6 +130,12 @@ class Assignment(Solver):
         cols = data.get("col_labels") or [f"C{j + 1}" for j in range(C.shape[1])]
         progress.update(30, "Running Hungarian algorithm")
         r_idx, c_idx = linear_sum_assignment(work, maximize=maximize)
+        banned = {(int(r), int(c)) for r, c in data.get("forbidden", [])}
+        if banned & set(zip(r_idx.tolist(), c_idx.tolist())):
+            progress.update(100, "Infeasible")
+            return SolverResult("infeasible", summary=(
+                f"No complete assignment of {min(C.shape)} pair(s) avoids the {len(banned)} forbidden pair(s): "
+                "every way to match rows to distinct columns uses a forbidden pair. Remove some forbidden pairs."))
         pairs = [{"row": rows[r], "col": cols[c], "value": C[r, c]} for r, c in zip(r_idx, c_idx)]
         total = float(C[r_idx, c_idx].sum())
         progress.update(100, "Done")
@@ -223,7 +267,7 @@ class TSP(Solver):
         n = len(D)
         method = data.get("method", "auto")
         if n <= 2:
-            return SolverResult("optimal", float(D[0, -1] * 2 if n == 2 else 0), {"tour": labels + labels[:1]})
+            return SolverResult("optimal", float(D[0, 1] + D[1, 0] if n == 2 else 0), {"tour": labels + labels[:1]})
         if method == "exact" or (method == "auto" and n <= 13):
             tour, length, engine = self._held_karp(D, progress)
             status = "optimal"
@@ -240,6 +284,16 @@ class TSP(Solver):
     @staticmethod
     def _length(D, t):
         return float(sum(D[t[i], t[(i + 1) % len(t)]] for i in range(len(t))))
+
+    @staticmethod
+    def _reversal_delta(D, t, i, k, symmetric):
+        """Change in tour length when t[i..k] is reversed. On an asymmetric matrix the arcs inside the
+        segment change direction too, so their cost difference is added (O(k - i) instead of O(1))."""
+        a, b, c, d = t[i - 1], t[i], t[k], t[(k + 1) % len(t)]
+        delta = D[a, c] + D[b, d] - D[a, b] - D[c, d]
+        if not symmetric:
+            delta += sum(D[t[j + 1], t[j]] - D[t[j], t[j + 1]] for j in range(i, k))
+        return delta
 
     def _held_karp(self, D, progress):
         n = len(D)
@@ -292,7 +346,7 @@ class TSP(Solver):
             progress.log(f"Nearest neighbour tour: {nn:.4g}")
             progress.log(f"After 2-opt: {two:.4g}")
             return list(tour), float(length), native.engine()
-        rng = random.Random(seed)
+        rng, symmetric = random.Random(seed), bool(np.array_equal(D, D.T))
         tour, seen = [0], {0}
         while len(tour) < n:
             nxt = min((j for j in range(n) if j not in seen), key=lambda j: D[tour[-1], j])
@@ -306,8 +360,7 @@ class TSP(Solver):
             improved = False
             for i in range(1, n - 1):
                 for k in range(i + 1, n):
-                    a, b, c, d = tour[i - 1], tour[i], tour[k], tour[(k + 1) % n]
-                    delta = D[a, c] + D[b, d] - D[a, b] - D[c, d]
+                    delta = self._reversal_delta(D, tour, i, k, symmetric)
                     if delta < -1e-10:
                         tour[i:k + 1] = reversed(tour[i:k + 1]); cur += delta; improved = True
         best, best_t = cur, tour[:]
@@ -319,8 +372,7 @@ class TSP(Solver):
                 progress.update(100 * it / iterations, f"SA iteration {it}, best {best:.4g}")
                 progress.metric(iteration=it, best_length=best, current_length=cur, temperature=T)
             i, k = sorted(rng.sample(range(1, n), 2))
-            a, b, c, d = tour[i - 1], tour[i], tour[k], tour[(k + 1) % n]
-            delta = D[a, c] + D[b, d] - D[a, b] - D[c, d]
+            delta = self._reversal_delta(D, tour, i, k, symmetric)
             if delta < 0 or rng.random() < math.exp(-delta / T):
                 tour[i:k + 1] = reversed(tour[i:k + 1]); cur += delta
                 if cur < best - 1e-10:

@@ -7,6 +7,10 @@ streamlit>=1.50
 python-dotenv>=1.0
 pytest>=8.0
 ruff>=0.6
+hypothesis>=6.100
+crosshair-tool>=0.0.80
+hypothesis-crosshair>=0.0.20
+z3-solver>=4.12
 
 # Optional acceleration, install only if you need it:
 #   pip install maturin       # build the Rust solver kernels in native/
