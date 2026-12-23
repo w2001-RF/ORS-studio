@@ -58,7 +58,7 @@ Prefer to skip the AI? Every solver also runs directly from JSON, in the web app
   swarm, L-SHADE and more, for black-box models and for sequencing problems such as m-machine flow shops, with a
   mode that compares several algorithms side by side.
 - **Optional speed-ups**: Rust kernels (PyO3) for TSP and shortest paths, and a GPU for the genetic algorithm.
-- **Fully offline test suite** of 223 tests, each checked against independently computed optima.
+- **Fully offline test suite** of 242 tests, each checked against independently computed optima.
 
 ## Installation
 
@@ -295,7 +295,7 @@ OpenAICompatibleAdapter       AnthropicAdapter      OllamaAdapter     MockAdapte
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                  # 223 tests with mealpy installed (174 without), fully offline
+pytest -q                  # 242 tests with mealpy installed (193 without), fully offline
 OR_NATIVE=off pytest -q    # same suite on the pure-Python solver paths
 ruff check .               # lint
 ```

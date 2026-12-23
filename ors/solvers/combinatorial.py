@@ -45,7 +45,8 @@ class Knapsack(Solver):
     def validate(self, data):
         super().validate(data)
         require(data, "capacity", "items")
-        self._decimal(data["capacity"], "capacity")
+        if self._decimal(data["capacity"], "capacity") < 0:
+            raise ValueError(f"capacity must be >= 0, got {data['capacity']}")
         for it in data["items"]:
             require(it, "name", "value", "weight")
             if self._decimal(it["weight"], f"weight of item {it['name']!r}") < 0:
@@ -110,14 +111,26 @@ class Assignment(Solver):
     description = "Optimal one-to-one matching of agents to tasks; rectangular matrices allowed."
     when_to_use = "Assign workers to jobs, machines to tasks, drivers to routes (each used at most once)."
     input_doc = ('{ "cost_matrix": [[...], ...] (rows=agents, cols=tasks), "row_labels": [...], '
-                 '"col_labels": [...], "sense": "min" | "max", "forbidden": [[row, col], ...] (optional) }')
+                 '"col_labels": [...], "sense": "min" | "max", "forbidden": [[row, col], ...] (optional, 0-based '
+                 'indices inside the matrix) }')
     example = {"sense": "min", "row_labels": ["Ali", "Sara", "Omar"], "col_labels": ["J1", "J2", "J3"],
                "cost_matrix": [[9, 2, 7], [6, 4, 3], [5, 8, 1]]}
 
     def validate(self, data):
         super().validate(data)
         require(data, "cost_matrix")
-        as_matrix(data["cost_matrix"], "cost_matrix")
+        rows, cols = as_matrix(data["cost_matrix"], "cost_matrix").shape
+        forbidden = data.get("forbidden", [])
+        if not isinstance(forbidden, list):
+            raise ValueError("forbidden must be a list of [row, col] pairs")
+        for cell in forbidden:
+            ok = (isinstance(cell, (list, tuple)) and len(cell) == 2
+                  and all(isinstance(v, int) and not isinstance(v, bool) for v in cell))
+            if not ok:
+                raise ValueError(f"forbidden entries must be [row, col] pairs of integers, got {cell!r}")
+            if not (0 <= cell[0] < rows and 0 <= cell[1] < cols):
+                raise ValueError(f"forbidden cell {list(cell)} is outside the {rows}x{cols} cost_matrix "
+                                 f"(0-based: row 0..{rows - 1}, col 0..{cols - 1})")
 
     def solve(self, data, progress: Progress) -> SolverResult:
         C = as_matrix(data["cost_matrix"], "cost_matrix")
@@ -254,6 +267,13 @@ class TSP(Solver):
             D = as_matrix(data["distance_matrix"], "distance_matrix")
             if D.shape[0] != D.shape[1]:
                 raise ValueError("distance_matrix must be square")
+        else:
+            pts = data["coordinates"]
+            if not isinstance(pts, list) or not pts:
+                raise ValueError("coordinates must be a non-empty list of {\"name\", \"x\", \"y\"} objects")
+            for p in pts:
+                if not isinstance(p, dict) or not {"name", "x", "y"} <= p.keys():
+                    raise ValueError(f"each entry of coordinates needs \"name\", \"x\" and \"y\", got {p!r}")
 
     def solve(self, data, progress: Progress) -> SolverResult:
         if "distance_matrix" in data:

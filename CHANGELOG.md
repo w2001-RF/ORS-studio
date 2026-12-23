@@ -40,6 +40,9 @@ All notable changes to this project are documented here. The format follows
 - `tsp` with 2 cities reported `2 * D[0][1]` instead of `D[0][1] + D[1][0]`.
 - `assignment` returned a forbidden pair as optimal when no complete assignment avoids the forbidden pairs; it now
   returns `"infeasible"`.
+- Clear `ValueError`s instead of crashes or silent misreads: negative `knapsack` capacity, `assignment` forbidden
+  cells outside the matrix (a negative index used to wrap to the last row or column) or malformed, and empty or
+  malformed `tsp` coordinates (an empty list returned an "optimal" empty tour).
 - `genetic_algorithm` reported the negated objective for maximisation problems.
 - The convergence chart could crash with `Length of values does not match length of index` while a job was
   running. `JobManager.get` now returns a consistent snapshot of the job.
