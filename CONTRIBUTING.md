@@ -81,6 +81,13 @@ most important ones:
 6. Add a test that checks the result against a known optimum computed another way (brute force, a closed-form
    formula or another solver). See `tests/test_devops_scenarios.py` for examples.
 
+### Adding a property test
+
+With a new solver, add a property to `tests/test_properties.py`: a Hypothesis strategy generates small instances, an
+independent oracle (brute force with `itertools`, a closed form, or z3 as in `tests/test_symbolic.py`) gives the
+optimum, and the test asserts the solver matches it within a tolerance and returns a feasible solution. Call the
+solver through `solve_within` so an endless loop fails instead of hanging CI. Never weaken a property to make it pass.
+
 ### Adding an LLM provider
 
 Add an adapter in `ors/llm/adapters.py` (reuse `_post_with_retry`), register a builder with `@register_provider`

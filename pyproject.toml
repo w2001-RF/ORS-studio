@@ -30,7 +30,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+# hypothesis: property tests; crosshair + z3: symbolic checks in tests/test_symbolic.py (skipped if missing)
+dev = ["pytest>=8.0", "ruff>=0.6", "hypothesis>=6.100", "crosshair-tool>=0.0.80", "hypothesis-crosshair>=0.0.20",
+       "z3-solver>=4.12"]
 native = ["maturin>=1.5"]          # then: cd native && maturin develop --release
 gpu = ["cupy-cuda12x"]             # NVIDIA GPU, CUDA 12
 # mealpy metaheuristics. mealpy 3.0.3 pins numpy<=1.26 but works on numpy 2, so install it separately:

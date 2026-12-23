@@ -15,7 +15,7 @@ python -m venv .ors                     # the repo's venv is .ors/ (git-ignored)
 .ors/Scripts/activate                   # Windows; on Unix: source .ors/bin/activate
 pip install -e ".[dev]"                 # or: pip install -r requirements.txt
 
-pytest -q                               # 160 tests with mealpy (111 without), fully offline
+pytest -q                               # 223 tests with mealpy (174 without), fully offline
 ruff check .                            # lint (config in pyproject.toml)
 OR_NATIVE=off pytest -q                 # same suite on the pure-Python solver paths
 cd native && maturin develop --release  # rebuild the Rust kernels after editing native/src
