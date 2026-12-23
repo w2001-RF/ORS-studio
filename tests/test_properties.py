@@ -360,3 +360,42 @@ def test_regression_tsp_two_cities_asymmetric_cost():
 def test_regression_assignment_forbidden_pair_is_infeasible():
     r = solve_within("assignment", {"cost_matrix": [[5]], "forbidden": [[0, 0]]})
     assert r.status == "infeasible" and "forbidden" in r.summary
+
+
+# ---- input validation --------------------------------------------------------------------------------------
+@given(capacity=st.one_of(st.integers(-1000, -1), st.floats(-1000, -1e-9)))
+def test_knapsack_rejects_negative_capacity(capacity):
+    with pytest.raises(ValueError, match="capacity must be >= 0"):
+        get_solver("knapsack").validate({"capacity": capacity, "items": [{"name": "a", "value": 1, "weight": 1}]})
+
+
+@given(rows=st.integers(1, 4), cols=st.integers(1, 4), data=st.data())
+def test_assignment_rejects_forbidden_cells_outside_the_matrix(rows, cols, data):
+    bad_row = data.draw(st.one_of(st.integers(-10, -1), st.integers(rows, rows + 10)))
+    bad_col = data.draw(st.one_of(st.integers(-10, -1), st.integers(cols, cols + 10)))
+    cell = data.draw(st.sampled_from([[bad_row, 0], [0, bad_col], [bad_row, bad_col]]))
+    with pytest.raises(ValueError, match="forbidden"):
+        get_solver("assignment").validate({"cost_matrix": [[1] * cols] * rows, "forbidden": [cell]})
+
+
+def test_regression_knapsack_negative_capacity_is_a_clear_error():
+    with pytest.raises(ValueError, match="capacity must be >= 0"):
+        get_solver("knapsack").validate({"capacity": -1, "items": [{"name": "a", "value": 1, "weight": 1}]})
+
+
+@pytest.mark.parametrize("forbidden", [[[5, 0]], [[-1, 0]], [[0, -1]], [[0]], [[0, 1, 2]], [["a", 0]], [[0.5, 0]],
+                                       [[True, 0]], [0], "x"])
+def test_regression_assignment_invalid_forbidden_is_rejected(forbidden):
+    with pytest.raises(ValueError, match="forbidden"):
+        get_solver("assignment").validate({"cost_matrix": [[1, 2], [3, 4]], "forbidden": forbidden})
+
+
+def test_regression_assignment_negative_index_cannot_sneak_a_forbidden_pair():
+    with pytest.raises(ValueError, match="forbidden"):
+        solve_within("assignment", {"cost_matrix": [[5]], "forbidden": [[-1, 0]]})
+
+
+@pytest.mark.parametrize("coordinates", [[], {}, [{"name": "a", "x": 0}], [{"x": 0, "y": 0}], "abc"])
+def test_regression_tsp_rejects_empty_or_malformed_coordinates(coordinates):
+    with pytest.raises(ValueError, match="coordinates"):
+        get_solver("tsp").validate({"coordinates": coordinates})
